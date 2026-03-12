@@ -1,18 +1,16 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 
-const names = ["James", "Sarah", "Mohammed", "Elena", "David", "Aisha", "Chen", "Maria", "Alex", "Fatima", "Omar", "Lisa", "Raj", "Anna", "Yuki"];
-const coins = ["BTC", "ETH", "USDT", "BNB", "SOL", "XRP", "DOGE", "LTC"];
-const actions = ["just withdrew", "received", "sent", "claimed"];
+const names = ["James", "Sarah", "Mohammed", "Elena", "David", "Aisha", "Chen", "Maria", "Alex", "Fatima", "Omar", "Lisa", "Raj", "Anna", "Yuki", "Pedro", "Sophia", "Kwame", "Mia", "Hassan"];
+const coins = ["BTC", "ETH", "USDT", "BNB", "SOL", "XRP", "DOGE", "LTC", "MATIC", "ADA"];
 
 function randomNotification() {
   const name = names[Math.floor(Math.random() * names.length)];
   const coin = coins[Math.floor(Math.random() * coins.length)];
-  const action = actions[Math.floor(Math.random() * actions.length)];
   const amount = coin === "USDT" || coin === "BNB"
     ? (Math.random() * 5000 + 100).toFixed(0)
     : (Math.random() * 3 + 0.01).toFixed(coin === "BTC" ? 4 : 3);
-  return { name, text: `${action} ${amount} ${coin}`, id: Date.now() + Math.random() };
+  return { name, text: `just sent ${amount} ${coin}`, id: Date.now() + Math.random() };
 }
 
 const FakeNotifications = () => {
@@ -27,9 +25,8 @@ const FakeNotifications = () => {
       setTimeout(() => setVisible(false), 4000);
     };
 
-    // First notification after 5s
-    const initial = setTimeout(show, 5000);
-    const interval = setInterval(show, 8000 + Math.random() * 7000);
+    const initial = setTimeout(show, 3000);
+    const interval = setInterval(show, 6000 + Math.random() * 5000);
 
     return () => {
       clearTimeout(initial);

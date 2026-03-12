@@ -1,11 +1,12 @@
 import { ExternalLink } from "lucide-react";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 
-const platforms = ["Binance", "Coinbase", "Luno", "Crypto.com", "Kraken", "KuCoin", "Bybit", "OKX"];
-const coins = ["BTC", "ETH", "USDT", "BNB", "SOL", "XRP", "DOGE", "ADA", "MATIC", "LTC"];
+const platforms = ["Binance", "Coinbase", "Luno", "Crypto.com", "Kraken", "KuCoin", "Bybit", "OKX", "Gate.io", "Bitfinex"];
+const coins = ["BTC", "ETH", "USDT", "BNB", "SOL", "XRP", "DOGE", "ADA", "MATIC", "LTC", "AVAX", "DOT"];
 const letters = "abcdefghijklmnopqrstuvwxyz";
-const domains = ["gmail.com", "icloud.com", "yahoo.com", "outlook.com", "hotmail.com"];
-const timeLabels = ["Just now", "2s ago", "5s ago", "8s ago", "12s ago", "15s ago", "20s ago", "30s ago"];
+const domains = ["gmail.com", "icloud.com", "yahoo.com", "outlook.com", "hotmail.com", "proton.me"];
+const timeLabels = ["Just now", "1s ago", "2s ago", "3s ago", "5s ago", "8s ago", "10s ago", "12s ago"];
+const statuses = ["completed", "confirmed", "verified"];
 
 function randomTx() {
   const platform = platforms[Math.floor(Math.random() * platforms.length)];
@@ -15,12 +16,15 @@ function randomTx() {
     : (Math.random() * 5 + 0.001).toFixed(coin === "BTC" ? 5 : 4);
   const emailPrefix = letters[Math.floor(Math.random() * 26)] + letters[Math.floor(Math.random() * 26)];
   const domain = domains[Math.floor(Math.random() * domains.length)];
+  const status = statuses[Math.floor(Math.random() * statuses.length)];
   return {
     platform,
     letter: platform[0],
     amount: `${amount} ${coin}`,
     email: `${emailPrefix}••••••••@${domain}`,
-    time: timeLabels[Math.floor(Math.random() * timeLabels.length)],
+    time: timeLabels[0],
+    status,
+    key: Math.random(),
   };
 }
 
@@ -30,16 +34,42 @@ function generateBatch() {
 
 const LiveActivity = () => {
   const [transactions, setTransactions] = useState(generateBatch);
+  const [volume, setVolume] = useState(2458408);
+  const [users, setUsers] = useState(1247);
 
+  // Cycle individual transactions
   useEffect(() => {
     const interval = setInterval(() => {
       setTransactions((prev) => {
         const next = [...prev];
-        const idx = Math.floor(Math.random() * next.length);
-        next[idx] = randomTx();
+        // Add new tx at top, remove from bottom
+        next.pop();
+        next.unshift(randomTx());
         return next;
       });
-    }, 2500);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Age timestamps
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTransactions((prev) =>
+        prev.map((tx, i) => ({
+          ...tx,
+          time: timeLabels[Math.min(i, timeLabels.length - 1)],
+        }))
+      );
+    }, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Animate stats
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setVolume((v) => v + Math.floor(Math.random() * 5000 + 500));
+      setUsers((u) => u + Math.floor(Math.random() * 3));
+    }, 3000);
     return () => clearInterval(interval);
   }, []);
 
@@ -57,12 +87,12 @@ const LiveActivity = () => {
 
         <div className="grid grid-cols-3 gap-4 max-w-md mx-auto mb-8">
           {[
-            { label: "24h Volume", value: "$2,458,408" },
-            { label: "Active Users", value: "1,247" },
+            { label: "24h Volume", value: `$${volume.toLocaleString()}` },
+            { label: "Active Users", value: users.toLocaleString() },
             { label: "Avg Time", value: "<2s" },
           ].map((s) => (
             <div key={s.label} className="text-center">
-              <p className="text-primary font-display font-bold text-lg">{s.value}</p>
+              <p className="text-primary font-display font-bold text-lg transition-all">{s.value}</p>
               <p className="text-muted-foreground text-xs">{s.label}</p>
             </div>
           ))}
@@ -70,7 +100,10 @@ const LiveActivity = () => {
 
         <div className="space-y-3 max-w-2xl mx-auto">
           {transactions.map((tx, i) => (
-            <div key={i} className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-500">
+            <div
+              key={tx.key}
+              className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-500 animate-fade-in"
+            >
               <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center font-display font-bold text-primary text-sm">
                 {tx.letter}
               </div>
@@ -81,7 +114,7 @@ const LiveActivity = () => {
                 </div>
                 <p className="text-muted-foreground text-xs">Sent to {tx.email}</p>
               </div>
-              <span className="text-xs text-primary bg-primary/10 px-2 py-1 rounded-full">completed</span>
+              <span className="text-xs text-primary bg-primary/10 px-2 py-1 rounded-full">{tx.status}</span>
               <div className="text-xs text-muted-foreground flex items-center gap-1">
                 {tx.time}
                 <ExternalLink className="w-3 h-3 text-primary" />
