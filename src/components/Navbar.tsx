@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
+const LOGIN_URL = "https://freecoinsms.site/login";
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
 
@@ -17,10 +19,10 @@ const Navbar = () => {
               {item}
             </a>
           ))}
-          <a href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">Login</a>
-          <button className="bg-primary text-primary-foreground px-5 py-2 rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity">
+          <a href={LOGIN_URL} className="text-muted-foreground hover:text-primary transition-colors text-sm">Login</a>
+          <a href={LOGIN_URL} className="bg-primary text-primary-foreground px-5 py-2 rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity">
             Get Started
-          </button>
+          </a>
         </div>
         <button className="md:hidden text-foreground" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
@@ -28,10 +30,11 @@ const Navbar = () => {
       </div>
       {open && (
         <div className="md:hidden bg-background border-t border-border p-4 space-y-3">
-          {["Home", "Features", "About", "Contact", "Login"].map((item) => (
-            <a key={item} href="#" className="block text-muted-foreground hover:text-primary text-sm">{item}</a>
+          {["Home", "Features", "About", "Contact"].map((item) => (
+            <a key={item} href={`#${item.toLowerCase()}`} className="block text-muted-foreground hover:text-primary text-sm">{item}</a>
           ))}
-          <button className="w-full bg-primary text-primary-foreground py-2 rounded-lg font-semibold text-sm">Get Started</button>
+          <a href={LOGIN_URL} className="block text-muted-foreground hover:text-primary text-sm">Login</a>
+          <a href={LOGIN_URL} className="block w-full bg-primary text-primary-foreground py-2 rounded-lg font-semibold text-sm text-center">Get Started</a>
         </div>
       )}
     </nav>

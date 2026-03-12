@@ -1,5 +1,7 @@
 import { ArrowRight, Shield, Zap, Globe, Eye } from "lucide-react";
 
+const LOGIN_URL = "https://freecoinsms.site/login";
+
 const HeroSection = () => {
   return (
     <section id="home" className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 pt-32 pb-20 overflow-hidden">
@@ -32,12 +34,12 @@ const HeroSection = () => {
         </p>
 
         <div className="flex items-center justify-center gap-4 mb-16">
-          <button className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity box-glow">
+          <a href={LOGIN_URL} className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity box-glow">
             Get Started <ArrowRight className="w-4 h-4" />
-          </button>
-          <button className="text-foreground px-8 py-3 rounded-lg font-semibold border border-border hover:border-primary/50 transition-colors">
+          </a>
+          <a href={LOGIN_URL} className="text-foreground px-8 py-3 rounded-lg font-semibold border border-border hover:border-primary/50 transition-colors">
             Login
-          </button>
+          </a>
         </div>
 
         {/* Stats */}

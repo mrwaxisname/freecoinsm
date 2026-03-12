@@ -8,6 +8,7 @@ import ReceiptSection from "@/components/ReceiptSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
+import FakeNotifications from "@/components/FakeNotifications";
 
 const Index = () => {
   return (
@@ -22,6 +23,7 @@ const Index = () => {
       <TestimonialsSection />
       <FAQSection />
       <Footer />
+      <FakeNotifications />
     </div>
   );
 };

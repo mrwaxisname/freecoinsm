@@ -1,17 +1,48 @@
 import { ExternalLink } from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
 
-const transactions = [
-  { platform: "Binance", letter: "B", amount: "8.96 ETH", email: "no••••••••@gmail.com" },
-  { platform: "Binance", letter: "B", amount: "140 USDT", email: "do••••••••@gmail.com" },
-  { platform: "Luno", letter: "L", amount: "0.06676 BTC", email: "ok••••••••@gmail.com" },
-  { platform: "Binance", letter: "B", amount: "18702 USDT", email: "om••••••••@gmail.com" },
-  { platform: "Binance", letter: "B", amount: "1406 USDT", email: "la••••••••@gmail.com" },
-  { platform: "Crypto", letter: "C", amount: "0.28300151 BTC", email: "wu••••••••@icloud.com" },
-  { platform: "Coinbase", letter: "C", amount: "3.44705298 BTC", email: "da••••••••@gmail.com" },
-  { platform: "Binance", letter: "B", amount: "403 USDT", email: "sa••••••••@gmail.com" },
-];
+const platforms = ["Binance", "Coinbase", "Luno", "Crypto.com", "Kraken", "KuCoin", "Bybit", "OKX"];
+const coins = ["BTC", "ETH", "USDT", "BNB", "SOL", "XRP", "DOGE", "ADA", "MATIC", "LTC"];
+const letters = "abcdefghijklmnopqrstuvwxyz";
+const domains = ["gmail.com", "icloud.com", "yahoo.com", "outlook.com", "hotmail.com"];
+const timeLabels = ["Just now", "2s ago", "5s ago", "8s ago", "12s ago", "15s ago", "20s ago", "30s ago"];
+
+function randomTx() {
+  const platform = platforms[Math.floor(Math.random() * platforms.length)];
+  const coin = coins[Math.floor(Math.random() * coins.length)];
+  const amount = coin === "USDT" || coin === "BNB"
+    ? (Math.random() * 20000 + 50).toFixed(0)
+    : (Math.random() * 5 + 0.001).toFixed(coin === "BTC" ? 5 : 4);
+  const emailPrefix = letters[Math.floor(Math.random() * 26)] + letters[Math.floor(Math.random() * 26)];
+  const domain = domains[Math.floor(Math.random() * domains.length)];
+  return {
+    platform,
+    letter: platform[0],
+    amount: `${amount} ${coin}`,
+    email: `${emailPrefix}••••••••@${domain}`,
+    time: timeLabels[Math.floor(Math.random() * timeLabels.length)],
+  };
+}
+
+function generateBatch() {
+  return Array.from({ length: 8 }, () => randomTx());
+}
 
 const LiveActivity = () => {
+  const [transactions, setTransactions] = useState(generateBatch);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTransactions((prev) => {
+        const next = [...prev];
+        const idx = Math.floor(Math.random() * next.length);
+        next[idx] = randomTx();
+        return next;
+      });
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="py-20 px-4">
       <div className="container mx-auto max-w-6xl">
@@ -39,7 +70,7 @@ const LiveActivity = () => {
 
         <div className="space-y-3 max-w-2xl mx-auto">
           {transactions.map((tx, i) => (
-            <div key={i} className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors">
+            <div key={i} className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-primary/30 transition-all duration-500">
               <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center font-display font-bold text-primary text-sm">
                 {tx.letter}
               </div>
@@ -52,7 +83,7 @@ const LiveActivity = () => {
               </div>
               <span className="text-xs text-primary bg-primary/10 px-2 py-1 rounded-full">completed</span>
               <div className="text-xs text-muted-foreground flex items-center gap-1">
-                Just now
+                {tx.time}
                 <ExternalLink className="w-3 h-3 text-primary" />
               </div>
             </div>
