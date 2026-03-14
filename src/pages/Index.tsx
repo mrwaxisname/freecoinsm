@@ -9,20 +9,39 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import FakeNotifications from "@/components/FakeNotifications";
+import ScrollReveal from "@/components/ScrollReveal";
+import ParticleBackground from "@/components/ParticleBackground";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      <ParticleBackground />
       <CryptoTicker />
       <Navbar />
-      <HeroSection />
-      <LiveActivity />
-      <FeaturesSection />
-      <CryptoList />
-      <ReceiptSection />
-      <TestimonialsSection />
-      <FAQSection />
-      <Footer />
+      <ScrollReveal direction="scale">
+        <HeroSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up">
+        <LiveActivity />
+      </ScrollReveal>
+      <ScrollReveal direction="left" delay={0.1}>
+        <FeaturesSection />
+      </ScrollReveal>
+      <ScrollReveal direction="right" delay={0.1}>
+        <CryptoList />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
+        <ReceiptSection />
+      </ScrollReveal>
+      <ScrollReveal direction="scale" delay={0.1}>
+        <TestimonialsSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up">
+        <FAQSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up">
+        <Footer />
+      </ScrollReveal>
       <FakeNotifications />
     </div>
   );

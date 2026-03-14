@@ -1,64 +1,139 @@
 import { ArrowRight, Shield, Zap, Globe, Eye } from "lucide-react";
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 const LOGIN_URL = "https://freecoinsms.site/login";
+
+const CountUp = ({ end, suffix = "", prefix = "" }: { end: number; suffix?: string; prefix?: string }) => {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    let start = 0;
+    const duration = 2000;
+    const step = end / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= end) { setCount(end); clearInterval(timer); }
+      else setCount(Math.floor(start));
+    }, 16);
+    return () => clearInterval(timer);
+  }, [end]);
+  return <>{prefix}{count.toLocaleString()}{suffix}</>;
+};
 
 const HeroSection = () => {
   return (
     <section id="home" className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 pt-32 pb-20 overflow-hidden">
-      {/* Background effects */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(152_100%_50%/0.05)_0%,transparent_70%)]" />
-      <div className="absolute top-1/4 left-20 w-20 h-20 border border-primary/20 rounded-2xl animate-float opacity-30">
+      <motion.div
+        className="absolute top-1/4 left-20 w-20 h-20 border border-primary/20 rounded-2xl opacity-30"
+        animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      >
         <Shield className="w-8 h-8 text-primary m-auto mt-5" />
-      </div>
-      <div className="absolute top-1/3 right-20 w-20 h-20 border border-primary/20 rounded-2xl animate-float opacity-30" style={{ animationDelay: "2s" }}>
+      </motion.div>
+      <motion.div
+        className="absolute top-1/3 right-20 w-20 h-20 border border-primary/20 rounded-2xl opacity-30"
+        animate={{ y: [0, -15, 0], rotate: [0, -5, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+      >
         <Zap className="w-8 h-8 text-primary m-auto mt-5" />
-      </div>
+      </motion.div>
 
       <div className="relative z-10 max-w-4xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full gradient-border bg-secondary/50 mb-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full gradient-border bg-secondary/50 mb-8"
+        >
           <Globe className="w-4 h-4 text-primary" />
           <span className="text-sm text-muted-foreground">DEMO PLATFORM ONLY • NO REAL TRANSACTIONS</span>
-        </div>
+        </motion.div>
 
-        <h1 className="font-display text-5xl md:text-7xl font-black tracking-wider mb-2 text-foreground">
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="font-display text-5xl md:text-7xl font-black tracking-wider mb-2 text-foreground"
+        >
           FREECOINSMS
-        </h1>
-        <p className="font-display text-4xl md:text-6xl font-black text-primary text-glow-strong mb-6">
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.4, type: "spring" }}
+          className="font-display text-4xl md:text-6xl font-black text-primary text-glow-strong mb-6"
+        >
           V2.0
-        </p>
-        <h2 className="text-xl md:text-2xl text-muted-foreground mb-6">
+        </motion.p>
+        <motion.h2
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="text-xl md:text-2xl text-muted-foreground mb-6"
+        >
           Advanced Crypto Wallet Control
-        </h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7 }}
+          className="text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
+        >
           Explore the power of FREECOINSMS — your ultimate AI-powered tool for mailing and flashing crypto wallets. Send any amount of coin or currency with our easy-to-use platform.
-        </p>
+        </motion.p>
 
-        <div className="flex items-center justify-center gap-4 mb-16">
-          <a href={LOGIN_URL} className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity box-glow">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className="flex items-center justify-center gap-4 mb-16"
+        >
+          <motion.a
+            href={LOGIN_URL}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            className="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity box-glow"
+          >
             Get Started <ArrowRight className="w-4 h-4" />
-          </a>
-          <a href={LOGIN_URL} className="text-foreground px-8 py-3 rounded-lg font-semibold border border-border hover:border-primary/50 transition-colors">
+          </motion.a>
+          <motion.a
+            href={LOGIN_URL}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            className="text-foreground px-8 py-3 rounded-lg font-semibold border border-border hover:border-primary/50 transition-colors"
+          >
             Login
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
 
-        {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
           {[
-            { value: "10,000+", label: "Recent Transactions" },
-            { value: "100%", label: "Success Rate" },
-            { value: "24/7", label: "Availability" },
-            { value: "2s", label: "Avg Response" },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <p className="font-display text-2xl md:text-3xl font-bold text-primary text-glow">{stat.value}</p>
+            { value: 10000, label: "Recent Transactions", suffix: "+" },
+            { value: 100, label: "Success Rate", suffix: "%" },
+            { value: 24, label: "Availability", suffix: "/7" },
+            { value: 2, label: "Avg Response", suffix: "s" },
+          ].map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9 + i * 0.1 }}
+            >
+              <p className="font-display text-2xl md:text-3xl font-bold text-primary text-glow">
+                <CountUp end={stat.value} suffix={stat.suffix} />
+              </p>
               <p className="text-muted-foreground text-sm mt-1">{stat.label}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.3 }}
+          className="flex flex-wrap items-center justify-center gap-3"
+        >
           {[
             { icon: Shield, label: "256-bit Encryption" },
             { icon: Zap, label: "Instant Delivery" },
@@ -70,7 +145,7 @@ const HeroSection = () => {
               {badge.label}
             </div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
