@@ -32,6 +32,9 @@ const Index = () => {
         <CryptoList />
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
+        <HowItWorks />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
         <ReceiptSection />
       </ScrollReveal>
       <ScrollReveal direction="scale" delay={0.1}>
