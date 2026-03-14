@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import FakeNotifications from "@/components/FakeNotifications";
 import ScrollReveal from "@/components/ScrollReveal";
 import ParticleBackground from "@/components/ParticleBackground";
+import HowItWorks from "@/components/HowItWorks";
 
 const Index = () => {
   return (
