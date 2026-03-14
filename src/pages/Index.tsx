@@ -15,7 +15,7 @@ import HowItWorks from "@/components/HowItWorks";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background relative">
+    <div className="min-h-screen w-full bg-background relative overflow-x-hidden">
       <ParticleBackground />
       <CryptoTicker />
       <Navbar />
