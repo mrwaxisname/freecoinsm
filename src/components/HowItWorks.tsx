@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { UserPlus, Wallet, Send, CheckCircle } from "lucide-react";
 
@@ -29,6 +30,16 @@ const steps = [
 ];
 
 const HowItWorks = () => {
+  const [activeStep, setActiveStep] = useState(0);
+
+  // Auto-cycle through steps
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveStep((s) => (s + 1) % steps.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="py-24 px-4 relative overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,hsl(152_100%_50%/0.04)_0%,transparent_60%)]" />
@@ -55,22 +66,29 @@ const HowItWorks = () => {
               transition={{ duration: 0.5, delay: i * 0.15, ease: "easeOut" }}
               className="relative group"
             >
-              <div className="flex flex-col items-center text-center p-6 rounded-2xl bg-card/60 border border-border hover:border-primary/40 transition-all duration-300 hover:bg-card">
-                {/* Step number */}
+              <div className={`flex flex-col items-center text-center p-6 rounded-2xl bg-card/60 border transition-all duration-500 ${
+                activeStep === i
+                  ? "border-primary/60 bg-card shadow-[0_0_30px_hsl(152_100%_50%/0.08)]"
+                  : "border-border hover:border-primary/40 hover:bg-card"
+              }`}>
                 <span className="font-display text-xs tracking-widest text-primary/60 mb-4">
                   STEP {step.step}
                 </span>
 
-                {/* Icon circle */}
                 <motion.div
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:box-glow transition-shadow duration-300"
+                  animate={activeStep === i ? { scale: [1, 1.1, 1], rotate: [0, 5, 0] } : {}}
+                  transition={{ duration: 0.6 }}
+                  className={`w-16 h-16 rounded-2xl bg-primary/10 border flex items-center justify-center mb-5 transition-all duration-500 ${
+                    activeStep === i ? "border-primary/50 box-glow" : "border-primary/20"
+                  }`}
                 >
                   <step.icon className="w-7 h-7 text-primary" />
                 </motion.div>
 
                 {/* Pulse dot on the line */}
-                <div className="hidden lg:block absolute top-[96px] left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-primary/60 animate-pulse-glow" />
+                <div className={`hidden lg:block absolute top-[96px] left-1/2 -translate-x-1/2 w-3 h-3 rounded-full transition-all duration-500 ${
+                  activeStep === i ? "bg-primary scale-125" : "bg-primary/40 animate-pulse-glow"
+                }`} />
 
                 <h3 className="font-display text-lg font-semibold text-foreground mb-2">
                   {step.title}
@@ -119,7 +137,5 @@ const LiveCounter = ({ label, base, rate }: { label: string; base: number; rate:
     </div>
   );
 };
-
-import { useState, useEffect } from "react";
 
 export default HowItWorks;

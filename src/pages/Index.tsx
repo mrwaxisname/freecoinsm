@@ -1,9 +1,10 @@
 import CryptoTicker from "@/components/CryptoTicker";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import LiveActivity from "@/components/LiveActivity";
+import HowItWorks from "@/components/HowItWorks";
 import FeaturesSection from "@/components/FeaturesSection";
 import CryptoList from "@/components/CryptoList";
+import LiveActivity from "@/components/LiveActivity";
 import ReceiptSection from "@/components/ReceiptSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FAQSection from "@/components/FAQSection";
@@ -11,7 +12,6 @@ import Footer from "@/components/Footer";
 import FakeNotifications from "@/components/FakeNotifications";
 import ScrollReveal from "@/components/ScrollReveal";
 import ParticleBackground from "@/components/ParticleBackground";
-import HowItWorks from "@/components/HowItWorks";
 
 const Index = () => {
   return (
@@ -23,7 +23,7 @@ const Index = () => {
         <HeroSection />
       </ScrollReveal>
       <ScrollReveal direction="up">
-        <LiveActivity />
+        <HowItWorks />
       </ScrollReveal>
       <ScrollReveal direction="left" delay={0.1}>
         <FeaturesSection />
@@ -31,8 +31,8 @@ const Index = () => {
       <ScrollReveal direction="right" delay={0.1}>
         <CryptoList />
       </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.1}>
-        <HowItWorks />
+      <ScrollReveal direction="up">
+        <LiveActivity />
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
         <ReceiptSection />
@@ -43,9 +43,7 @@ const Index = () => {
       <ScrollReveal direction="up">
         <FAQSection />
       </ScrollReveal>
-      <ScrollReveal direction="up">
-        <Footer />
-      </ScrollReveal>
+      <Footer />
       <FakeNotifications />
     </div>
   );
