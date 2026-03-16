@@ -5,6 +5,7 @@ import HowItWorks from "@/components/HowItWorks";
 import FeaturesSection from "@/components/FeaturesSection";
 import CryptoList from "@/components/CryptoList";
 import LiveActivity from "@/components/LiveActivity";
+import PlatformPulseSection from "@/components/PlatformPulseSection";
 import ReceiptSection from "@/components/ReceiptSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FAQSection from "@/components/FAQSection";
@@ -15,7 +16,7 @@ import ParticleBackground from "@/components/ParticleBackground";
 
 const Index = () => {
   return (
-    <div className="min-h-screen w-full bg-background relative overflow-x-hidden">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-background">
       <ParticleBackground />
       <CryptoTicker />
       <Navbar />
@@ -27,6 +28,9 @@ const Index = () => {
       </ScrollReveal>
       <ScrollReveal direction="left" delay={0.1}>
         <FeaturesSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.05}>
+        <PlatformPulseSection />
       </ScrollReveal>
       <ScrollReveal direction="right" delay={0.1}>
         <CryptoList />
