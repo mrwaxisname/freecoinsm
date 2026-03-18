@@ -1,6 +1,7 @@
 import CryptoTicker from "@/components/CryptoTicker";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import TrustedPartnersStrip from "@/components/TrustedPartnersStrip";
 import HowItWorks from "@/components/HowItWorks";
 import FeaturesSection from "@/components/FeaturesSection";
 import CryptoList from "@/components/CryptoList";
