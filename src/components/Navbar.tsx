@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import logoIcon from "@/assets/logo-icon.png";
+import AnimatedLogo from "@/components/AnimatedLogo";
 
 const LOGIN_URL = "https://freecoinsms.site/login";
 
@@ -17,10 +17,7 @@ const Navbar = () => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${scrolled ? "bg-background/95 backdrop-blur-2xl border-border shadow-lg shadow-primary/5" : "bg-transparent backdrop-blur-none border-transparent"}`}>
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
-        <div className="flex items-center gap-2">
-          <img src={logoIcon} alt="FREECOINSMS logo" className="w-8 h-8" />
-          <span className="font-display font-bold text-foreground tracking-wider">FREECOINSMS</span>
-        </div>
+        <AnimatedLogo size="md" />
         <div className="hidden md:flex items-center gap-8">
           {["Home", "Features", "About", "Contact"].map((item) => (
             <a key={item} href={`#${item.toLowerCase()}`} className="text-muted-foreground hover:text-primary transition-colors text-sm">
