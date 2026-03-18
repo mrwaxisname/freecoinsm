@@ -7,6 +7,8 @@ import FeaturesSection from "@/components/FeaturesSection";
 import CryptoList from "@/components/CryptoList";
 import LiveActivity from "@/components/LiveActivity";
 import PlatformPulseSection from "@/components/PlatformPulseSection";
+import SecurityShieldSection from "@/components/SecurityShieldSection";
+import GlobalStatsBanner from "@/components/GlobalStatsBanner";
 import ReceiptSection from "@/components/ReceiptSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FAQSection from "@/components/FAQSection";
@@ -28,6 +30,9 @@ const Index = () => {
         <TrustedPartnersStrip />
       </ScrollReveal>
       <ScrollReveal direction="up">
+        <GlobalStatsBanner />
+      </ScrollReveal>
+      <ScrollReveal direction="up">
         <HowItWorks />
       </ScrollReveal>
       <ScrollReveal direction="left" delay={0.1}>
@@ -35,6 +40,9 @@ const Index = () => {
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.05}>
         <PlatformPulseSection />
+      </ScrollReveal>
+      <ScrollReveal direction="scale" delay={0.1}>
+        <SecurityShieldSection />
       </ScrollReveal>
       <ScrollReveal direction="right" delay={0.1}>
         <CryptoList />

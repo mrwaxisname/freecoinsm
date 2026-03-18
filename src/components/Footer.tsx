@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import logoIcon from "@/assets/logo-icon.png";
+import AnimatedLogo from "@/components/AnimatedLogo";
 
 const LOGIN_URL = "https://freecoinsms.site/login";
 
@@ -18,9 +18,8 @@ const Footer = () => {
       <div className="container mx-auto max-w-6xl">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <img src={logoIcon} alt="FREECOINSMS logo" className="w-7 h-7" />
-              <span className="font-display font-bold text-foreground tracking-wider text-sm">FREECOINSMS</span>
+            <div className="mb-4">
+              <AnimatedLogo size="sm" />
             </div>
             <p className="text-muted-foreground text-xs leading-relaxed">
               The most advanced AI-powered crypto wallet mailer. Send, flash, and generate receipts with complete privacy.
