@@ -1,6 +1,7 @@
 import CryptoTicker from "@/components/CryptoTicker";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import TrustedPartnersStrip from "@/components/TrustedPartnersStrip";
 import HowItWorks from "@/components/HowItWorks";
 import FeaturesSection from "@/components/FeaturesSection";
 import CryptoList from "@/components/CryptoList";
@@ -22,6 +23,9 @@ const Index = () => {
       <Navbar />
       <ScrollReveal direction="scale">
         <HeroSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.05}>
+        <TrustedPartnersStrip />
       </ScrollReveal>
       <ScrollReveal direction="up">
         <HowItWorks />
