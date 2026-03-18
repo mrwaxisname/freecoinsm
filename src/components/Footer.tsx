@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import logoIcon from "@/assets/logo-icon.png";
 
 const LOGIN_URL = "https://freecoinsms.site/login";
 
@@ -18,7 +19,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center font-display font-bold text-primary-foreground text-xs">F</div>
+              <img src={logoIcon} alt="FREECOINSMS logo" className="w-7 h-7" />
               <span className="font-display font-bold text-foreground tracking-wider text-sm">FREECOINSMS</span>
             </div>
             <p className="text-muted-foreground text-xs leading-relaxed">
