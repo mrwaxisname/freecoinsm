@@ -24,6 +24,9 @@ const Index = () => {
       <ScrollReveal direction="scale">
         <HeroSection />
       </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.05}>
+        <TrustedPartnersStrip />
+      </ScrollReveal>
       <ScrollReveal direction="up">
         <HowItWorks />
       </ScrollReveal>
