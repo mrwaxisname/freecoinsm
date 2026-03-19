@@ -21,7 +21,7 @@ const BackgroundSwitcher = ({ current, onChange }: Props) => {
 
   return (
     <motion.div
-      className="fixed bottom-6 right-6 z-50 flex flex-col-reverse items-end gap-2"
+      className="fixed bottom-24 right-6 z-50 flex flex-col-reverse items-end gap-2"
       onHoverStart={() => setExpanded(true)}
       onHoverEnd={() => setExpanded(false)}
     >
