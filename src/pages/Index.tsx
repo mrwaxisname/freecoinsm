@@ -23,21 +23,27 @@ const Index = () => {
       <ParticleBackground />
       <CryptoTicker />
       <Navbar />
-      <ScrollReveal direction="scale">
-        <HeroSection />
-      </ScrollReveal>
+      <section id="home">
+        <ScrollReveal direction="scale">
+          <HeroSection />
+        </ScrollReveal>
+      </section>
       <ScrollReveal direction="up" delay={0.05}>
         <TrustedPartnersStrip />
       </ScrollReveal>
       <ScrollReveal direction="up">
         <GlobalStatsBanner />
       </ScrollReveal>
-      <ScrollReveal direction="up">
-        <HowItWorks />
-      </ScrollReveal>
-      <ScrollReveal direction="left" delay={0.1}>
-        <FeaturesSection />
-      </ScrollReveal>
+      <section id="about">
+        <ScrollReveal direction="up">
+          <HowItWorks />
+        </ScrollReveal>
+      </section>
+      <section id="features">
+        <ScrollReveal direction="left" delay={0.1}>
+          <FeaturesSection />
+        </ScrollReveal>
+      </section>
       <ScrollReveal direction="up" delay={0.05}>
         <PlatformPulseSection />
       </ScrollReveal>
@@ -59,7 +65,9 @@ const Index = () => {
       <ScrollReveal direction="up">
         <FAQSection />
       </ScrollReveal>
-      <Footer />
+      <section id="contact">
+        <Footer />
+      </section>
       <FakeNotifications />
     </div>
   );
