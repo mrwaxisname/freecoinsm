@@ -20,7 +20,16 @@ const Navbar = () => {
         <AnimatedLogo size="md" />
         <div className="hidden md:flex items-center gap-8">
           {["Home", "Features", "About", "Contact"].map((item) => (
-            <a key={item} href={`#${item.toLowerCase()}`} className="text-muted-foreground hover:text-primary transition-colors text-sm">
+            <a
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              onClick={(e) => {
+                e.preventDefault();
+                const el = document.getElementById(item.toLowerCase());
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="text-muted-foreground hover:text-primary transition-colors text-sm"
+            >
               {item}
             </a>
           ))}
