@@ -1,3 +1,4 @@
+import { useState } from "react";
 import CryptoTicker from "@/components/CryptoTicker";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -16,11 +17,20 @@ import Footer from "@/components/Footer";
 import FakeNotifications from "@/components/FakeNotifications";
 import ScrollReveal from "@/components/ScrollReveal";
 import ParticleBackground from "@/components/ParticleBackground";
+import MatrixRainBackground from "@/components/MatrixRainBackground";
+import GridPulseBackground from "@/components/GridPulseBackground";
+import BackgroundSwitcher, { type BgMode } from "@/components/BackgroundSwitcher";
+import FloatingWidgets from "@/components/FloatingWidgets";
 
 const Index = () => {
+  const [bgMode, setBgMode] = useState<BgMode>("particles");
+
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-background">
-      <ParticleBackground />
+      {bgMode === "particles" && <ParticleBackground />}
+      {bgMode === "matrix" && <MatrixRainBackground />}
+      {bgMode === "grid" && <GridPulseBackground />}
+
       <CryptoTicker />
       <Navbar />
       <section id="home">
@@ -69,6 +79,8 @@ const Index = () => {
         <Footer />
       </section>
       <FakeNotifications />
+      <FloatingWidgets />
+      <BackgroundSwitcher current={bgMode} onChange={setBgMode} />
     </div>
   );
 };
