@@ -45,7 +45,19 @@ const Navbar = () => {
       {open && (
         <div className="md:hidden bg-background border-t border-border p-4 space-y-3">
           {["Home", "Features", "About", "Contact"].map((item) => (
-            <a key={item} href={`#${item.toLowerCase()}`} className="block text-muted-foreground hover:text-primary text-sm">{item}</a>
+            <a
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              onClick={(e) => {
+                e.preventDefault();
+                setOpen(false);
+                const el = document.getElementById(item.toLowerCase());
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="block text-muted-foreground hover:text-primary text-sm"
+            >
+              {item}
+            </a>
           ))}
           <a href={LOGIN_URL} className="block text-muted-foreground hover:text-primary text-sm">Login</a>
           <a href={LOGIN_URL} className="block w-full bg-primary text-primary-foreground py-2 rounded-lg font-semibold text-sm text-center">Get Started</a>

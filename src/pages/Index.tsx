@@ -65,7 +65,9 @@ const Index = () => {
       <ScrollReveal direction="up">
         <FAQSection />
       </ScrollReveal>
-      <Footer />
+      <section id="contact">
+        <Footer />
+      </section>
       <FakeNotifications />
     </div>
   );
