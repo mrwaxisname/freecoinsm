@@ -17,6 +17,9 @@ import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import FakeNotifications from "@/components/FakeNotifications";
 import ScrollReveal from "@/components/ScrollReveal";
+import ComplianceSection from "@/components/ComplianceSection";
+import APIPreviewSection from "@/components/APIPreviewSection";
+import DashboardPreview from "@/components/DashboardPreview";
 import ParticleBackground from "@/components/ParticleBackground";
 import MatrixRainBackground from "@/components/MatrixRainBackground";
 import GridPulseBackground from "@/components/GridPulseBackground";
@@ -58,6 +61,9 @@ const Index = () => {
       <ScrollReveal direction="up" delay={0.05}>
         <PlatformPulseSection />
       </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
+        <DashboardPreview />
+      </ScrollReveal>
       <ScrollReveal direction="scale" delay={0.1}>
         <SecurityShieldSection />
       </ScrollReveal>
@@ -66,6 +72,12 @@ const Index = () => {
       </ScrollReveal>
       <ScrollReveal direction="up">
         <LiveActivity />
+      </ScrollReveal>
+      <ScrollReveal direction="left" delay={0.1}>
+        <ComplianceSection />
+      </ScrollReveal>
+      <ScrollReveal direction="right" delay={0.1}>
+        <APIPreviewSection />
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
         <ReceiptSection />
