@@ -12,6 +12,7 @@ import SecurityShieldSection from "@/components/SecurityShieldSection";
 import GlobalStatsBanner from "@/components/GlobalStatsBanner";
 import ReceiptSection from "@/components/ReceiptSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import PricingSection from "@/components/PricingSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import FakeNotifications from "@/components/FakeNotifications";
@@ -72,6 +73,11 @@ const Index = () => {
       <ScrollReveal direction="scale" delay={0.1}>
         <TestimonialsSection />
       </ScrollReveal>
+      <section id="pricing">
+        <ScrollReveal direction="up" delay={0.1}>
+          <PricingSection />
+        </ScrollReveal>
+      </section>
       <ScrollReveal direction="up">
         <FAQSection />
       </ScrollReveal>
