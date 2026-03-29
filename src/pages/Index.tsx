@@ -61,6 +61,9 @@ const Index = () => {
       <ScrollReveal direction="up" delay={0.05}>
         <PlatformPulseSection />
       </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
+        <DashboardPreview />
+      </ScrollReveal>
       <ScrollReveal direction="scale" delay={0.1}>
         <SecurityShieldSection />
       </ScrollReveal>
