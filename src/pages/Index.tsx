@@ -73,6 +73,12 @@ const Index = () => {
       <ScrollReveal direction="up">
         <LiveActivity />
       </ScrollReveal>
+      <ScrollReveal direction="left" delay={0.1}>
+        <ComplianceSection />
+      </ScrollReveal>
+      <ScrollReveal direction="right" delay={0.1}>
+        <APIPreviewSection />
+      </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
         <ReceiptSection />
       </ScrollReveal>
