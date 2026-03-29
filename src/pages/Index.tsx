@@ -12,6 +12,7 @@ import SecurityShieldSection from "@/components/SecurityShieldSection";
 import GlobalStatsBanner from "@/components/GlobalStatsBanner";
 import ReceiptSection from "@/components/ReceiptSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import PricingSection from "@/components/PricingSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import FakeNotifications from "@/components/FakeNotifications";
