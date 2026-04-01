@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import AnimatedLogo from "@/components/AnimatedLogo";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const LOGIN_URL = "https://freecoinsms.site/login";
 
@@ -37,6 +38,7 @@ const Navbar = () => {
           <a href={LOGIN_URL} className="bg-primary text-primary-foreground px-5 py-2 rounded-lg font-semibold text-sm hover:opacity-90 transition-opacity">
             Get Started
           </a>
+          <ThemeToggle />
         </div>
         <button className="md:hidden text-foreground" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
