@@ -81,6 +81,9 @@ const Index = () => {
         <APIPreviewSection />
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
+        <RoadmapSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
         <ReceiptSection />
       </ScrollReveal>
       <ScrollReveal direction="scale" delay={0.1}>
