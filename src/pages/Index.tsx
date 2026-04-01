@@ -98,6 +98,9 @@ const Index = () => {
       <ScrollReveal direction="up">
         <FAQSection />
       </ScrollReveal>
+      <ScrollReveal direction="scale" delay={0.05}>
+        <NewsletterSection />
+      </ScrollReveal>
       <section id="contact">
         <Footer />
       </section>
