@@ -25,6 +25,7 @@ import MatrixRainBackground from "@/components/MatrixRainBackground";
 import GridPulseBackground from "@/components/GridPulseBackground";
 import BackgroundSwitcher, { type BgMode } from "@/components/BackgroundSwitcher";
 import FloatingWidgets from "@/components/FloatingWidgets";
+import RoadmapSection from "@/components/RoadmapSection";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -78,6 +79,9 @@ const Index = () => {
       </ScrollReveal>
       <ScrollReveal direction="right" delay={0.1}>
         <APIPreviewSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
+        <RoadmapSection />
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
         <ReceiptSection />
