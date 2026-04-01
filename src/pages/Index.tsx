@@ -26,6 +26,7 @@ import GridPulseBackground from "@/components/GridPulseBackground";
 import BackgroundSwitcher, { type BgMode } from "@/components/BackgroundSwitcher";
 import FloatingWidgets from "@/components/FloatingWidgets";
 import RoadmapSection from "@/components/RoadmapSection";
+import NewsletterSection from "@/components/NewsletterSection";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");

@@ -9,7 +9,8 @@ html {
 }
 
 @layer base {
-  :root {
+  :root,
+  .dark {
     --background: 150 10% 4%;
     --foreground: 0 0% 95%;
 
@@ -51,6 +52,48 @@ html {
 
     --neon-glow: 0 0 20px hsl(152 100% 50% / 0.3), 0 0 40px hsl(152 100% 50% / 0.1);
     --neon-glow-strong: 0 0 20px hsl(152 100% 50% / 0.5), 0 0 60px hsl(152 100% 50% / 0.2);
+  }
+
+  .light {
+    --background: 150 10% 97%;
+    --foreground: 150 10% 8%;
+
+    --card: 150 10% 100%;
+    --card-foreground: 150 10% 8%;
+
+    --popover: 150 10% 100%;
+    --popover-foreground: 150 10% 8%;
+
+    --primary: 152 80% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 10% 92%;
+    --secondary-foreground: 150 10% 20%;
+
+    --muted: 150 8% 90%;
+    --muted-foreground: 150 5% 40%;
+
+    --accent: 152 80% 35%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 150 10% 85%;
+    --input: 150 10% 85%;
+    --ring: 152 80% 35%;
+
+    --sidebar-background: 150 10% 97%;
+    --sidebar-foreground: 150 10% 8%;
+    --sidebar-primary: 152 80% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 150 10% 92%;
+    --sidebar-accent-foreground: 150 10% 8%;
+    --sidebar-border: 150 10% 85%;
+    --sidebar-ring: 152 80% 35%;
+
+    --neon-glow: 0 0 15px hsl(152 80% 35% / 0.15), 0 0 30px hsl(152 80% 35% / 0.05);
+    --neon-glow-strong: 0 0 15px hsl(152 80% 35% / 0.25), 0 0 40px hsl(152 80% 35% / 0.1);
   }
 }
 
