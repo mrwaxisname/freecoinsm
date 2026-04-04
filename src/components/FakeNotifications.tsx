@@ -26,7 +26,6 @@ function randomNotification() {
 const FakeNotifications = () => {
   const [notification, setNotification] = useState<{ name: string; country: string; text: string; id: number } | null>(null);
   const [visible, setVisible] = useState(false);
-  const [onlineUsers, setOnlineUsers] = useState(1247);
 
   useEffect(() => {
     const show = () => {
@@ -39,37 +38,22 @@ const FakeNotifications = () => {
     return () => { clearTimeout(initial); clearInterval(interval); };
   }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setOnlineUsers((u) => u + Math.floor(Math.random() * 5) - 2);
-    }, 8000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <>
-      {/* Online users indicator */}
-      <div className="fixed top-20 right-4 z-[55] hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-card/80 backdrop-blur-md border border-border text-xs">
-        <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-        <span className="text-muted-foreground">
-          <span className="text-primary font-display font-bold">{onlineUsers.toLocaleString()}</span> online
-        </span>
-      </div>
-
-      {/* Notification toast */}
+      {/* Notification toast - top right under navbar */}
       {notification && (
         <div
-          className={`fixed bottom-6 left-6 z-[60] max-w-xs transition-all duration-500 ${
-            visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0 pointer-events-none"
+          className={`fixed top-20 right-4 z-[55] max-w-xs transition-all duration-500 ${
+            visible ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0 pointer-events-none"
           }`}
         >
-          <div className="flex items-center gap-3 bg-card/95 backdrop-blur-md border border-border rounded-xl p-4 shadow-lg shadow-primary/5">
-            <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
-            <div className="flex-1">
-              <p className="text-sm font-semibold text-foreground">
+          <div className="flex items-center gap-3 bg-card/95 backdrop-blur-md border border-border rounded-xl p-3 shadow-lg shadow-primary/5">
+            <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-semibold text-foreground truncate">
                 {notification.country} {notification.name}
               </p>
-              <p className="text-xs text-muted-foreground">{notification.text}</p>
+              <p className="text-[11px] text-muted-foreground truncate">{notification.text}</p>
             </div>
             <ArrowUpRight className="w-3 h-3 text-primary shrink-0" />
           </div>

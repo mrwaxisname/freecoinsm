@@ -27,6 +27,10 @@ import BackgroundSwitcher, { type BgMode } from "@/components/BackgroundSwitcher
 import FloatingWidgets from "@/components/FloatingWidgets";
 import RoadmapSection from "@/components/RoadmapSection";
 import NewsletterSection from "@/components/NewsletterSection";
+import TeamSection from "@/components/TeamSection";
+import PressMentionsStrip from "@/components/PressMentionsStrip";
+import LiveChatWidget from "@/components/LiveChatWidget";
+import TrustMetricsSection from "@/components/TrustMetricsSection";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -46,6 +50,9 @@ const Index = () => {
       </section>
       <ScrollReveal direction="up" delay={0.05}>
         <TrustedPartnersStrip />
+      </ScrollReveal>
+      <ScrollReveal direction="up">
+        <PressMentionsStrip />
       </ScrollReveal>
       <ScrollReveal direction="up">
         <GlobalStatsBanner />
@@ -69,6 +76,9 @@ const Index = () => {
       <ScrollReveal direction="scale" delay={0.1}>
         <SecurityShieldSection />
       </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
+        <TrustMetricsSection />
+      </ScrollReveal>
       <ScrollReveal direction="right" delay={0.1}>
         <CryptoList />
       </ScrollReveal>
@@ -83,6 +93,9 @@ const Index = () => {
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
         <RoadmapSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
+        <TeamSection />
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
         <ReceiptSection />
@@ -106,6 +119,7 @@ const Index = () => {
       </section>
       <FakeNotifications />
       <FloatingWidgets />
+      <LiveChatWidget />
       <BackgroundSwitcher current={bgMode} onChange={setBgMode} />
     </div>
   );
