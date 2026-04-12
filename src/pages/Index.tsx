@@ -31,6 +31,7 @@ import TeamSection from "@/components/TeamSection";
 import PressMentionsStrip from "@/components/PressMentionsStrip";
 import LiveChatWidget from "@/components/LiveChatWidget";
 import TrustMetricsSection from "@/components/TrustMetricsSection";
+import MobileAppSection from "@/components/MobileAppSection";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -110,6 +111,9 @@ const Index = () => {
       </section>
       <ScrollReveal direction="up">
         <FAQSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
+        <MobileAppSection />
       </ScrollReveal>
       <ScrollReveal direction="scale" delay={0.05}>
         <NewsletterSection />
