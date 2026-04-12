@@ -31,6 +31,7 @@ import TeamSection from "@/components/TeamSection";
 import PressMentionsStrip from "@/components/PressMentionsStrip";
 import LiveChatWidget from "@/components/LiveChatWidget";
 import TrustMetricsSection from "@/components/TrustMetricsSection";
+import MobileAppSection from "@/components/MobileAppSection";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
