@@ -32,6 +32,7 @@ import PressMentionsStrip from "@/components/PressMentionsStrip";
 import LiveChatWidget from "@/components/LiveChatWidget";
 import TrustMetricsSection from "@/components/TrustMetricsSection";
 import MobileAppSection from "@/components/MobileAppSection";
+import BlogNewsSection from "@/components/BlogNewsSection";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -44,11 +45,15 @@ const Index = () => {
 
       <CryptoTicker />
       <Navbar />
+
+      {/* 1. Hero — first impression */}
       <section id="home">
         <ScrollReveal direction="scale">
           <HeroSection />
         </ScrollReveal>
       </section>
+
+      {/* 2. Social proof strip — immediate credibility */}
       <ScrollReveal direction="up" delay={0.05}>
         <TrustedPartnersStrip />
       </ScrollReveal>
@@ -58,69 +63,101 @@ const Index = () => {
       <ScrollReveal direction="up">
         <GlobalStatsBanner />
       </ScrollReveal>
+
+      {/* 3. How it works — explain the product */}
       <section id="about">
         <ScrollReveal direction="up">
           <HowItWorks />
         </ScrollReveal>
       </section>
+
+      {/* 4. Features — what you get */}
       <section id="features">
         <ScrollReveal direction="left" delay={0.1}>
           <FeaturesSection />
         </ScrollReveal>
       </section>
-      <ScrollReveal direction="up" delay={0.05}>
-        <PlatformPulseSection />
-      </ScrollReveal>
+
+      {/* 5. Live dashboard preview — show the product */}
       <ScrollReveal direction="up" delay={0.1}>
         <DashboardPreview />
       </ScrollReveal>
+
+      {/* 6. Supported assets — depth of offering */}
+      <ScrollReveal direction="right" delay={0.1}>
+        <CryptoList />
+      </ScrollReveal>
+
+      {/* 7. Platform health & live activity — real-time trust */}
+      <ScrollReveal direction="up" delay={0.05}>
+        <PlatformPulseSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up">
+        <LiveActivity />
+      </ScrollReveal>
+
+      {/* 8. Security & compliance — risk mitigation */}
       <ScrollReveal direction="scale" delay={0.1}>
         <SecurityShieldSection />
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
         <TrustMetricsSection />
       </ScrollReveal>
-      <ScrollReveal direction="right" delay={0.1}>
-        <CryptoList />
-      </ScrollReveal>
-      <ScrollReveal direction="up">
-        <LiveActivity />
-      </ScrollReveal>
       <ScrollReveal direction="left" delay={0.1}>
         <ComplianceSection />
+      </ScrollReveal>
+
+      {/* 9. Receipts & API — advanced capabilities */}
+      <ScrollReveal direction="up" delay={0.1}>
+        <ReceiptSection />
       </ScrollReveal>
       <ScrollReveal direction="right" delay={0.1}>
         <APIPreviewSection />
       </ScrollReveal>
+
+      {/* 10. Mobile app — cross-platform reach */}
       <ScrollReveal direction="up" delay={0.1}>
-        <RoadmapSection />
+        <MobileAppSection />
       </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.1}>
-        <TeamSection />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.1}>
-        <ReceiptSection />
-      </ScrollReveal>
+
+      {/* 11. Testimonials — user validation */}
       <ScrollReveal direction="scale" delay={0.1}>
         <TestimonialsSection />
       </ScrollReveal>
+
+      {/* 12. Pricing — conversion point */}
       <section id="pricing">
         <ScrollReveal direction="up" delay={0.1}>
           <PricingSection />
         </ScrollReveal>
       </section>
+
+      {/* 13. Team & Roadmap — transparency */}
+      <ScrollReveal direction="up" delay={0.1}>
+        <TeamSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
+        <RoadmapSection />
+      </ScrollReveal>
+
+      {/* 14. Blog/News — freshness & authority */}
+      <ScrollReveal direction="up" delay={0.1}>
+        <BlogNewsSection />
+      </ScrollReveal>
+
+      {/* 15. FAQ — objection handling */}
       <ScrollReveal direction="up">
         <FAQSection />
       </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.1}>
-        <MobileAppSection />
-      </ScrollReveal>
+
+      {/* 16. Newsletter & Footer — final engagement */}
       <ScrollReveal direction="scale" delay={0.05}>
         <NewsletterSection />
       </ScrollReveal>
       <section id="contact">
         <Footer />
       </section>
+
       <FakeNotifications />
       <FloatingWidgets />
       <LiveChatWidget />
