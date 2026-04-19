@@ -12,7 +12,6 @@ import SecurityShieldSection from "@/components/SecurityShieldSection";
 import GlobalStatsBanner from "@/components/GlobalStatsBanner";
 import ReceiptSection from "@/components/ReceiptSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import PricingSection from "@/components/PricingSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import FakeNotifications from "@/components/FakeNotifications";
@@ -46,14 +45,14 @@ const Index = () => {
       <CryptoTicker />
       <Navbar />
 
-      {/* 1. Hero — first impression */}
+      {/* 1. HERO — first impression */}
       <section id="home">
         <ScrollReveal direction="scale">
           <HeroSection />
         </ScrollReveal>
       </section>
 
-      {/* 2. Social proof strip — immediate credibility */}
+      {/* 2. INSTANT TRUST — partners + press + global stats */}
       <ScrollReveal direction="up" delay={0.05}>
         <TrustedPartnersStrip />
       </ScrollReveal>
@@ -64,31 +63,27 @@ const Index = () => {
         <GlobalStatsBanner />
       </ScrollReveal>
 
-      {/* 3. How it works — explain the product */}
+      {/* 3. PRODUCT — how it works + features */}
       <section id="about">
         <ScrollReveal direction="up">
           <HowItWorks />
         </ScrollReveal>
       </section>
-
-      {/* 4. Features — what you get */}
       <section id="features">
         <ScrollReveal direction="left" delay={0.1}>
           <FeaturesSection />
         </ScrollReveal>
       </section>
 
-      {/* 5. Live dashboard preview — show the product */}
+      {/* 4. SHOW THE PRODUCT — live dashboard + supported assets */}
       <ScrollReveal direction="up" delay={0.1}>
         <DashboardPreview />
       </ScrollReveal>
-
-      {/* 6. Supported assets — depth of offering */}
       <ScrollReveal direction="right" delay={0.1}>
         <CryptoList />
       </ScrollReveal>
 
-      {/* 7. Platform health & live activity — real-time trust */}
+      {/* 5. LIVE PLATFORM HEALTH */}
       <ScrollReveal direction="up" delay={0.05}>
         <PlatformPulseSection />
       </ScrollReveal>
@@ -96,7 +91,7 @@ const Index = () => {
         <LiveActivity />
       </ScrollReveal>
 
-      {/* 8. Security & compliance — risk mitigation */}
+      {/* 6. SECURITY & COMPLIANCE — risk mitigation */}
       <ScrollReveal direction="scale" delay={0.1}>
         <SecurityShieldSection />
       </ScrollReveal>
@@ -107,7 +102,7 @@ const Index = () => {
         <ComplianceSection />
       </ScrollReveal>
 
-      {/* 9. Receipts & API — advanced capabilities */}
+      {/* 7. ADVANCED — receipts + API */}
       <ScrollReveal direction="up" delay={0.1}>
         <ReceiptSection />
       </ScrollReveal>
@@ -115,24 +110,17 @@ const Index = () => {
         <APIPreviewSection />
       </ScrollReveal>
 
-      {/* 10. Mobile app — cross-platform reach */}
+      {/* 8. MOBILE APP */}
       <ScrollReveal direction="up" delay={0.1}>
         <MobileAppSection />
       </ScrollReveal>
 
-      {/* 11. Testimonials — user validation */}
+      {/* 9. SOCIAL PROOF — testimonials */}
       <ScrollReveal direction="scale" delay={0.1}>
         <TestimonialsSection />
       </ScrollReveal>
 
-      {/* 12. Pricing — conversion point */}
-      <section id="pricing">
-        <ScrollReveal direction="up" delay={0.1}>
-          <PricingSection />
-        </ScrollReveal>
-      </section>
-
-      {/* 13. Team & Roadmap — transparency */}
+      {/* 10. TRANSPARENCY — team + roadmap */}
       <ScrollReveal direction="up" delay={0.1}>
         <TeamSection />
       </ScrollReveal>
@@ -140,20 +128,22 @@ const Index = () => {
         <RoadmapSection />
       </ScrollReveal>
 
-      {/* 14. Blog/News — freshness & authority */}
+      {/* 11. AUTHORITY — fresh news */}
       <ScrollReveal direction="up" delay={0.1}>
         <BlogNewsSection />
       </ScrollReveal>
 
-      {/* 15. FAQ — objection handling */}
+      {/* 12. FAQ — objection handling */}
       <ScrollReveal direction="up">
         <FAQSection />
       </ScrollReveal>
 
-      {/* 16. Newsletter & Footer — final engagement */}
+      {/* 13. NEWSLETTER — final engagement */}
       <ScrollReveal direction="scale" delay={0.05}>
         <NewsletterSection />
       </ScrollReveal>
+
+      {/* 14. FOOTER */}
       <section id="contact">
         <Footer />
       </section>
