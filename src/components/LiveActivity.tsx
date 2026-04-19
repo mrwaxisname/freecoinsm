@@ -29,7 +29,7 @@ function randomTx() {
 }
 
 function generateBatch() {
-  return Array.from({ length: 8 }, () => randomTx());
+  return Array.from({ length: 12 }, () => randomTx());
 }
 
 const LiveActivity = () => {
