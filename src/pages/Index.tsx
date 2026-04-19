@@ -62,6 +62,9 @@ const Index = () => {
       <ScrollReveal direction="up">
         <GlobalStatsBanner />
       </ScrollReveal>
+      <ScrollReveal direction="up">
+        <LiveActivity />
+      </ScrollReveal>
 
       {/* 3. PRODUCT — how it works + features */}
       <section id="about">
@@ -86,9 +89,6 @@ const Index = () => {
       {/* 5. LIVE PLATFORM HEALTH */}
       <ScrollReveal direction="up" delay={0.05}>
         <PlatformPulseSection />
-      </ScrollReveal>
-      <ScrollReveal direction="up">
-        <LiveActivity />
       </ScrollReveal>
 
       {/* 6. SECURITY & COMPLIANCE — risk mitigation */}
