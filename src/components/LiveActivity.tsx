@@ -29,7 +29,7 @@ function randomTx() {
 }
 
 function generateBatch() {
-  return Array.from({ length: 8 }, () => randomTx());
+  return Array.from({ length: 12 }, () => randomTx());
 }
 
 const LiveActivity = () => {
@@ -42,12 +42,11 @@ const LiveActivity = () => {
     const interval = setInterval(() => {
       setTransactions((prev) => {
         const next = [...prev];
-        // Add new tx at top, remove from bottom
         next.pop();
         next.unshift(randomTx());
         return next;
       });
-    }, 2000);
+    }, 700);
     return () => clearInterval(interval);
   }, []);
 
