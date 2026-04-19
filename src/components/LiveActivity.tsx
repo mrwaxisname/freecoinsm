@@ -42,15 +42,6 @@ const LiveActivity = () => {
     const interval = setInterval(() => {
       setTransactions((prev) => {
         const next = [...prev];
-        // Add new tx at top, remove from bottom
-        next.pop();
-        next.unshift(randomTx());
-        return next;
-      });
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTransactions((prev) => {
-        const next = [...prev];
         next.pop();
         next.unshift(randomTx());
         return next;
