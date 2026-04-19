@@ -1,7 +1,18 @@
 import { useEffect, useState } from "react";
-import { CheckCircle2, ArrowUpRight } from "lucide-react";
 
-const names = ["James", "Sarah", "Mohammed", "Elena", "David", "Aisha", "Chen", "Maria", "Alex", "Fatima", "Omar", "Lisa", "Raj", "Anna", "Yuki", "Pedro", "Sophia", "Kwame", "Mia", "Hassan"];
+const names = [
+  "James", "Sarah", "Mohammed", "Elena", "David", "Aisha", "Chen", "Maria",
+  "Alex", "Fatima", "Omar", "Lisa", "Raj", "Anna", "Yuki", "Pedro", "Sophia",
+  "Kwame", "Mia", "Hassan", "Olivia", "Liam", "Noah", "Emma", "Ava", "Lucas",
+  "Mason", "Isabella", "Ethan", "Charlotte", "Amelia", "Benjamin", "Harper",
+  "Daniel", "Evelyn", "Henry", "Abigail", "Sebastian", "Emily", "Jackson",
+  "Adaeze", "Tunde", "Chinedu", "Ngozi", "Bisi", "Yusuf", "Zainab", "Ibrahim",
+  "Wei", "Hiroshi", "Sakura", "Min-jun", "Ji-woo", "Arjun", "Priya", "Rohan",
+  "Layla", "Khalid", "Amina", "Tariq", "Nadia", "Diego", "Camila", "Mateo",
+  "Valentina", "Lucia", "Hugo", "Léa", "Mathis", "Greta", "Lars", "Freja",
+  "Oluwaseun", "Chiamaka", "Emeka", "Folake", "Sani", "Halima", "Bola",
+  "Kenji", "Mei", "Ravi", "Ananya", "Kabir", "Rania", "Samir", "Zara",
+];
 const coins = ["BTC", "ETH", "USDT", "BNB", "SOL", "XRP", "DOGE", "LTC", "MATIC", "ADA"];
 const countries = ["🇺🇸", "🇬🇧", "🇦🇪", "🇳🇬", "🇯🇵", "🇩🇪", "🇫🇷", "🇧🇷", "🇮🇳", "🇰🇷", "🇿🇦", "🇪🇸", "🇨🇦", "🇦🇺", "🇸🇬"];
 
@@ -47,15 +58,11 @@ const FakeNotifications = () => {
             visible ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0 pointer-events-none"
           }`}
         >
-          <div className="flex items-center gap-3 bg-card/95 backdrop-blur-md border border-border rounded-xl p-3 shadow-lg shadow-primary/5">
-            <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-foreground truncate">
-                {notification.country} {notification.name}
-              </p>
-              <p className="text-[11px] text-muted-foreground truncate">{notification.text}</p>
-            </div>
-            <ArrowUpRight className="w-3 h-3 text-primary shrink-0" />
+          <div className="bg-card/95 backdrop-blur-md border border-border rounded-xl px-4 py-3 shadow-lg shadow-primary/5">
+            <p className="text-xs text-foreground leading-snug">
+              <span className="font-semibold">{notification.country} {notification.name}</span>
+              <span className="text-muted-foreground"> {notification.text}</span>
+            </p>
           </div>
         </div>
       )}
