@@ -47,7 +47,15 @@ const LiveActivity = () => {
         next.unshift(randomTx());
         return next;
       });
-    }, 2000);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTransactions((prev) => {
+        const next = [...prev];
+        next.pop();
+        next.unshift(randomTx());
+        return next;
+      });
+    }, 700);
     return () => clearInterval(interval);
   }, []);
 
