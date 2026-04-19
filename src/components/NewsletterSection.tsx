@@ -2,25 +2,58 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 const NewsletterSection = () => {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = email.trim();
+    const trimmed = email.trim().toLowerCase();
     if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       toast.error("Please enter a valid email address");
       return;
     }
+    if (trimmed.length > 255) {
+      toast.error("Email is too long");
+      return;
+    }
+
     setStatus("loading");
-    setTimeout(() => {
-      setStatus("success");
-      toast.success("You're on the list! 🎉");
-      setEmail("");
-      setTimeout(() => setStatus("idle"), 3000);
-    }, 1500);
+
+    // 1. Save subscriber to DB
+    const { error: dbError } = await supabase
+      .from("newsletter_subscribers")
+      .insert({ email: trimmed, source: "landing_page", status: "confirmed", confirmed_at: new Date().toISOString() });
+
+    if (dbError) {
+      if (dbError.code === "23505") {
+        toast.success("You're already subscribed! 🎉");
+        setStatus("success");
+        setEmail("");
+        setTimeout(() => setStatus("idle"), 3000);
+        return;
+      }
+      console.error("Subscribe error:", dbError);
+      toast.error("Something went wrong. Please try again.");
+      setStatus("idle");
+      return;
+    }
+
+    // 2. Trigger confirmation email (best-effort — won't block success)
+    try {
+      await supabase.functions.invoke("send-newsletter-welcome", {
+        body: { email: trimmed },
+      });
+    } catch (err) {
+      console.warn("Welcome email dispatch failed:", err);
+    }
+
+    setStatus("success");
+    toast.success("You're on the list! Check your inbox 🎉");
+    setEmail("");
+    setTimeout(() => setStatus("idle"), 3000);
   };
 
   return (
