@@ -78,18 +78,17 @@ const WithdrawalsCounter = () => {
 
           <div className="flex items-center gap-2 mb-6">
             <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center">
-              <ArrowDownToLine className="w-5 h-5 text-primary" />
+              <Mail className="w-5 h-5 text-primary" />
             </div>
             <div>
               <p className="text-[10px] uppercase tracking-widest text-primary font-semibold">Live • Updating now</p>
-              <h3 className="font-display text-lg md:text-xl font-bold text-foreground">Withdrawals Today</h3>
+              <h3 className="font-display text-lg md:text-xl font-bold text-foreground">Last Email Sent</h3>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
-            {/* Count */}
             <div>
-              <p className="text-xs text-muted-foreground mb-1">Total Withdrawals</p>
+              <p className="text-xs text-muted-foreground mb-1">Total Emails Sent</p>
               <motion.p
                 key={count}
                 initial={{ scale: 1.05, color: "hsl(var(--primary))" }}
@@ -104,9 +103,8 @@ const WithdrawalsCounter = () => {
               </p>
             </div>
 
-            {/* Total Volume */}
             <div>
-              <p className="text-xs text-muted-foreground mb-1">Total Volume Paid Out</p>
+              <p className="text-xs text-muted-foreground mb-1">Total Volume Sent</p>
               <motion.p
                 key={total}
                 initial={{ opacity: 0.7 }}
@@ -118,10 +116,9 @@ const WithdrawalsCounter = () => {
               <p className="text-[11px] text-muted-foreground mt-1">across {coins.length}+ assets</p>
             </div>
 
-            {/* Last withdrawal */}
             <div className="rounded-xl border border-border bg-secondary/30 p-4">
               <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-2 flex items-center gap-1">
-                <Clock className="w-3 h-3 text-primary" /> Last withdrawal
+                <Clock className="w-3 h-3 text-primary" /> Last email sent
               </p>
               <AnimatePresence mode="wait">
                 <motion.div
