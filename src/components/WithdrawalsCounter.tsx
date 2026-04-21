@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDownToLine, TrendingUp, Clock } from "lucide-react";
+import { Mail, TrendingUp, Clock } from "lucide-react";
 
 const coins = ["BTC", "ETH", "USDT", "BNB", "SOL", "XRP", "DOGE", "ADA", "MATIC", "LTC"];
 const countries = ["🇺🇸", "🇬🇧", "🇳🇬", "🇩🇪", "🇫🇷", "🇯🇵", "🇧🇷", "🇨🇦", "🇦🇺", "🇮🇳", "🇿🇦", "🇰🇷"];
