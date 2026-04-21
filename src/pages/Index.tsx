@@ -32,6 +32,7 @@ import LiveChatWidget from "@/components/LiveChatWidget";
 import TrustMetricsSection from "@/components/TrustMetricsSection";
 import MobileAppSection from "@/components/MobileAppSection";
 import BlogNewsSection from "@/components/BlogNewsSection";
+import TelegramPopup from "@/components/TelegramPopup";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -151,6 +152,7 @@ const Index = () => {
       <FakeNotifications />
       <FloatingWidgets />
       <LiveChatWidget />
+      <TelegramPopup />
       <BackgroundSwitcher current={bgMode} onChange={setBgMode} />
     </div>
   );
