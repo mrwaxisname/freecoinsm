@@ -1,66 +1,36 @@
 import { motion } from "framer-motion";
+import logoUrl from "/brand-logo.jpg";
 
 interface Props {
   size?: "sm" | "md";
 }
 
 const AnimatedLogo = ({ size = "md" }: Props) => {
-  const dim = size === "sm" ? 28 : 34;
+  const dim = size === "sm" ? 32 : 40;
   const fontSize = size === "sm" ? "text-sm" : "text-base";
 
   return (
-    <div className="flex items-center gap-2.5">
-      {/* Animated hexagon logo mark */}
-      <div className="relative" style={{ width: dim, height: dim }}>
-        {/* Outer glow ring */}
-        <motion.div
-          className="absolute inset-0 rounded-lg bg-primary/20"
-          animate={{
-            scale: [1, 1.4, 1],
-            opacity: [0.4, 0, 0.4],
-          }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+    <a href="/" className="flex items-center gap-2.5 group" aria-label="FREECOINSMS home">
+      <motion.div
+        className="relative rounded-lg overflow-hidden ring-1 ring-primary/40 shadow-md shadow-primary/20"
+        style={{ width: dim, height: dim }}
+        whileHover={{ scale: 1.06 }}
+        transition={{ type: "spring", stiffness: 300, damping: 18 }}
+      >
+        <img
+          src={logoUrl}
+          alt="FREECOINSMS logo"
+          width={dim}
+          height={dim}
+          className="w-full h-full object-cover"
+          loading="eager"
         />
-        {/* Spinning border */}
         <motion.div
-          className="absolute inset-0"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-        >
-          <div
-            className="w-full h-full rounded-lg"
-            style={{
-              background: `conic-gradient(from 0deg, hsl(var(--primary)), transparent 30%, transparent 70%, hsl(var(--primary)))`,
-              padding: 1.5,
-            }}
-          >
-            <div className="w-full h-full rounded-lg bg-background" />
-          </div>
-        </motion.div>
-        {/* Inner icon */}
-        <motion.div
-          className="absolute inset-0 flex items-center justify-center"
-          animate={{ scale: [1, 1.05, 1] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <span
-            className="font-display font-black text-primary text-glow"
-            style={{ fontSize: dim * 0.48 }}
-          >
-            F
-          </span>
-        </motion.div>
-        {/* Corner accent dots */}
-        {["-top-0.5 -right-0.5", "-bottom-0.5 -left-0.5"].map((pos, i) => (
-          <motion.span
-            key={i}
-            className={`absolute ${pos} w-1 h-1 rounded-full bg-primary`}
-            animate={{ opacity: [1, 0.3, 1] }}
-            transition={{ duration: 2, repeat: Infinity, delay: i * 1 }}
-          />
-        ))}
-      </div>
-      {/* Animated text */}
+          className="absolute inset-0 rounded-lg ring-2 ring-primary/0 group-hover:ring-primary/60"
+          animate={{ opacity: [0.3, 0.7, 0.3] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </motion.div>
       <div className="flex items-center overflow-hidden">
         {"FREECOINSMS".split("").map((char, i) => (
           <motion.span
@@ -68,14 +38,14 @@ const AnimatedLogo = ({ size = "md" }: Props) => {
             className={`font-display font-bold text-foreground tracking-wider ${fontSize}`}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.05, duration: 0.3 }}
+            transition={{ delay: i * 0.04, duration: 0.3 }}
             whileHover={{ color: "hsl(var(--primary))", y: -2 }}
           >
             {char}
           </motion.span>
         ))}
       </div>
-    </div>
+    </a>
   );
 };
 
