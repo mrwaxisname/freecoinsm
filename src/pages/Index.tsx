@@ -36,6 +36,7 @@ import TelegramPopup from "@/components/TelegramPopup";
 import LivePriceWidget from "@/components/LivePriceWidget";
 import JoinedToasts from "@/components/JoinedToasts";
 import SystemStatusBar from "@/components/SystemStatusBar";
+import WithdrawalsCounter from "@/components/WithdrawalsCounter";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -71,6 +72,9 @@ const Index = () => {
       </ScrollReveal>
       <ScrollReveal direction="up">
         <LiveActivity />
+      </ScrollReveal>
+      <ScrollReveal direction="scale" delay={0.05}>
+        <WithdrawalsCounter />
       </ScrollReveal>
 
       {/* 3. PRODUCT — how it works + features */}
