@@ -33,6 +33,9 @@ import TrustMetricsSection from "@/components/TrustMetricsSection";
 import MobileAppSection from "@/components/MobileAppSection";
 import BlogNewsSection from "@/components/BlogNewsSection";
 import TelegramPopup from "@/components/TelegramPopup";
+import LivePriceWidget from "@/components/LivePriceWidget";
+import JoinedToasts from "@/components/JoinedToasts";
+import SystemStatusBar from "@/components/SystemStatusBar";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -62,6 +65,9 @@ const Index = () => {
       </ScrollReveal>
       <ScrollReveal direction="up">
         <GlobalStatsBanner />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.05}>
+        <SystemStatusBar />
       </ScrollReveal>
       <ScrollReveal direction="up">
         <LiveActivity />
@@ -151,6 +157,8 @@ const Index = () => {
 
       <FakeNotifications />
       <FloatingWidgets />
+      <LivePriceWidget />
+      <JoinedToasts />
       <LiveChatWidget />
       <TelegramPopup />
       <BackgroundSwitcher current={bgMode} onChange={setBgMode} />
