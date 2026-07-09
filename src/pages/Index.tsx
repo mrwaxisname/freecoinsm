@@ -37,6 +37,8 @@ import LivePriceWidget from "@/components/LivePriceWidget";
 import JoinedToasts from "@/components/JoinedToasts";
 import SystemStatusBar from "@/components/SystemStatusBar";
 import WithdrawalsCounter from "@/components/WithdrawalsCounter";
+import MarketHeatmap from "@/components/MarketHeatmap";
+import LiveVolumeChart from "@/components/LiveVolumeChart";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -98,6 +100,12 @@ const Index = () => {
       </ScrollReveal>
 
       {/* 5. LIVE PLATFORM HEALTH */}
+      <ScrollReveal direction="up" delay={0.05}>
+        <MarketHeatmap />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.05}>
+        <LiveVolumeChart />
+      </ScrollReveal>
       <ScrollReveal direction="up" delay={0.05}>
         <PlatformPulseSection />
       </ScrollReveal>
