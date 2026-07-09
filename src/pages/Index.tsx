@@ -101,6 +101,12 @@ const Index = () => {
 
       {/* 5. LIVE PLATFORM HEALTH */}
       <ScrollReveal direction="up" delay={0.05}>
+        <MarketHeatmap />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.05}>
+        <LiveVolumeChart />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.05}>
         <PlatformPulseSection />
       </ScrollReveal>
 
