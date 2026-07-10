@@ -39,6 +39,7 @@ import SystemStatusBar from "@/components/SystemStatusBar";
 import WithdrawalsCounter from "@/components/WithdrawalsCounter";
 import MarketHeatmap from "@/components/MarketHeatmap";
 import LiveVolumeChart from "@/components/LiveVolumeChart";
+import PriceAlerts from "@/components/PriceAlerts";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
