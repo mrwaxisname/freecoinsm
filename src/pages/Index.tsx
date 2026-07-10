@@ -108,6 +108,9 @@ const Index = () => {
         <LiveVolumeChart />
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.05}>
+        <PriceAlerts />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.05}>
         <PlatformPulseSection />
       </ScrollReveal>
 
