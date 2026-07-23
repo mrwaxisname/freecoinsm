@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Mail, Zap, Shield, Send, Inbox, Sparkles, Layers, Timer, CheckCircle2 } from "lucide-react";
+import { Zap, Shield, Send, Inbox, Sparkles, Layers, Timer } from "lucide-react";
 import EmailTemplateManager from "./EmailTemplateManager";
 
 const PHONE = "+1 (650) 560-4192";
