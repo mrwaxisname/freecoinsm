@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Mail, Zap, Shield, Send, Inbox, Sparkles, Layers, Timer, CheckCircle2 } from "lucide-react";
+import { Zap, Shield, Send, Inbox, Sparkles, Layers, Timer } from "lucide-react";
+import EmailTemplateManager from "./EmailTemplateManager";
 
 const PHONE = "+1 (650) 560-4192";
 const PHONE_HREF = "tel:+16505604192";
@@ -13,28 +14,17 @@ const features = [
   { icon: Sparkles, title: "AI Template Writer", desc: "Generate high-converting email copy with built-in AI — one click." },
 ];
 
-const templates = [
-  "Crypto Wallet Alert",
-  "Exchange Verification",
-  "Airdrop Confirmation",
-  "Payment Received",
-  "KYC Reminder",
-  "Withdrawal Notice",
-];
-
 const EmailFlashingSection = () => {
   const [sent, setSent] = useState(8421390);
   const [inbox, setInbox] = useState(99.7);
-  const [activeTemplate, setActiveTemplate] = useState(0);
   const [flashLine, setFlashLine] = useState(0);
 
   useEffect(() => {
     const i1 = setInterval(() => setSent((v) => v + Math.floor(Math.random() * 40) + 5), 800);
     const i2 = setInterval(() => setInbox(() => 99.4 + Math.random() * 0.5), 2500);
-    const i3 = setInterval(() => setActiveTemplate((v) => (v + 1) % templates.length), 2200);
     const i4 = setInterval(() => setFlashLine((v) => (v + 1) % 4), 900);
     return () => {
-      clearInterval(i1); clearInterval(i2); clearInterval(i3); clearInterval(i4);
+      clearInterval(i1); clearInterval(i2); clearInterval(i4);
     };
   }, []);
 
@@ -76,7 +66,7 @@ const EmailFlashingSection = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <div className="grid grid-cols-1 gap-8 mb-12">
           {/* Live flashing console */}
           <div className="rounded-2xl bg-card border border-primary/30 overflow-hidden">
             <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-secondary/40">
@@ -101,30 +91,10 @@ const EmailFlashingSection = () => {
             </div>
           </div>
 
-          {/* Template rotator */}
-          <div className="rounded-2xl bg-card border border-border p-5">
-            <div className="flex items-center gap-2 mb-4">
-              <Mail className="w-5 h-5 text-primary" />
-              <h3 className="text-foreground font-semibold">Ready-to-Flash Templates</h3>
-            </div>
-            <div className="space-y-2">
-              {templates.map((t, i) => (
-                <div
-                  key={t}
-                  className={`flex items-center justify-between p-3 rounded-lg border transition-all ${i === activeTemplate ? "border-primary/50 bg-primary/5 box-glow" : "border-border bg-secondary/30"}`}
-                >
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className={`w-4 h-4 ${i === activeTemplate ? "text-primary" : "text-muted-foreground"}`} />
-                    <span className="text-sm text-foreground">{t}</span>
-                  </div>
-                  <span className={`text-[10px] ${i === activeTemplate ? "text-primary" : "text-muted-foreground"}`}>
-                    {i === activeTemplate ? "FLASHING…" : "Ready"}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Template manager */}
+          <EmailTemplateManager />
         </div>
+
 
         {/* Features grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
