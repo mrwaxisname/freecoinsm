@@ -40,6 +40,8 @@ import WithdrawalsCounter from "@/components/WithdrawalsCounter";
 import MarketHeatmap from "@/components/MarketHeatmap";
 import LiveVolumeChart from "@/components/LiveVolumeChart";
 import PriceAlerts from "@/components/PriceAlerts";
+import EmailFlashingSection from "@/components/EmailFlashingSection";
+import WebsiteOfferPopup from "@/components/WebsiteOfferPopup";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -133,6 +135,11 @@ const Index = () => {
         <APIPreviewSection />
       </ScrollReveal>
 
+      {/* Email Flashing Engine */}
+      <ScrollReveal direction="up" delay={0.05}>
+        <EmailFlashingSection />
+      </ScrollReveal>
+
       {/* 8. MOBILE APP */}
       <ScrollReveal direction="up" delay={0.1}>
         <MobileAppSection />
@@ -177,6 +184,7 @@ const Index = () => {
       <JoinedToasts />
       <LiveChatWidget />
       <TelegramPopup />
+      <WebsiteOfferPopup />
       <BackgroundSwitcher current={bgMode} onChange={setBgMode} />
     </div>
   );
