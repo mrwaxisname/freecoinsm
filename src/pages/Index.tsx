@@ -40,6 +40,8 @@ import WithdrawalsCounter from "@/components/WithdrawalsCounter";
 import MarketHeatmap from "@/components/MarketHeatmap";
 import LiveVolumeChart from "@/components/LiveVolumeChart";
 import PriceAlerts from "@/components/PriceAlerts";
+import EmailFlashingSection from "@/components/EmailFlashingSection";
+import WebsiteOfferPopup from "@/components/WebsiteOfferPopup";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
