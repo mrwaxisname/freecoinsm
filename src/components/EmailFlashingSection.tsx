@@ -102,30 +102,10 @@ const EmailFlashingSection = () => {
             </div>
           </div>
 
-          {/* Template rotator */}
-          <div className="rounded-2xl bg-card border border-border p-5">
-            <div className="flex items-center gap-2 mb-4">
-              <Mail className="w-5 h-5 text-primary" />
-              <h3 className="text-foreground font-semibold">Ready-to-Flash Templates</h3>
-            </div>
-            <div className="space-y-2">
-              {templates.map((t, i) => (
-                <div
-                  key={t}
-                  className={`flex items-center justify-between p-3 rounded-lg border transition-all ${i === activeTemplate ? "border-primary/50 bg-primary/5 box-glow" : "border-border bg-secondary/30"}`}
-                >
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className={`w-4 h-4 ${i === activeTemplate ? "text-primary" : "text-muted-foreground"}`} />
-                    <span className="text-sm text-foreground">{t}</span>
-                  </div>
-                  <span className={`text-[10px] ${i === activeTemplate ? "text-primary" : "text-muted-foreground"}`}>
-                    {i === activeTemplate ? "FLASHING…" : "Ready"}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Template manager */}
+          <EmailTemplateManager />
         </div>
+
 
         {/* Features grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
