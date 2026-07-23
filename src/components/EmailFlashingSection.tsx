@@ -14,28 +14,17 @@ const features = [
   { icon: Sparkles, title: "AI Template Writer", desc: "Generate high-converting email copy with built-in AI — one click." },
 ];
 
-const templates = [
-  "Crypto Wallet Alert",
-  "Exchange Verification",
-  "Airdrop Confirmation",
-  "Payment Received",
-  "KYC Reminder",
-  "Withdrawal Notice",
-];
-
 const EmailFlashingSection = () => {
   const [sent, setSent] = useState(8421390);
   const [inbox, setInbox] = useState(99.7);
-  const [activeTemplate, setActiveTemplate] = useState(0);
   const [flashLine, setFlashLine] = useState(0);
 
   useEffect(() => {
     const i1 = setInterval(() => setSent((v) => v + Math.floor(Math.random() * 40) + 5), 800);
     const i2 = setInterval(() => setInbox(() => 99.4 + Math.random() * 0.5), 2500);
-    const i3 = setInterval(() => setActiveTemplate((v) => (v + 1) % templates.length), 2200);
     const i4 = setInterval(() => setFlashLine((v) => (v + 1) % 4), 900);
     return () => {
-      clearInterval(i1); clearInterval(i2); clearInterval(i3); clearInterval(i4);
+      clearInterval(i1); clearInterval(i2); clearInterval(i4);
     };
   }, []);
 
