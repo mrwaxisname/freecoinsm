@@ -60,6 +60,10 @@ const Footer = () => {
                 <span className="text-muted-foreground">Uptime</span>
                 <span className="text-primary font-display">99.99%</span>
               </div>
+              <div className="flex justify-between text-xs pt-2 border-t border-border/50 mt-2">
+                <span className="text-muted-foreground">Support</span>
+                <a href="tel:+16505604192" className="text-primary font-display hover:underline">+1 (650) 560-4192</a>
+              </div>
             </div>
           </div>
         </div>
