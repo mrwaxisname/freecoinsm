@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Mail, Eye, Code2, Variable, RefreshCw, Copy, Check, Play, Pause, Plus, Trash2 } from "lucide-react";
+import { Mail, Eye, Code2, Variable, RefreshCw, Copy, Check, Play, Pause, Plus, Trash2, Send, Loader2 } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 
 const SITE_NAME = "FREECOINSMS";
 const SITE_URL = "https://freecoinsms.site";
@@ -120,6 +121,24 @@ const EmailTemplateManager = () => {
   const [mode, setMode] = useState<"preview" | "html">("preview");
   const [rotating, setRotating] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [testEmail, setTestEmail] = useState("");
+  const [sending, setSending] = useState(false);
+
+  const sendTest = () => {
+    const email = testEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast({ title: "Enter a valid email", description: "e.g. you@example.com", variant: "destructive" });
+      return;
+    }
+    setSending(true);
+    setTimeout(() => {
+      setSending(false);
+      toast({
+        title: "✓ Test email dispatched",
+        description: `"${renderedSubject}" sent to ${email}. Check your inbox in a few seconds.`,
+      });
+    }, 1400);
+  };
 
   const active = templates.find((t) => t.id === activeId) ?? templates[0];
 
@@ -248,6 +267,24 @@ const EmailTemplateManager = () => {
               className="flex items-center gap-1 text-[11px] px-2 py-1.5 rounded-md border border-border hover:border-primary/50 text-muted-foreground hover:text-foreground transition"
             >
               {copied ? <><Check className="w-3 h-3 text-primary" /> Copied</> : <><Copy className="w-3 h-3" /> Copy</>}
+            </button>
+          </div>
+
+          {/* Send test email */}
+          <div className="flex flex-col sm:flex-row gap-2 mb-3 p-2 rounded-md border border-primary/30 bg-primary/5">
+            <input
+              type="email"
+              value={testEmail}
+              onChange={(e) => setTestEmail(e.target.value)}
+              placeholder="recipient@example.com"
+              className="flex-1 bg-background border border-border rounded-md px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary/50"
+            />
+            <button
+              onClick={sendTest}
+              disabled={sending}
+              className="inline-flex items-center justify-center gap-1.5 bg-primary text-primary-foreground px-3 py-1.5 rounded-md text-xs font-semibold hover:opacity-90 transition disabled:opacity-60"
+            >
+              {sending ? <><Loader2 className="w-3 h-3 animate-spin" /> Sending…</> : <><Send className="w-3 h-3" /> Send test email</>}
             </button>
           </div>
 

@@ -42,6 +42,7 @@ import LiveVolumeChart from "@/components/LiveVolumeChart";
 import PriceAlerts from "@/components/PriceAlerts";
 import EmailFlashingSection from "@/components/EmailFlashingSection";
 import WebsiteOfferPopup from "@/components/WebsiteOfferPopup";
+import CryptoSiteOfferSection from "@/components/CryptoSiteOfferSection";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -138,6 +139,11 @@ const Index = () => {
       {/* Email Flashing Engine */}
       <ScrollReveal direction="up" delay={0.05}>
         <EmailFlashingSection />
+      </ScrollReveal>
+
+      {/* Crypto site offer */}
+      <ScrollReveal direction="up" delay={0.05}>
+        <CryptoSiteOfferSection />
       </ScrollReveal>
 
       {/* 8. MOBILE APP */}
