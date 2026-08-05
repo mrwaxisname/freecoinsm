@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { MessageCircle, Check, Sparkles, Eye } from "lucide-react";
+import { useMemo, useState } from "react";
+import { MessageCircle, Check, Sparkles, Eye, Clock } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import tplWallet from "@/assets/tpl-wallet.jpg";
 import tplExchange from "@/assets/tpl-exchange.jpg";
 import tplPresale from "@/assets/tpl-presale.jpg";
@@ -8,8 +9,13 @@ import tplAirdrop from "@/assets/tpl-airdrop.jpg";
 import tplSupport from "@/assets/tpl-support.jpg";
 
 const PHONE_DISPLAY = "+1 (650) 560-4192";
-const waLink = (style: string) =>
-  `https://wa.me/16505604192?text=${encodeURIComponent(`Hi, I want the "${style}" crypto website template for $10.`)}`;
+const WA_NUMBER = "16505604192";
+
+const speeds = [
+  { id: "standard", label: "Standard", hours: 48 },
+  { id: "express", label: "Express", hours: 24 },
+  { id: "rush", label: "Rush", hours: 12 },
+] as const;
 
 type Tpl = {
   id: string;
@@ -42,6 +48,42 @@ const included = [
 const CryptoSiteOfferSection = () => {
   const [selected, setSelected] = useState<string>(templates[0].id);
   const active = templates.find((t) => t.id === selected) ?? templates[0];
+  const [name, setName] = useState("");
+  const [project, setProject] = useState("");
+  const [email, setEmail] = useState("");
+  const [speed, setSpeed] = useState<string>("standard");
+
+  const speedOpt = speeds.find((s) => s.id === speed) ?? speeds[0];
+
+  const eta = useMemo(() => {
+    const d = new Date(Date.now() + speedOpt.hours * 3600 * 1000);
+    return d.toLocaleString(undefined, {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }, [speedOpt]);
+
+  const message = useMemo(() => {
+    const lines = [
+      `Hi FREECOINSMS, I'd like to order a crypto website ($10).`,
+      ``,
+      `• Style: ${active.name}`,
+      `• Features: ${active.tags.join(", ")}`,
+      name.trim() ? `• Name: ${name.trim()}` : null,
+      project.trim() ? `• Project / brand: ${project.trim()}` : null,
+      email.trim() ? `• Email: ${email.trim()}` : null,
+      `• Delivery: ${speedOpt.label} (~${speedOpt.hours} hours)`,
+      `• Estimated delivery: ${eta}`,
+      ``,
+      `Please confirm and send payment details.`,
+    ].filter(Boolean);
+    return lines.join("\n");
+  }, [active, name, project, email, speedOpt, eta]);
+
+  const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
 
   return (
     <section id="crypto-sites" className="py-20 px-4 relative">
@@ -127,8 +169,35 @@ const CryptoSiteOfferSection = () => {
               </li>
             ))}
           </ul>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto mb-4 text-left">
+            <Input placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
+            <Input placeholder="Project / brand name" value={project} onChange={(e) => setProject(e.target.value)} />
+            <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
+            {speeds.map((s) => (
+              <button
+                key={s.id}
+                onClick={() => setSpeed(s.id)}
+                className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${
+                  s.id === speed
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "border-border text-muted-foreground hover:border-primary/50"
+                }`}
+              >
+                {s.label} · {s.hours}h
+              </button>
+            ))}
+          </div>
+          <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground mb-4">
+            <Clock className="w-3 h-3 text-primary" /> Estimated delivery:{" "}
+            <span className="text-primary font-semibold">{eta}</span>
+          </p>
+          <pre className="text-left text-[11px] text-muted-foreground bg-background/60 border border-border rounded-lg p-3 max-w-2xl mx-auto mb-4 whitespace-pre-wrap font-sans">
+{message}
+          </pre>
           <a
-            href={waLink(active.name)}
+            href={waHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity box-glow"
