@@ -43,6 +43,9 @@ import PriceAlerts from "@/components/PriceAlerts";
 import EmailFlashingSection from "@/components/EmailFlashingSection";
 import WebsiteOfferPopup from "@/components/WebsiteOfferPopup";
 import CryptoSiteOfferSection from "@/components/CryptoSiteOfferSection";
+import DeliverabilityChecker from "@/components/DeliverabilityChecker";
+import SendingCalculator from "@/components/SendingCalculator";
+import ScrollProgressBar from "@/components/ScrollProgressBar";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -141,6 +144,14 @@ const Index = () => {
         <EmailFlashingSection />
       </ScrollReveal>
 
+      {/* Free tools */}
+      <ScrollReveal direction="up" delay={0.05}>
+        <DeliverabilityChecker />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.05}>
+        <SendingCalculator />
+      </ScrollReveal>
+
       {/* Crypto site offer */}
       <ScrollReveal direction="up" delay={0.05}>
         <CryptoSiteOfferSection />
@@ -192,6 +203,7 @@ const Index = () => {
       <TelegramPopup />
       <WebsiteOfferPopup />
       <BackgroundSwitcher current={bgMode} onChange={setBgMode} />
+      <ScrollProgressBar />
     </div>
   );
 };
