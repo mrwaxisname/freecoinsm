@@ -46,6 +46,7 @@ import CryptoSiteOfferSection from "@/components/CryptoSiteOfferSection";
 import DeliverabilityChecker from "@/components/DeliverabilityChecker";
 import SendingCalculator from "@/components/SendingCalculator";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
+import TrustScoreSection from "@/components/TrustScoreSection";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -123,6 +124,9 @@ const Index = () => {
       {/* 6. SECURITY & COMPLIANCE — risk mitigation */}
       <ScrollReveal direction="scale" delay={0.1}>
         <SecurityShieldSection />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.1}>
+        <TrustScoreSection />
       </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
         <TrustMetricsSection />
