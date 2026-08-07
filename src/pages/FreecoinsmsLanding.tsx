@@ -3,7 +3,7 @@ import { Mail, MessageSquare, Zap, ShieldCheck, Globe2, Rocket, Check } from "lu
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const LOGIN_URL = "https://freecoinsms.cfd/login";
+const LOGIN_URL = "https://freecoinsms.name.ng/login";
 const SITE_URL = "https://freecoinsms.site";
 
 const features = [
