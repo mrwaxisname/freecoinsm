@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TrendingUp, TrendingDown, Flame } from "lucide-react";
 
-const LOGIN_URL = "https://freecoinsms.cfd/login";
+const LOGIN_URL = "https://freecoinsms.name.ng/login";
 
 const initialCryptos = [
   { symbol: "BTC", name: "BITCOIN", price: 67234.56, letter: "₿", color: "from-amber-500/20 to-amber-600/5" },

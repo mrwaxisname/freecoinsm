@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import AnimatedLogo from "@/components/AnimatedLogo";
 
-const LOGIN_URL = "https://freecoinsms.cfd/login";
+const LOGIN_URL = "https://freecoinsms.name.ng/login";
 
 const Footer = () => {
   const [totalTx, setTotalTx] = useState(1458923);
