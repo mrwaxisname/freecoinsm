@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const platforms = ["Binance", "Cash App", "Trust Wallet", "Coinbase", "PayPal", "Bybit", "Zelle", "Venmo", "OKX", "Gcash", "Bitcoin", "Roqqu"];
 
-const LOGIN_URL = "https://freecoinsms.site/login";
+const LOGIN_URL = "https://freecoinsms.cfd/login";
 
 const ReceiptSection = () => {
   const [receiptData, setReceiptData] = useState({

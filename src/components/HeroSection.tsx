@@ -2,7 +2,7 @@ import { ArrowRight, Shield, Zap, Globe, Eye } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const LOGIN_URL = "https://freecoinsms.site/login";
+const LOGIN_URL = "https://freecoinsms.cfd/login";
 
 const CountUp = ({ end, suffix = "", prefix = "" }: { end: number; suffix?: string; prefix?: string }) => {
   const [count, setCount] = useState(0);
