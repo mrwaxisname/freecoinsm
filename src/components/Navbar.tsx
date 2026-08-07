@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import AnimatedLogo from "@/components/AnimatedLogo";
 import ThemeToggle from "@/components/ThemeToggle";
 
-const LOGIN_URL = "https://freecoinsms.site/login";
+const LOGIN_URL = "https://freecoinsms.cfd/login";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
