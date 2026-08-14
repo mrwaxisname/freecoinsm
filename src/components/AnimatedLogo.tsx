@@ -1,5 +1,8 @@
 import { motion } from "framer-motion";
-const logoUrl = "/app-icon-192.png";
+import { useTheme } from "@/hooks/use-theme";
+
+const LOGO_LIGHT = "/app-icon-192.png";
+const LOGO_DARK = "/app-icon-dark-192.png";
 
 interface Props {
   size?: "sm" | "md";
@@ -8,6 +11,8 @@ interface Props {
 const AnimatedLogo = ({ size = "md" }: Props) => {
   const dim = size === "sm" ? 32 : 40;
   const fontSize = size === "sm" ? "text-sm" : "text-base";
+  const { theme } = useTheme();
+  const logoUrl = theme === "dark" ? LOGO_DARK : LOGO_LIGHT;
 
   return (
     <a href="/" className="flex items-center gap-2.5 group" aria-label="FREECOINSMS home">
