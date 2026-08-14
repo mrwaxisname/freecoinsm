@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import logoUrl from "/brand-logo.jpg";
+const logoUrl = "/app-icon-192.png";
 
 interface Props {
   size?: "sm" | "md";
