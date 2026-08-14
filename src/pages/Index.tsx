@@ -47,6 +47,7 @@ import DeliverabilityChecker from "@/components/DeliverabilityChecker";
 import SendingCalculator from "@/components/SendingCalculator";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import TrustScoreSection from "@/components/TrustScoreSection";
+import InstallAppPrompt from "@/components/InstallAppPrompt";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -208,6 +209,7 @@ const Index = () => {
       <WebsiteOfferPopup />
       <BackgroundSwitcher current={bgMode} onChange={setBgMode} />
       <ScrollProgressBar />
+      <InstallAppPrompt />
     </div>
   );
 };
