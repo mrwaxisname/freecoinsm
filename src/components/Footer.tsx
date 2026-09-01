@@ -62,7 +62,7 @@ const Footer = () => {
               </div>
               <div className="flex justify-between text-xs pt-2 border-t border-border/50 mt-2">
                 <span className="text-muted-foreground">Support</span>
-                <a href="tel:+16505604192" className="text-primary font-display hover:underline">+1 (650) 560-4192</a>
+                <a href="tel:+2348165211547" className="text-primary font-display hover:underline">+234 816 521 1547</a>
               </div>
             </div>
           </div>

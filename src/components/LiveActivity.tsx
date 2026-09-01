@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import { useState, useEffect } from "react";
+import { EducationBadge } from "./EducationalDisclaimer";
 
 const platforms = ["Binance", "Coinbase", "Luno", "Crypto.com", "Kraken", "KuCoin", "Bybit", "OKX", "Gate.io", "Bitfinex"];
 const coins = ["BTC", "ETH", "USDT", "BNB", "SOL", "XRP", "DOGE", "ADA", "MATIC", "LTC", "AVAX", "DOT"];
@@ -76,9 +77,12 @@ const LiveActivity = () => {
     <section className="py-20 px-4">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full gradient-border bg-secondary/30 text-xs text-primary mb-4">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            Live Network
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full gradient-border bg-secondary/30 text-xs text-primary">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              Live Network
+            </div>
+            <EducationBadge />
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Live Activity</h2>
           <p className="text-muted-foreground">Real-time crypto transactions across the globe</p>

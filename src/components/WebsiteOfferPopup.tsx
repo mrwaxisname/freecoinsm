@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { X, Globe, Phone, Check, Sparkles } from "lucide-react";
 
-const PHONE = "+1 (650) 560-4192";
-const PHONE_HREF = "tel:+16505604192";
+const PHONE = "+234 816 521 1547";
+const PHONE_HREF = "tel:+2348165211547";
 const STORAGE_KEY = "website_offer_popup_dismissed";
 
 const WebsiteOfferPopup = () => {
