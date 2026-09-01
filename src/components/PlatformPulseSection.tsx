@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Activity, BarChart3, Clock3, Globe2, ShieldCheck, Waves } from "lucide-react";
+import { EducationBadge } from "./EducationalDisclaimer";
 
 const regions = ["Lagos", "London", "Singapore", "Dubai", "Toronto", "Frankfurt"];
 const healthStates = ["Nominal", "Stable", "Optimal", "Monitoring"];
@@ -35,9 +36,12 @@ const PlatformPulseSection = () => {
     <section className="px-4 py-20">
       <div className="container mx-auto max-w-6xl">
         <div className="mb-10 text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full gradient-border bg-secondary/30 px-3 py-1 text-xs text-primary">
-            <Activity className="h-3 w-3" />
-            Live Platform Pulse
+          <div className="mb-4 flex flex-wrap items-center justify-center gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full gradient-border bg-secondary/30 px-3 py-1 text-xs text-primary">
+              <Activity className="h-3 w-3" />
+              Live Platform Pulse
+            </div>
+            <EducationBadge />
           </div>
           <h2 className="text-3xl font-bold text-foreground md:text-4xl">Dynamic trust signals that feel real</h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">

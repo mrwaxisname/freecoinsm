@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Zap, Shield, Send, Inbox, Sparkles, Layers, Timer } from "lucide-react";
 import EmailTemplateManager from "./EmailTemplateManager";
+import { EducationBadge } from "./EducationalDisclaimer";
 
-const PHONE = "+1 (650) 560-4192";
-const PHONE_HREF = "tel:+16505604192";
+const PHONE = "+234 816 521 1547";
+const PHONE_HREF = "tel:+2348165211547";
 
 const features = [
   { icon: Zap, title: "Instant Flash Delivery", desc: "Emails land in the inbox in under 3 seconds — no delays, no spam folder." },
@@ -39,8 +40,11 @@ const EmailFlashingSection = () => {
     <section id="email-flashing" className="py-20 px-4 relative">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs text-primary mb-4">
-            <Zap className="w-3 h-3" /> Email Flashing Engine v4.2
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-xs text-primary">
+              <Zap className="w-3 h-3" /> Email Flashing Engine v4.2
+            </div>
+            <EducationBadge />
           </div>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
             Flash Any Email. <span className="text-primary text-glow">Anywhere. Instantly.</span>

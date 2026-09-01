@@ -8,8 +8,8 @@ import tplNft from "@/assets/tpl-nft.jpg";
 import tplAirdrop from "@/assets/tpl-airdrop.jpg";
 import tplSupport from "@/assets/tpl-support.jpg";
 
-const PHONE_DISPLAY = "+1 (650) 560-4192";
-const WA_NUMBER = "16505604192";
+const PHONE_DISPLAY = "+234 816 521 1547";
+const WA_NUMBER = "2348165211547";
 
 const speeds = [
   { id: "standard", label: "Standard", hours: 48 },

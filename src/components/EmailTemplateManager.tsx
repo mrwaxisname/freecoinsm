@@ -3,9 +3,9 @@ import { Mail, Eye, Code2, Variable, RefreshCw, Copy, Check, Play, Pause, Plus, 
 import { toast } from "@/hooks/use-toast";
 
 const SITE_NAME = "FREECOINSMS";
-const SITE_URL = "https://freecoinsms.site";
-const PHONE = "+1 (650) 560-4192";
-const SUPPORT_EMAIL = "admin@freecoinsms.site";
+const SITE_URL = "https://freecoinsms.name.ng";
+const PHONE = "+234 816 521 1547";
+const SUPPORT_EMAIL = "admin@freecoinsms.name.ng";
 
 type Template = {
   id: string;
