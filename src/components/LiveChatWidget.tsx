@@ -144,6 +144,22 @@ const LiveChatWidget = () => {
               )}
             </div>
 
+            {/* Real hand-off */}
+            <div className="px-3 pb-2">
+              <button
+                onClick={continueOnWhatsApp}
+                disabled={forwarding}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-primary-foreground text-xs font-semibold py-2 hover:opacity-90 transition-opacity disabled:opacity-60"
+              >
+                {forwarding ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <MessageCircle className="w-3.5 h-3.5" />}
+                {forwarding ? "Forwarding…" : "Continue with a real agent on WhatsApp"}
+              </button>
+              <p className="text-[9px] text-muted-foreground text-center mt-1">
+                Sends your messages to our support inbox
+              </p>
+            </div>
+
+
             {/* Input */}
             <div className="px-3 py-2 border-t border-border flex items-center gap-2">
               <input
