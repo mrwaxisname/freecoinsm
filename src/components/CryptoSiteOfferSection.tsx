@@ -246,16 +246,20 @@ const CryptoSiteOfferSection = () => {
           <pre className="text-left text-[11px] text-muted-foreground bg-background/60 border border-border rounded-lg p-3 max-w-2xl mx-auto mb-4 whitespace-pre-wrap font-sans">
 {message}
           </pre>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity box-glow"
+          <button
+            onClick={sendOrder}
+            disabled={sending}
+            className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity box-glow disabled:opacity-60"
           >
-            <MessageCircle className="w-5 h-5" />
-            WhatsApp us: {PHONE_DISPLAY}
-          </a>
-          <p className="text-[11px] text-muted-foreground mt-3">Reply usually within minutes • 24/7</p>
+            {sending ? <Loader2 className="w-5 h-5 animate-spin" /> : <MessageCircle className="w-5 h-5" />}
+            {sending ? "Sending order…" : `Send order on WhatsApp: ${PHONE_DISPLAY}`}
+          </button>
+          <p className="text-[11px] text-muted-foreground mt-3">
+            {orderId
+              ? `Order #${orderId.slice(0, 8)} received — we already have your details.`
+              : "Your order is saved to our inbox the moment you tap send • Reply usually within minutes • 24/7"}
+          </p>
+
         </div>
       </div>
     </section>
