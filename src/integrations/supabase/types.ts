@@ -47,6 +47,48 @@ export type Database = {
         }
         Relationships: []
       }
+      website_orders: {
+        Row: {
+          created_at: string
+          email: string | null
+          eta: string | null
+          id: string
+          message: string
+          name: string | null
+          project: string | null
+          source: string
+          speed: string | null
+          status: string
+          template: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          eta?: string | null
+          id?: string
+          message: string
+          name?: string | null
+          project?: string | null
+          source?: string
+          speed?: string | null
+          status?: string
+          template?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          eta?: string | null
+          id?: string
+          message?: string
+          name?: string | null
+          project?: string | null
+          source?: string
+          speed?: string | null
+          status?: string
+          template?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
