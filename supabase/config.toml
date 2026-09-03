@@ -1,1 +1,4 @@
 project_id = "wuyatlpkleecbnstjyuu"
+
+[functions.submit-order]
+verify_jwt = false
