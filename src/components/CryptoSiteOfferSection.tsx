@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
-import { MessageCircle, Check, Sparkles, Eye, Clock } from "lucide-react";
+import { MessageCircle, Check, Sparkles, Eye, Clock, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+
 import tplWallet from "@/assets/tpl-wallet.jpg";
 import tplExchange from "@/assets/tpl-exchange.jpg";
 import tplPresale from "@/assets/tpl-presale.jpg";
