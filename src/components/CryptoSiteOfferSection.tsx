@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
-import { MessageCircle, Check, Sparkles, Eye, Clock } from "lucide-react";
+import { MessageCircle, Check, Sparkles, Eye, Clock, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+
 import tplWallet from "@/assets/tpl-wallet.jpg";
 import tplExchange from "@/assets/tpl-exchange.jpg";
 import tplPresale from "@/assets/tpl-presale.jpg";
@@ -52,6 +55,9 @@ const CryptoSiteOfferSection = () => {
   const [project, setProject] = useState("");
   const [email, setEmail] = useState("");
   const [speed, setSpeed] = useState<string>("standard");
+  const [sending, setSending] = useState(false);
+  const [orderId, setOrderId] = useState<string | null>(null);
+
 
   const speedOpt = speeds.find((s) => s.id === speed) ?? speeds[0];
 
@@ -84,6 +90,50 @@ const CryptoSiteOfferSection = () => {
   }, [active, name, project, email, speedOpt, eta]);
 
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  const sendOrder = async () => {
+    if (sending) return;
+    setSending(true);
+
+    // Open the WhatsApp tab synchronously so mobile browsers don't block it.
+    const waWindow = window.open("about:blank", "_blank", "noopener,noreferrer");
+
+    try {
+      const { data, error } = await supabase.functions.invoke("submit-order", {
+        body: {
+          name,
+          email,
+          project,
+          template: active.name,
+          speed: `${speedOpt.label} (~${speedOpt.hours}h)`,
+          eta,
+          message,
+          source: "crypto_site_offer",
+        },
+      });
+
+      if (error) throw error;
+
+      setOrderId(typeof data?.id === "string" ? data.id : null);
+      toast.success(
+        data?.delivered
+          ? "Order received — it has been delivered to our WhatsApp inbox."
+          : "Order received and saved. Press send in WhatsApp to start the chat.",
+      );
+
+      const url = typeof data?.whatsappUrl === "string" ? data.whatsappUrl : waHref;
+      if (waWindow) waWindow.location.href = url;
+      else window.open(url, "_blank", "noopener,noreferrer");
+    } catch (e) {
+      console.error("submit-order failed:", e);
+      toast.error("Could not save the order — opening WhatsApp so you can send it directly.");
+      if (waWindow) waWindow.location.href = waHref;
+      else window.open(waHref, "_blank", "noopener,noreferrer");
+    } finally {
+      setSending(false);
+    }
+  };
+
 
   return (
     <section id="crypto-sites" className="py-20 px-4 relative">
@@ -196,16 +246,20 @@ const CryptoSiteOfferSection = () => {
           <pre className="text-left text-[11px] text-muted-foreground bg-background/60 border border-border rounded-lg p-3 max-w-2xl mx-auto mb-4 whitespace-pre-wrap font-sans">
 {message}
           </pre>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity box-glow"
+          <button
+            onClick={sendOrder}
+            disabled={sending}
+            className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity box-glow disabled:opacity-60"
           >
-            <MessageCircle className="w-5 h-5" />
-            WhatsApp us: {PHONE_DISPLAY}
-          </a>
-          <p className="text-[11px] text-muted-foreground mt-3">Reply usually within minutes • 24/7</p>
+            {sending ? <Loader2 className="w-5 h-5 animate-spin" /> : <MessageCircle className="w-5 h-5" />}
+            {sending ? "Sending order…" : `Send order on WhatsApp: ${PHONE_DISPLAY}`}
+          </button>
+          <p className="text-[11px] text-muted-foreground mt-3">
+            {orderId
+              ? `Order #${orderId.slice(0, 8)} received — we already have your details.`
+              : "Your order is saved to our inbox the moment you tap send • Reply usually within minutes • 24/7"}
+          </p>
+
         </div>
       </div>
     </section>

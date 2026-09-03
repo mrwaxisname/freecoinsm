@@ -48,6 +48,9 @@ import SendingCalculator from "@/components/SendingCalculator";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import TrustScoreSection from "@/components/TrustScoreSection";
 import InstallAppPrompt from "@/components/InstallAppPrompt";
+import LatestNewsFeed from "@/components/LatestNewsFeed";
+import EducationalDisclaimer from "@/components/EducationalDisclaimer";
+
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -181,9 +184,13 @@ const Index = () => {
       </ScrollReveal>
 
       {/* 11. AUTHORITY — fresh news */}
+      <ScrollReveal direction="up" delay={0.05}>
+        <LatestNewsFeed />
+      </ScrollReveal>
       <ScrollReveal direction="up" delay={0.1}>
         <BlogNewsSection />
       </ScrollReveal>
+
 
       {/* 12. FAQ — objection handling */}
       <ScrollReveal direction="up">
@@ -210,6 +217,8 @@ const Index = () => {
       <BackgroundSwitcher current={bgMode} onChange={setBgMode} />
       <ScrollProgressBar />
       <InstallAppPrompt />
+      <EducationalDisclaimer />
+
     </div>
   );
 };
