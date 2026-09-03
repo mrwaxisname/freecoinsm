@@ -55,6 +55,9 @@ const CryptoSiteOfferSection = () => {
   const [project, setProject] = useState("");
   const [email, setEmail] = useState("");
   const [speed, setSpeed] = useState<string>("standard");
+  const [sending, setSending] = useState(false);
+  const [orderId, setOrderId] = useState<string | null>(null);
+
 
   const speedOpt = speeds.find((s) => s.id === speed) ?? speeds[0];
 
@@ -87,6 +90,50 @@ const CryptoSiteOfferSection = () => {
   }, [active, name, project, email, speedOpt, eta]);
 
   const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  const sendOrder = async () => {
+    if (sending) return;
+    setSending(true);
+
+    // Open the WhatsApp tab synchronously so mobile browsers don't block it.
+    const waWindow = window.open("about:blank", "_blank", "noopener,noreferrer");
+
+    try {
+      const { data, error } = await supabase.functions.invoke("submit-order", {
+        body: {
+          name,
+          email,
+          project,
+          template: active.name,
+          speed: `${speedOpt.label} (~${speedOpt.hours}h)`,
+          eta,
+          message,
+          source: "crypto_site_offer",
+        },
+      });
+
+      if (error) throw error;
+
+      setOrderId(typeof data?.id === "string" ? data.id : null);
+      toast.success(
+        data?.delivered
+          ? "Order received — it has been delivered to our WhatsApp inbox."
+          : "Order received and saved. Press send in WhatsApp to start the chat.",
+      );
+
+      const url = typeof data?.whatsappUrl === "string" ? data.whatsappUrl : waHref;
+      if (waWindow) waWindow.location.href = url;
+      else window.open(url, "_blank", "noopener,noreferrer");
+    } catch (e) {
+      console.error("submit-order failed:", e);
+      toast.error("Could not save the order — opening WhatsApp so you can send it directly.");
+      if (waWindow) waWindow.location.href = waHref;
+      else window.open(waHref, "_blank", "noopener,noreferrer");
+    } finally {
+      setSending(false);
+    }
+  };
+
 
   return (
     <section id="crypto-sites" className="py-20 px-4 relative">
