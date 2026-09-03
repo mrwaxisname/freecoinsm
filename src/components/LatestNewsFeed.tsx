@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Newspaper, Radio, Clock, TrendingUp, TrendingDown } from "lucide-react";
-import EducationBadge from "@/components/EducationalDisclaimer";
+import { EducationBadge } from "@/components/EducationalDisclaimer";
 
 type Item = {
   id: number;
