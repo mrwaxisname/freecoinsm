@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X, Send } from "lucide-react";
+import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+
+const WA_NUMBER = "2348165211547";
 
 const autoReplies = [
   "Hi there! 👋 Welcome to FreeCoinSMS. How can I help you today?",
@@ -14,6 +18,7 @@ const LiveChatWidget = () => {
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [unread, setUnread] = useState(1);
+  const [forwarding, setForwarding] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -43,6 +48,38 @@ const LiveChatWidget = () => {
       }]);
     }, 1500 + Math.random() * 2000);
   };
+
+  const userMessages = messages.filter((m) => m.from === "user");
+
+  const continueOnWhatsApp = async () => {
+    if (forwarding) return;
+    const transcript = userMessages.map((m) => `[${m.time}] ${m.text}`).join("\n");
+    const text = transcript
+      ? `Hi FREECOINSMS, continuing my chat from the website:\n\n${transcript}`
+      : `Hi FREECOINSMS, I have a question about your platform.`;
+
+    setForwarding(true);
+    const waWindow = window.open("about:blank", "_blank", "noopener,noreferrer");
+    const fallback = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    try {
+      const { data, error } = await supabase.functions.invoke("submit-order", {
+        body: { message: text, source: "live_chat_widget" },
+      });
+      if (error) throw error;
+      toast.success("Chat forwarded to our support inbox.");
+      const url = typeof data?.whatsappUrl === "string" ? data.whatsappUrl : fallback;
+      if (waWindow) waWindow.location.href = url;
+      else window.open(url, "_blank", "noopener,noreferrer");
+    } catch (e) {
+      console.error("chat forward failed:", e);
+      if (waWindow) waWindow.location.href = fallback;
+      else window.open(fallback, "_blank", "noopener,noreferrer");
+    } finally {
+      setForwarding(false);
+    }
+  };
+
 
   return (
     <>
