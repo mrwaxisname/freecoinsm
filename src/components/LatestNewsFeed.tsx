@@ -22,18 +22,28 @@ const pool: Item[] = [
   { id: 8, tag: "Network", title: "Solana throughput steady through peak trading hours", source: "Chain Watch", impact: "up" },
   { id: 9, tag: "Market", title: "Altcoin breadth improves as majors consolidate", source: "Market Desk", impact: "up" },
   { id: 10, tag: "Platform", title: "WhatsApp order desk now confirms every request instantly", source: "FREECOINSMS", impact: "up" },
+  { id: 11, tag: "Security", title: "Login protection receives a new suspicious-device check", source: "FREECOINSMS", impact: "up" },
+  { id: 12, tag: "Market", title: "Bitcoin dominance steadies while large caps trade sideways", source: "Market Desk", impact: "flat" },
+  { id: 13, tag: "Network", title: "Base settlement times remain stable as daily activity grows", source: "Chain Watch", impact: "up" },
+  { id: 14, tag: "Product", title: "Email preview now highlights delivery and rendering checks", source: "FREECOINSMS", impact: "up" },
+  { id: 15, tag: "Market", title: "DeFi lending activity rebounds across major protocols", source: "Market Desk", impact: "up" },
+  { id: 16, tag: "Platform", title: "New activity filters make recent events easier to scan", source: "FREECOINSMS", impact: "flat" },
+  { id: 17, tag: "Regulation", title: "Industry groups publish updated guidance for stablecoin reporting", source: "Policy Brief", impact: "flat" },
+  { id: 18, tag: "Network", title: "Polygon confirms consistent block times during regional peak hours", source: "Chain Watch", impact: "up" },
+  { id: 19, tag: "Security", title: "Routine monitoring flags and reviews a new wave of risky domains", source: "FREECOINSMS", impact: "down" },
+  { id: 20, tag: "Product", title: "Faster mobile loading is now available across the homepage", source: "FREECOINSMS", impact: "up" },
 ];
 
 const minutesAgo = (n: number) => (n < 1 ? "just now" : n === 1 ? "1 min ago" : `${n} min ago`);
 
 const LatestNewsFeed = () => {
   const [offset, setOffset] = useState(0);
-  const [ages, setAges] = useState<number[]>([0, 3, 8, 14, 21]);
+  const [ages, setAges] = useState<number[]>([0, 3, 8, 14, 21, 29]);
 
   useEffect(() => {
     const rotate = setInterval(() => {
       setOffset((o) => (o + 1) % pool.length);
-      setAges(() => [0, 2 + Math.floor(Math.random() * 4), 7 + Math.floor(Math.random() * 4), 13 + Math.floor(Math.random() * 5), 20 + Math.floor(Math.random() * 6)]);
+      setAges(() => [0, 2 + Math.floor(Math.random() * 4), 7 + Math.floor(Math.random() * 4), 13 + Math.floor(Math.random() * 5), 20 + Math.floor(Math.random() * 6), 27 + Math.floor(Math.random() * 7)]);
     }, 6000);
     const tick = setInterval(() => {
       setAges((a) => a.map((v) => v + 1));
@@ -45,7 +55,7 @@ const LatestNewsFeed = () => {
   }, []);
 
   const visible = useMemo(
-    () => Array.from({ length: 5 }, (_, i) => pool[(offset + i) % pool.length]),
+    () => Array.from({ length: 6 }, (_, i) => pool[(offset + i) % pool.length]),
     [offset],
   );
 
@@ -62,7 +72,7 @@ const LatestNewsFeed = () => {
               Latest News &amp; Updates
             </h2>
             <p className="text-muted-foreground text-sm mt-2">
-              Market moves and platform releases, refreshed continuously.
+              Market moves, safety signals, and platform releases, refreshed continuously.
             </p>
           </div>
           <EducationBadge />

@@ -4,19 +4,39 @@ import { X, Globe, Phone, Check, Sparkles } from "lucide-react";
 const PHONE = "+234 816 521 1547";
 const PHONE_HREF = "tel:+2348165211547";
 const STORAGE_KEY = "website_offer_popup_dismissed";
+const POPUP_DELAY_MS = 15_000;
+const ACTIVE_POPUP_KEY = "freecoinsms_active_promo_popup";
+const POPUP_CLOSED_EVENT = "freecoinsms-promo-popup-closed";
 
 const WebsiteOfferPopup = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (sessionStorage.getItem(STORAGE_KEY)) return;
-    const t = setTimeout(() => setOpen(true), 14000);
-    return () => clearTimeout(t);
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      if (sessionStorage.getItem(STORAGE_KEY)) return;
+      timer = setTimeout(() => {
+        if (sessionStorage.getItem(ACTIVE_POPUP_KEY)) return;
+        sessionStorage.setItem(ACTIVE_POPUP_KEY, "website");
+        setOpen(true);
+      }, POPUP_DELAY_MS);
+    };
+
+    window.addEventListener(POPUP_CLOSED_EVENT, schedule);
+    schedule();
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener(POPUP_CLOSED_EVENT, schedule);
+    };
   }, []);
 
   const close = () => {
     sessionStorage.setItem(STORAGE_KEY, "1");
+    sessionStorage.removeItem(ACTIVE_POPUP_KEY);
     setOpen(false);
+    window.dispatchEvent(new Event(POPUP_CLOSED_EVENT));
   };
 
   if (!open) return null;
