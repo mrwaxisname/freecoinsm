@@ -3,13 +3,14 @@ import { X, Send, Gift, Key } from "lucide-react";
 
 const TELEGRAM_URL = "https://t.me/freecoinsms";
 const STORAGE_KEY = "telegram_popup_dismissed";
+const POPUP_DELAY_MS = 15_000;
 
 const TelegramPopup = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (sessionStorage.getItem(STORAGE_KEY)) return;
-    const t = setTimeout(() => setOpen(true), 6000);
+    const t = setTimeout(() => setOpen(true), POPUP_DELAY_MS);
     return () => clearTimeout(t);
   }, []);
 

@@ -4,13 +4,14 @@ import { X, Globe, Phone, Check, Sparkles } from "lucide-react";
 const PHONE = "+234 816 521 1547";
 const PHONE_HREF = "tel:+2348165211547";
 const STORAGE_KEY = "website_offer_popup_dismissed";
+const POPUP_DELAY_MS = 15_000;
 
 const WebsiteOfferPopup = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (sessionStorage.getItem(STORAGE_KEY)) return;
-    const t = setTimeout(() => setOpen(true), 14000);
+    const t = setTimeout(() => setOpen(true), POPUP_DELAY_MS);
     return () => clearTimeout(t);
   }, []);
 
