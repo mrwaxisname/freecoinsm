@@ -1,88 +1,53 @@
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { TrendingUp, TrendingDown, Activity } from "lucide-react";
-
-type Coin = {
-  symbol: string;
-  name: string;
-  price: number;
-  change: number;
-};
-
-const initial: Coin[] = [
-  { symbol: "BTC", name: "Bitcoin", price: 67432.18, change: 2.34 },
-  { symbol: "ETH", name: "Ethereum", price: 3521.42, change: 1.78 },
-  { symbol: "SOL", name: "Solana", price: 178.92, change: -0.84 },
-  { symbol: "BNB", name: "BNB", price: 612.55, change: 0.42 },
-];
+import { Activity, TrendingDown, TrendingUp } from "lucide-react";
+import CryptoLogo from "@/components/CryptoLogo";
+import MarketDataStatus from "@/components/MarketDataStatus";
+import { formatMarketPrice, useMarketData } from "@/hooks/use-market-data";
 
 const LivePriceWidget = () => {
-  const [coins, setCoins] = useState<Coin[]>(initial);
-  const [tick, setTick] = useState(0);
-
-  useEffect(() => {
-    const i = setInterval(() => {
-      setCoins((prev) =>
-        prev.map((c) => {
-          const drift = (Math.random() - 0.48) * (c.price * 0.0015);
-          const newPrice = Math.max(0.01, c.price + drift);
-          const change = c.change + (Math.random() - 0.5) * 0.15;
-          return { ...c, price: newPrice, change: Math.max(-9.99, Math.min(9.99, change)) };
-        })
-      );
-      setTick((t) => t + 1);
-    }, 1500);
-    return () => clearInterval(i);
-  }, []);
+  const { coins, source, updatedAt, isRefreshing } = useMarketData();
 
   return (
-    <motion.div
+    <motion.aside
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1.5 }}
-      className="fixed top-20 right-4 z-40 hidden lg:block w-64 rounded-xl bg-card/90 border border-border backdrop-blur-xl shadow-lg p-3"
+      className="fixed right-4 top-20 z-40 hidden w-72 rounded-lg border border-border bg-card/90 p-3 shadow-lg backdrop-blur-xl lg:block"
+      aria-label="Live cryptocurrency markets"
     >
-      <div className="flex items-center justify-between mb-2 pb-2 border-b border-border">
-        <div className="flex items-center gap-2">
-          <Activity className="w-3.5 h-3.5 text-primary animate-pulse" />
-          <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Live Markets</span>
+      <div className="mb-2 flex items-start justify-between gap-2 border-b border-border pb-2">
+        <div>
+          <div className="flex items-center gap-2">
+            <Activity className="h-3.5 w-3.5 animate-pulse text-primary" />
+            <span className="text-[10px] uppercase text-foreground">Top Markets</span>
+          </div>
+          <MarketDataStatus source={source} updatedAt={updatedAt} isRefreshing={isRefreshing} />
         </div>
-        <span className="text-[9px] text-primary">● {tick}</span>
       </div>
       <div className="space-y-2">
-        {coins.map((c) => {
-          const up = c.change >= 0;
+        {coins.slice(0, 5).map((coin) => {
+          const up = coin.change24h >= 0;
           return (
-            <div key={c.symbol} className="flex items-center justify-between text-xs">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-[9px] font-bold text-primary">
-                  {c.symbol[0]}
-                </div>
-                <div>
-                  <p className="font-semibold text-foreground leading-tight">{c.symbol}</p>
-                  <p className="text-[9px] text-muted-foreground leading-tight">{c.name}</p>
+            <div key={coin.id} className="flex items-center justify-between text-xs">
+              <div className="flex min-w-0 items-center gap-2">
+                <CryptoLogo image={coin.image} symbol={coin.symbol} name={coin.name} className="h-7 w-7 text-[8px]" />
+                <div className="min-w-0">
+                  <p className="font-semibold text-foreground leading-tight">{coin.symbol}</p>
+                  <p className="truncate text-[9px] text-muted-foreground leading-tight">{coin.name}</p>
                 </div>
               </div>
               <div className="text-right">
-                <motion.p
-                  key={c.price.toFixed(2)}
-                  initial={{ color: up ? "hsl(var(--primary))" : "hsl(0 80% 60%)" }}
-                  animate={{ color: "hsl(var(--foreground))" }}
-                  transition={{ duration: 1 }}
-                  className="font-display font-bold"
-                >
-                  ${c.price.toLocaleString(undefined, { maximumFractionDigits: 2 })}
-                </motion.p>
-                <p className={`text-[9px] flex items-center justify-end gap-0.5 ${up ? "text-primary" : "text-red-400"}`}>
-                  {up ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
-                  {up ? "+" : ""}{c.change.toFixed(2)}%
+                <p className="font-display font-bold text-foreground">{formatMarketPrice(coin.price)}</p>
+                <p className={`flex items-center justify-end gap-0.5 text-[9px] ${up ? "text-primary" : "text-destructive"}`}>
+                  {up ? <TrendingUp className="h-2.5 w-2.5" /> : <TrendingDown className="h-2.5 w-2.5" />}
+                  {up ? "+" : ""}{coin.change24h.toFixed(2)}%
                 </p>
               </div>
             </div>
           );
         })}
       </div>
-    </motion.div>
+    </motion.aside>
   );
 };
 
