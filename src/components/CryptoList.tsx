@@ -1,115 +1,103 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { TrendingUp, TrendingDown, Flame } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowUpDown, Flame, Search, TrendingDown, TrendingUp } from "lucide-react";
+import CryptoLogo from "@/components/CryptoLogo";
+import MarketDataStatus from "@/components/MarketDataStatus";
+import { formatCompactUsd, formatMarketPrice, useMarketData } from "@/hooks/use-market-data";
 
 const LOGIN_URL = "https://freecoinsms.name.ng/login";
-
-const initialCryptos = [
-  { symbol: "BTC", name: "BITCOIN", price: 67234.56, letter: "₿", color: "from-amber-500/20 to-amber-600/5" },
-  { symbol: "ETH", name: "ETHEREUM", price: 3456.78, letter: "Ξ", color: "from-indigo-500/20 to-indigo-600/5" },
-  { symbol: "USDT", name: "TETHER", price: 1.0, letter: "₮", color: "from-emerald-500/20 to-emerald-600/5" },
-  { symbol: "SOL", name: "SOLANA", price: 178.9, letter: "S", color: "from-purple-500/20 to-purple-600/5" },
-  { symbol: "BNB", name: "BNB", price: 589.12, letter: "B", color: "from-yellow-500/20 to-yellow-600/5" },
-  { symbol: "XRP", name: "RIPPLE", price: 0.62, letter: "X", color: "from-blue-500/20 to-blue-600/5" },
-  { symbol: "DOGE", name: "DOGECOIN", price: 0.12, letter: "D", color: "from-amber-400/20 to-amber-500/5" },
-  { symbol: "ADA", name: "CARDANO", price: 0.45, letter: "A", color: "from-sky-500/20 to-sky-600/5" },
-];
+type SortKey = "rank" | "price" | "change24h" | "marketCap" | "volume24h";
 
 const CryptoList = () => {
-  const [cryptos, setCryptos] = useState(
-    initialCryptos.map((c) => ({ ...c, change: 0, prevPrice: c.price, flash: false }))
-  );
+  const { coins, source, updatedAt, isRefreshing } = useMarketData();
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<SortKey>("rank");
+  const [descending, setDescending] = useState(false);
 
-  // Simulate live price changes
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCryptos((prev) =>
-        prev.map((c) => {
-          const volatility = c.symbol === "USDT" ? 0.001 : c.symbol === "BTC" ? 0.003 : 0.008;
-          const delta = (Math.random() - 0.48) * volatility; // slight upward bias
-          const newPrice = c.price * (1 + delta);
-          const change = ((newPrice - c.prevPrice) / c.prevPrice) * 100;
-          return {
-            ...c,
-            prevPrice: c.price,
-            price: newPrice,
-            change,
-            flash: true,
-          };
-        })
-      );
-      // Reset flash after animation
-      setTimeout(() => {
-        setCryptos((prev) => prev.map((c) => ({ ...c, flash: false })));
-      }, 600);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
+  const visibleCoins = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
+    return coins
+      .filter((coin) => !normalized || coin.name.toLowerCase().includes(normalized) || coin.symbol.toLowerCase().includes(normalized))
+      .sort((a, b) => {
+        const difference = a[sort] - b[sort];
+        return descending ? -difference : difference;
+      });
+  }, [coins, descending, query, sort]);
 
-  const formatPrice = (price: number, symbol: string) => {
-    if (symbol === "USDT") return `$${price.toFixed(4)}`;
-    if (price < 1) return `$${price.toFixed(4)}`;
-    if (price < 100) return `$${price.toFixed(2)}`;
-    return `$${price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const selectSort = (key: SortKey) => {
+    if (sort === key) setDescending((value) => !value);
+    else {
+      setSort(key);
+      setDescending(key !== "rank");
+    }
   };
 
   return (
-    <section className="py-20 px-4">
-      <div className="container mx-auto max-w-4xl">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full gradient-border bg-secondary/30 text-xs text-primary mb-4">
-            <Flame className="w-3 h-3" />
-            Live Prices
+    <section className="px-4 py-20">
+      <div className="container mx-auto max-w-6xl">
+        <div className="mb-8 text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-secondary/30 px-3 py-1 text-xs text-primary gradient-border">
+            <Flame className="h-3 w-3" /> Top 20 Markets
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Popular Cryptocurrencies</h2>
-          <p className="text-muted-foreground">Every Coin Available. Real-time prices updating every few seconds.</p>
+          <h2 className="mb-2 text-3xl font-bold text-foreground md:text-4xl">Popular Cryptocurrencies</h2>
+          <p className="text-muted-foreground">Compare current prices, daily movement, market capitalization, and volume.</p>
+          <div className="mt-3"><MarketDataStatus source={source} updatedAt={updatedAt} isRefreshing={isRefreshing} /></div>
         </div>
 
-        <div className="space-y-3 mb-8">
-          <AnimatePresence>
-            {cryptos.map((c) => (
-              <motion.div
-                key={c.symbol}
-                layout
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className={`flex items-center justify-between p-4 rounded-xl bg-card border transition-all duration-300 ${
-                  c.flash
-                    ? c.change >= 0
-                      ? "border-primary/40 shadow-[0_0_15px_hsl(152_100%_50%/0.1)]"
-                      : "border-destructive/40 shadow-[0_0_15px_hsl(0_84%_60%/0.1)]"
-                    : "border-border hover:border-primary/30"
-                }`}
-              >
-                <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${c.color} flex items-center justify-center font-display font-bold text-foreground text-sm border border-border`}>
-                    {c.letter}
-                  </div>
-                  <div>
-                    <span className="text-foreground font-semibold text-sm">{c.name}</span>
-                    <span className="text-muted-foreground text-xs ml-2">{c.symbol}</span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <span className={`text-foreground font-medium text-sm font-display transition-colors duration-300 ${
-                    c.flash ? (c.change >= 0 ? "text-primary" : "text-destructive") : ""
-                  }`}>
-                    {formatPrice(c.price, c.symbol)}
-                  </span>
-                  <span className={`flex items-center gap-1 text-sm min-w-[70px] justify-end ${c.change >= 0 ? "text-primary" : "text-destructive"}`}>
-                    {c.change >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                    {c.change >= 0 ? "+" : ""}{c.change.toFixed(2)}%
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <label className="relative block max-w-sm flex-1">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <span className="sr-only">Search cryptocurrency</span>
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search coin or symbol"
+              className="h-10 w-full rounded-lg border border-border bg-card pl-9 pr-3 text-sm text-foreground outline-none transition focus:border-primary"
+            />
+          </label>
+          <span className="text-xs text-muted-foreground">{visibleCoins.length} assets shown</span>
         </div>
 
-        <div className="text-center">
-          <a href={LOGIN_URL} className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold box-glow hover:opacity-90 transition-opacity">
-            Flash Now
-          </a>
+        <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left">
+              <thead className="border-b border-border bg-secondary/40 text-[11px] uppercase text-muted-foreground">
+                <tr>
+                  <th className="px-4 py-3"><button onClick={() => selectSort("rank")} className="inline-flex items-center gap-1"># <ArrowUpDown className="h-3 w-3" /></button></th>
+                  <th className="px-4 py-3">Asset</th>
+                  <th className="px-4 py-3 text-right"><button onClick={() => selectSort("price")} className="inline-flex items-center gap-1">Price <ArrowUpDown className="h-3 w-3" /></button></th>
+                  <th className="px-4 py-3 text-right"><button onClick={() => selectSort("change24h")} className="inline-flex items-center gap-1">24h <ArrowUpDown className="h-3 w-3" /></button></th>
+                  <th className="px-4 py-3 text-right"><button onClick={() => selectSort("marketCap")} className="inline-flex items-center gap-1">Market cap <ArrowUpDown className="h-3 w-3" /></button></th>
+                  <th className="px-4 py-3 text-right"><button onClick={() => selectSort("volume24h")} className="inline-flex items-center gap-1">Volume <ArrowUpDown className="h-3 w-3" /></button></th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {visibleCoins.map((coin) => {
+                  const up = coin.change24h >= 0;
+                  return (
+                    <tr key={coin.id} className="transition-colors hover:bg-secondary/30">
+                      <td className="px-4 py-3 text-xs text-muted-foreground">{coin.rank}</td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          <CryptoLogo image={coin.image} symbol={coin.symbol} name={coin.name} className="h-9 w-9 text-[8px]" />
+                          <div><p className="text-sm font-semibold text-foreground">{coin.name}</p><p className="text-xs text-muted-foreground">{coin.symbol}</p></div>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-right font-display text-sm text-foreground">{formatMarketPrice(coin.price)}</td>
+                      <td className={`px-4 py-3 text-right text-sm ${up ? "text-primary" : "text-destructive"}`}>
+                        <span className="inline-flex items-center gap-1">{up ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}{up ? "+" : ""}{coin.change24h.toFixed(2)}%</span>
+                      </td>
+                      <td className="px-4 py-3 text-right text-sm text-foreground">{formatCompactUsd(coin.marketCap)}</td>
+                      <td className="px-4 py-3 text-right text-sm text-muted-foreground">{formatCompactUsd(coin.volume24h)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="mt-8 text-center">
+          <a href={LOGIN_URL} className="inline-block rounded-lg bg-primary px-8 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90 box-glow">Flash Now</a>
         </div>
       </div>
     </section>
