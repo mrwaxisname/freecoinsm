@@ -22,7 +22,6 @@ const NewsletterSection = () => {
 
     setStatus("loading");
 
-    // 1. Save subscriber to DB
     const { error: dbError } = await supabase
       .from("newsletter_subscribers")
       .insert({ email: trimmed, source: "landing_page", status: "confirmed", confirmed_at: new Date().toISOString() });
@@ -35,13 +34,11 @@ const NewsletterSection = () => {
         setTimeout(() => setStatus("idle"), 3000);
         return;
       }
-      console.error("Subscribe error:", dbError);
       toast.error("Something went wrong. Please try again.");
       setStatus("idle");
       return;
     }
 
-    // 2. Trigger confirmation email (best-effort — won't block success)
     try {
       await supabase.functions.invoke("send-newsletter-welcome", {
         body: { email: trimmed },
@@ -57,66 +54,79 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section className="py-20 px-4">
-      <div className="container mx-auto max-w-2xl">
+    <section className="py-24 px-4 relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+      
+      <div className="container mx-auto max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="rounded-2xl border border-primary/20 bg-card p-8 md:p-12 text-center relative overflow-hidden"
+          transition={{ duration: 0.8 }}
+          className="rounded-[2.5rem] border border-primary/20 bg-card/60 backdrop-blur-xl p-10 md:p-16 text-center relative overflow-hidden shadow-2xl shadow-primary/5"
         >
-          {/* Glow effect */}
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+          {/* Internal Glow */}
+          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-80 h-80 bg-primary/20 rounded-full blur-[100px] pointer-events-none" />
 
           <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs text-primary mb-5">
-              <Mail className="w-3.5 h-3.5" />
-              Stay Updated
-            </div>
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-3">
-              Get the Latest <span className="text-primary text-glow">Updates</span>
+            <motion.div 
+              initial={{ scale: 0.8, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/30 bg-primary/10 text-xs text-primary font-black uppercase tracking-[0.2em] mb-8"
+            >
+              <Mail className="w-4 h-4" />
+              Insider Access
+            </motion.div>
+            <h2 className="font-display text-4xl md:text-5xl font-black text-foreground mb-6 tracking-tight">
+              Stay Ahead of the <span className="text-primary text-glow">Market</span>
             </h2>
-            <p className="text-muted-foreground text-sm mb-8 max-w-md mx-auto">
-              Subscribe to our newsletter for exclusive insights, feature releases, and market analysis.
+            <p className="text-muted-foreground text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+              Join 50,000+ crypto enthusiasts receiving exclusive insights, early feature access, and real-time security alerts.
             </p>
 
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
+                placeholder="Enter your secure email"
                 maxLength={255}
-                className="flex-1 px-4 py-3 rounded-xl bg-secondary border border-border text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all"
+                className="flex-[2] px-6 py-4 rounded-2xl bg-secondary/50 border border-border/80 text-foreground placeholder:text-muted-foreground text-base focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/10 transition-all backdrop-blur-md"
                 disabled={status === "loading"}
               />
               <motion.button
                 type="submit"
                 disabled={status === "loading" || status === "success"}
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="px-6 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-70 transition-all box-glow hover:box-glow-strong"
+                whileHover={{ scale: 1.05, translateY: -2 }}
+                whileTap={{ scale: 0.95 }}
+                className="flex-1 px-8 py-4 rounded-2xl bg-primary text-primary-foreground font-black text-base flex items-center justify-center gap-3 disabled:opacity-70 transition-all box-glow shadow-lg shadow-primary/20"
               >
                 {status === "idle" && (
                   <>
-                    Subscribe <ArrowRight className="w-4 h-4" />
+                    Join Now <ArrowRight className="w-5 h-5" />
                   </>
                 )}
                 {status === "loading" && (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-5 h-5 animate-spin" />
                 )}
                 {status === "success" && (
                   <>
-                    Subscribed <CheckCircle className="w-4 h-4" />
+                    Welcome <CheckCircle className="w-5 h-5" />
                   </>
                 )}
               </motion.button>
             </form>
 
-            <p className="text-muted-foreground text-xs mt-4">
-              No spam, unsubscribe anytime. We respect your privacy.
-            </p>
+            <motion.p 
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+              className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest mt-8 flex items-center justify-center gap-2"
+            >
+              <span className="w-1 h-1 rounded-full bg-primary" />
+              Encrypted Privacy Guarantee
+              <span className="w-1 h-1 rounded-full bg-primary" />
+            </motion.p>
           </div>
         </motion.div>
       </div>
