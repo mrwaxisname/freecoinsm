@@ -51,162 +51,169 @@ import InstallAppPrompt from "@/components/InstallAppPrompt";
 import LatestNewsFeed from "@/components/LatestNewsFeed";
 import EducationalDisclaimer from "@/components/EducationalDisclaimer";
 
-
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-background">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-background selection:bg-primary/30">
       {bgMode === "particles" && <ParticleBackground />}
       {bgMode === "matrix" && <MatrixRainBackground />}
       {bgMode === "grid" && <GridPulseBackground />}
 
+      <ScrollProgressBar />
       <CryptoTicker />
       <Navbar />
 
-      {/* 1. HERO — first impression */}
+      {/* 1. HERO — First Impression */}
       <section id="home">
         <ScrollReveal direction="scale">
           <HeroSection />
         </ScrollReveal>
       </section>
 
-      {/* 2. INSTANT TRUST — partners + press + global stats */}
-      <ScrollReveal direction="up" delay={0.05}>
-        <TrustedPartnersStrip />
-      </ScrollReveal>
-      <ScrollReveal direction="up">
-        <PressMentionsStrip />
-      </ScrollReveal>
-      <ScrollReveal direction="up">
-        <GlobalStatsBanner />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.05}>
-        <SystemStatusBar />
-      </ScrollReveal>
-      <ScrollReveal direction="up">
-        <LiveActivity />
-      </ScrollReveal>
-      <ScrollReveal direction="scale" delay={0.05}>
-        <WithdrawalsCounter />
-      </ScrollReveal>
+      {/* 2. IMMEDIATE TRUST STRIP */}
+      <div className="relative z-10 space-y-0">
+        <ScrollReveal direction="up" delay={0.05}>
+          <TrustedPartnersStrip />
+        </ScrollReveal>
+        <ScrollReveal direction="up">
+          <PressMentionsStrip />
+        </ScrollReveal>
+      </div>
 
-      {/* 3. PRODUCT — how it works + features */}
-      <section id="about">
+      {/* 3. VALUE PROPOSITION — How & Why */}
+      <section id="about" className="relative z-10">
         <ScrollReveal direction="up">
           <HowItWorks />
         </ScrollReveal>
       </section>
-      <section id="features">
+      <section id="features" className="relative z-10">
         <ScrollReveal direction="left" delay={0.1}>
           <FeaturesSection />
         </ScrollReveal>
       </section>
 
-      {/* 4. SHOW THE PRODUCT — live dashboard + supported assets */}
-      <ScrollReveal direction="up" delay={0.1}>
-        <DashboardPreview />
-      </ScrollReveal>
-      <ScrollReveal direction="right" delay={0.1}>
-        <CryptoList />
-      </ScrollReveal>
+      {/* 4. THE PLATFORM ENGINE — Show the real tools */}
+      <div className="relative z-10 space-y-12 py-10">
+        <ScrollReveal direction="up" delay={0.1}>
+          <DashboardPreview />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}>
+          <EmailFlashingSection />
+        </ScrollReveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto px-4">
+          <ScrollReveal direction="left" delay={0.05}>
+            <DeliverabilityChecker />
+          </ScrollReveal>
+          <ScrollReveal direction="right" delay={0.05}>
+            <SendingCalculator />
+          </ScrollReveal>
+        </div>
+      </div>
 
-      {/* 5. LIVE PLATFORM HEALTH */}
-      <ScrollReveal direction="up" delay={0.05}>
-        <MarketHeatmap />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.05}>
-        <LiveVolumeChart />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.05}>
-        <PriceAlerts />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.05}>
-        <PlatformPulseSection />
-      </ScrollReveal>
+      {/* 5. LIVE MARKET CONTEXT */}
+      <div className="relative z-10 space-y-12 py-20 bg-secondary/5">
+        <ScrollReveal direction="right" delay={0.1}>
+          <CryptoList />
+        </ScrollReveal>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto px-4">
+          <ScrollReveal direction="up" delay={0.05}>
+            <MarketHeatmap />
+          </ScrollReveal>
+          <ScrollReveal direction="up" delay={0.05}>
+            <LiveVolumeChart />
+          </ScrollReveal>
+        </div>
+        <ScrollReveal direction="up" delay={0.05}>
+          <PriceAlerts />
+        </ScrollReveal>
+      </div>
 
-      {/* 6. SECURITY & COMPLIANCE — risk mitigation */}
-      <ScrollReveal direction="scale" delay={0.1}>
-        <SecurityShieldSection />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.1}>
-        <TrustScoreSection />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.1}>
-        <TrustMetricsSection />
-      </ScrollReveal>
-      <ScrollReveal direction="left" delay={0.1}>
-        <ComplianceSection />
-      </ScrollReveal>
+      {/* 6. DEEP TRUST & SECURITY */}
+      <section id="security" className="relative z-10 py-20">
+        <ScrollReveal direction="up">
+          <GlobalStatsBanner />
+        </ScrollReveal>
+        <ScrollReveal direction="scale" delay={0.1}>
+          <SecurityShieldSection />
+        </ScrollReveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto px-4 mt-12">
+          <ScrollReveal direction="up" delay={0.1}>
+            <TrustScoreSection />
+          </ScrollReveal>
+          <ScrollReveal direction="up" delay={0.1}>
+            <TrustMetricsSection />
+          </ScrollReveal>
+        </div>
+        <ScrollReveal direction="up" delay={0.05}>
+          <SystemStatusBar />
+        </ScrollReveal>
+        <ScrollReveal direction="left" delay={0.1}>
+          <ComplianceSection />
+        </ScrollReveal>
+      </section>
 
-      {/* 7. ADVANCED — receipts + API */}
-      <ScrollReveal direction="up" delay={0.1}>
-        <ReceiptSection />
-      </ScrollReveal>
-      <ScrollReveal direction="right" delay={0.1}>
-        <APIPreviewSection />
-      </ScrollReveal>
+      {/* 7. DYNAMIC PLATFORM ACTIVITY */}
+      <div className="relative z-10 py-20 border-y border-border/50 bg-secondary/10">
+        <ScrollReveal direction="up">
+          <LiveActivity />
+        </ScrollReveal>
+        <ScrollReveal direction="scale" delay={0.05}>
+          <WithdrawalsCounter />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}>
+          <PlatformPulseSection />
+        </ScrollReveal>
+      </div>
 
-      {/* Email Flashing Engine */}
-      <ScrollReveal direction="up" delay={0.05}>
-        <EmailFlashingSection />
-      </ScrollReveal>
+      {/* 8. ECOSYSTEM & ADVANCED */}
+      <div className="relative z-10 space-y-20 py-20">
+        <ScrollReveal direction="right" delay={0.1}>
+          <APIPreviewSection />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.1}>
+          <MobileAppSection />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}>
+          <LatestNewsFeed />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.1}>
+          <BlogNewsSection />
+        </ScrollReveal>
+      </div>
 
-      {/* Free tools */}
-      <ScrollReveal direction="up" delay={0.05}>
-        <DeliverabilityChecker />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.05}>
-        <SendingCalculator />
-      </ScrollReveal>
+      {/* 9. TRANSPARENCY — Team & Roadmap */}
+      <div className="relative z-10 space-y-20 py-20 bg-secondary/5">
+        <ScrollReveal direction="up" delay={0.1}>
+          <TeamSection />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.1}>
+          <RoadmapSection />
+        </ScrollReveal>
+      </div>
 
-      {/* Crypto site offer */}
-      <ScrollReveal direction="up" delay={0.05}>
-        <CryptoSiteOfferSection />
-      </ScrollReveal>
+      {/* 10. SOCIAL PROOF & CONVERSION */}
+      <div className="relative z-10 space-y-20 py-20">
+        <ScrollReveal direction="scale" delay={0.1}>
+          <TestimonialsSection />
+        </ScrollReveal>
+        <ScrollReveal direction="up">
+          <FAQSection />
+        </ScrollReveal>
+        <ScrollReveal direction="scale" delay={0.05}>
+          <NewsletterSection />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}>
+          <CryptoSiteOfferSection />
+        </ScrollReveal>
+      </div>
 
-      {/* 8. MOBILE APP */}
-      <ScrollReveal direction="up" delay={0.1}>
-        <MobileAppSection />
-      </ScrollReveal>
-
-      {/* 9. SOCIAL PROOF — testimonials */}
-      <ScrollReveal direction="scale" delay={0.1}>
-        <TestimonialsSection />
-      </ScrollReveal>
-
-      {/* 10. TRANSPARENCY — team + roadmap */}
-      <ScrollReveal direction="up" delay={0.1}>
-        <TeamSection />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.1}>
-        <RoadmapSection />
-      </ScrollReveal>
-
-      {/* 11. AUTHORITY — fresh news */}
-      <ScrollReveal direction="up" delay={0.05}>
-        <LatestNewsFeed />
-      </ScrollReveal>
-      <ScrollReveal direction="up" delay={0.1}>
-        <BlogNewsSection />
-      </ScrollReveal>
-
-
-      {/* 12. FAQ — objection handling */}
-      <ScrollReveal direction="up">
-        <FAQSection />
-      </ScrollReveal>
-
-      {/* 13. NEWSLETTER — final engagement */}
-      <ScrollReveal direction="scale" delay={0.05}>
-        <NewsletterSection />
-      </ScrollReveal>
-
-      {/* 14. FOOTER */}
-      <section id="contact">
+      {/* 11. FOOTER */}
+      <section id="contact" className="relative z-10">
         <Footer />
       </section>
 
+      {/* OVERLAYS & WIDGETS */}
       <FakeNotifications />
       <FloatingWidgets />
       <LivePriceWidget />
@@ -215,10 +222,8 @@ const Index = () => {
       <TelegramPopup />
       <WebsiteOfferPopup />
       <BackgroundSwitcher current={bgMode} onChange={setBgMode} />
-      <ScrollProgressBar />
       <InstallAppPrompt />
       <EducationalDisclaimer />
-
     </div>
   );
 };
