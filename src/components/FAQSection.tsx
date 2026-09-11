@@ -1,4 +1,6 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { HelpCircle } from "lucide-react";
+import { motion } from "framer-motion";
 
 const faqs = [
   { q: "Do I need multiple subscriptions to use all features?", a: "No, a single subscription gives you access to all features including wallet mailing, receipt generation, and AI tools." },
@@ -12,26 +14,39 @@ const faqs = [
 
 const FAQSection = () => {
   return (
-    <section id="about" className="py-20 px-4">
-      <div className="container mx-auto max-w-3xl">
-        <div className="text-center mb-12">
-          <p className="text-primary text-sm font-medium mb-2">Help Center</p>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Frequently Asked Questions</h2>
-          <p className="text-muted-foreground">Everything you need to know about FREECOINSMS.</p>
+    <section id="faq" className="py-24 px-4 bg-secondary/5">
+      <div className="container mx-auto max-w-4xl">
+        <div className="text-center mb-16">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-xs text-primary font-bold mb-6"
+          >
+            <HelpCircle className="w-4 h-4" />
+            Help Center
+          </motion.div>
+          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight">Frequently Asked <span className="text-primary">Questions</span></h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Everything you need to know about the FREECOINSMS ecosystem.</p>
         </div>
 
-        <Accordion type="single" collapsible className="space-y-3">
-          {faqs.map((faq, i) => (
-            <AccordionItem key={i} value={`item-${i}`} className="bg-card border border-border rounded-xl px-5">
-              <AccordionTrigger className="text-foreground text-sm font-medium hover:no-underline">
-                {faq.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground text-sm">
-                {faq.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        <div className="grid grid-cols-1 gap-4">
+          <Accordion type="single" collapsible className="space-y-4">
+            {faqs.map((faq, i) => (
+              <AccordionItem 
+                key={i} 
+                value={`item-${i}`} 
+                className="bg-card border border-border/60 rounded-2xl px-6 py-2 transition-all hover:border-primary/30 shadow-sm"
+              >
+                <AccordionTrigger className="text-foreground text-lg font-bold hover:no-underline text-left py-4">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-6">
+                  {faq.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
       </div>
     </section>
   );
