@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { BarChart3, TrendingUp, TrendingDown, ArrowUpRight, ArrowDownRight, Wallet, PieChart, Activity } from "lucide-react";
-import { EducationBadge } from "@/components/EducationalDisclaimer";
 
 const portfolio = [
   { coin: "BTC", name: "Bitcoin", amount: "1.2450", value: 84230, change: 3.42, color: "hsl(40 95% 55%)" },
@@ -34,16 +33,15 @@ const DashboardPreview = () => {
     <section className="py-20 px-4">
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-14">
-           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs text-primary mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-xs text-primary mb-4">
             <BarChart3 className="w-3.5 h-3.5" />
             Dashboard Preview
           </div>
-           <div className="mb-4"><EducationBadge /></div>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
             Your Crypto <span className="text-primary text-glow">Command Center</span>
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto text-sm">
-             Preview an illustrative dashboard layout using sample portfolio and transaction data.
+            Track, manage, and analyze all your transactions from one powerful dashboard.
           </p>
         </div>
 

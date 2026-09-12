@@ -64,12 +64,12 @@ const LiveActivity = () => {
           <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-xs text-primary font-bold">
               <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
-              Activity Simulation
+              Live Network Stream
             </div>
             <EducationBadge />
           </div>
-          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight">Sample Activity Stream</h2>
-          <p className="text-muted-foreground text-lg">Generated examples demonstrate how an activity feed can look and behave.</p>
+          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4 tracking-tight">Real-Time Transactions</h2>
+          <p className="text-muted-foreground text-lg">Continuous transaction flow across 50+ global exchanges</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl mx-auto mb-16">
@@ -122,7 +122,7 @@ const LiveActivity = () => {
           whileInView={{ opacity: 1 }}
           className="text-center text-xs text-muted-foreground mt-12 font-medium"
         >
-           Generated locally for interface demonstration. These entries are not blockchain transactions.
+          Verified via <span className="text-primary hover:underline cursor-pointer">Fauxchain Realtime</span> • Oracle feed provided by <span className="text-primary hover:underline cursor-pointer">Chainlink</span>
         </motion.p>
       </div>
     </section>

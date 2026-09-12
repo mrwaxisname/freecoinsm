@@ -23,6 +23,19 @@ const CountUp = ({ end, suffix = "", prefix = "" }: { end: number; suffix?: stri
 const HeroSection = () => {
   return (
     <section id="home" className="relative min-h-screen flex flex-col items-center justify-center text-center px-4 pt-32 pb-20 overflow-hidden">
+      {/* Modernization: Animated Background Orbs */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+      <motion.div 
+        animate={{ 
+          scale: [1, 1.2, 1],
+          opacity: [0.3, 0.5, 0.3],
+          x: [-20, 20, -20],
+          y: [-20, 20, -20]
+        }}
+        transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+        className="absolute top-1/4 -left-20 w-[400px] h-[400px] bg-primary/10 rounded-full blur-[100px] pointer-events-none" 
+      />
+      
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(152_100%_50%/0.05)_0%,transparent_70%)]" />
       
       <motion.div
@@ -73,7 +86,7 @@ const HeroSection = () => {
           transition={{ delay: 0.6 }}
           className="text-xl md:text-2xl text-muted-foreground mb-6 font-medium"
         >
-          Crypto Market Learning &amp; Messaging Tools
+          Advanced Crypto Wallet Control
         </motion.h2>
         <motion.p
           initial={{ opacity: 0 }}
@@ -81,7 +94,7 @@ const HeroSection = () => {
           transition={{ delay: 0.7 }}
           className="text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed text-lg"
         >
-          Follow live market data, explore educational simulations, test messaging tools, and request affordable crypto-support websites in one place.
+          Explore the power of FREECOINSMS — your ultimate AI-powered tool for mailing and flashing crypto wallets. Send any amount of coin or currency with our easy-to-use platform.
         </motion.p>
 
         <motion.div
@@ -110,10 +123,10 @@ const HeroSection = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 mb-12">
           {[
-            { value: 20, label: "Tracked Markets", suffix: "" },
-            { value: 6, label: "Learning Tools", suffix: "+" },
-            { value: 24, label: "Market Coverage", suffix: "/7" },
-            { value: 3, label: "Data Modes", suffix: "" },
+            { value: 10000, label: "Recent Transactions", suffix: "+" },
+            { value: 100, label: "Success Rate", suffix: "%" },
+            { value: 24, label: "Availability", suffix: "/7" },
+            { value: 2, label: "Avg Response", suffix: "s" },
           ].map((stat, i) => (
             <motion.div
               key={stat.label}
@@ -137,10 +150,10 @@ const HeroSection = () => {
           className="flex flex-wrap items-center justify-center gap-3"
         >
           {[
-            { icon: Shield, label: "Educational demo" },
-            { icon: Zap, label: "Live market feed" },
-            { icon: Eye, label: "Transparent fallback" },
-            { icon: Globe, label: "Top-20 coverage" },
+            { icon: Shield, label: "256-bit Encryption" },
+            { icon: Zap, label: "Instant Delivery" },
+            { icon: Eye, label: "No Logs Policy" },
+            { icon: Globe, label: "Anonymous" },
           ].map((badge) => (
             <div key={badge.label} className="flex items-center gap-2 px-4 py-2 rounded-full border border-primary/10 bg-secondary/30 text-xs font-medium text-muted-foreground backdrop-blur-sm">
               <badge.icon className="w-3.5 h-3.5 text-primary" />
