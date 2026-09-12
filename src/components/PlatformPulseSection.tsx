@@ -39,13 +39,13 @@ const PlatformPulseSection = () => {
           <div className="mb-4 flex flex-wrap items-center justify-center gap-3">
             <div className="inline-flex items-center gap-2 rounded-full gradient-border bg-secondary/30 px-3 py-1 text-xs text-primary">
               <Activity className="h-3 w-3" />
-              Live Platform Pulse
+              Platform Pulse Demo
             </div>
             <EducationBadge />
           </div>
-          <h2 className="text-3xl font-bold text-foreground md:text-4xl">Dynamic trust signals that feel real</h2>
+          <h2 className="text-3xl font-bold text-foreground md:text-4xl">Explore platform monitoring</h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-muted-foreground md:text-base">
-            A cleaner, more legitimate-looking telemetry layer with live system status, throughput movement, and health snapshots.
+            Illustrative telemetry shows how system status, throughput, and regional health could be monitored.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ const PlatformPulseSection = () => {
                   <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-secondary text-primary">
                     <item.icon className="h-5 w-5" />
                   </div>
-                  <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary">Live</span>
+                  <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary">Demo</span>
                 </div>
                 <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{item.label}</p>
                 <p className="mt-3 font-display text-2xl font-bold text-foreground md:text-3xl">{item.value}</p>
@@ -111,8 +111,8 @@ const PlatformPulseSection = () => {
                   <BarChart3 className="h-3.5 w-3.5 text-primary" />
                   Throughput Monitor
                 </div>
-                <h3 className="text-xl font-semibold text-foreground">Live signal intensity</h3>
-                <p className="mt-2 text-sm text-muted-foreground">Continuously shifting UI telemetry to make the platform feel active and trustworthy.</p>
+                <h3 className="text-xl font-semibold text-foreground">Sample signal intensity</h3>
+                <p className="mt-2 text-sm text-muted-foreground">Illustrative values update automatically for learning and interface preview purposes.</p>
               </div>
               <div className="rounded-2xl border border-border bg-secondary/60 px-3 py-2 text-right">
                 <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Status</p>
