@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bell, BellRing, Plus, Trash2, TrendingUp, BarChart3, Volume2, VolumeX } from "lucide-react";
 import { toast } from "sonner";
+import CryptoLogo from "@/components/CryptoLogo";
+import MarketDataStatus from "@/components/MarketDataStatus";
+import { formatCompactUsd, formatMarketPrice, useMarketData } from "@/hooks/use-market-data";
 
 type Metric = "price" | "volume";
 type Direction = "above" | "below" | "change";
@@ -15,23 +18,6 @@ interface Rule {
   enabled: boolean;
   lastTriggered?: number;
 }
-
-interface Market {
-  symbol: string;
-  name: string;
-  price: number;
-  volume: number;
-  basePrice: number;
-}
-
-const SEED: Market[] = [
-  { symbol: "BTC", name: "Bitcoin", price: 68420, volume: 28_400_000, basePrice: 68420 },
-  { symbol: "ETH", name: "Ethereum", price: 3540, volume: 14_200_000, basePrice: 3540 },
-  { symbol: "SOL", name: "Solana", price: 172, volume: 4_800_000, basePrice: 172 },
-  { symbol: "BNB", name: "BNB", price: 612, volume: 3_100_000, basePrice: 612 },
-  { symbol: "XRP", name: "XRP", price: 0.58, volume: 1_900_000, basePrice: 0.58 },
-  { symbol: "ADA", name: "Cardano", price: 0.44, volume: 1_200_000, basePrice: 0.44 },
-];
 
 const STORAGE_KEY = "freecoinsms_price_alerts_v1";
 const SOUND_KEY = "freecoinsms_alerts_sound_v1";
@@ -65,7 +51,7 @@ const fmtVol = (n: number) => {
 };
 
 export default function PriceAlerts() {
-  const [markets, setMarkets] = useState<Market[]>(SEED);
+  const { coins: markets, source, updatedAt, isRefreshing } = useMarketData();
   const [rules, setRules] = useState<Rule[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -85,8 +71,6 @@ export default function PriceAlerts() {
     threshold: "",
   });
   const [triggeredCount, setTriggeredCount] = useState(0);
-  const marketsRef = useRef(markets);
-  marketsRef.current = markets;
   const rulesRef = useRef(rules);
   rulesRef.current = rules;
 
@@ -97,21 +81,6 @@ export default function PriceAlerts() {
   useEffect(() => {
     localStorage.setItem(SOUND_KEY, sound ? "1" : "0");
   }, [sound]);
-
-  // Simulate live market data
-  useEffect(() => {
-    const id = setInterval(() => {
-      setMarkets((prev) =>
-        prev.map((m) => {
-          const drift = (Math.random() - 0.5) * 0.012; // ±1.2%
-          const newPrice = Math.max(0.0001, m.price * (1 + drift));
-          const newVol = Math.max(0, m.volume * (1 + (Math.random() - 0.5) * 0.08));
-          return { ...m, price: newPrice, volume: newVol };
-        })
-      );
-    }, 1500);
-    return () => clearInterval(id);
-  }, []);
 
   // Evaluate rules on each market update
   useEffect(() => {
@@ -134,12 +103,12 @@ export default function PriceAlerts() {
         msg = `${r.symbol} dropped below $${fmt(r.threshold)} — now $${fmt(m.price)}`;
       } else if (r.metric === "volume" && r.direction === "above" && m.volume >= r.threshold) {
         hit = true;
-        msg = `${r.symbol} volume spiked past ${fmtVol(r.threshold)} — now ${fmtVol(m.volume)}`;
-      } else if (r.metric === "volume" && r.direction === "below" && m.volume <= r.threshold) {
+        msg = `${r.symbol} volume spiked past ${fmtVol(r.threshold)} — now ${fmtVol(m.volume24h)}`;
+      } else if (r.metric === "volume" && r.direction === "below" && m.volume24h <= r.threshold) {
         hit = true;
-        msg = `${r.symbol} volume dropped under ${fmtVol(r.threshold)} — now ${fmtVol(m.volume)}`;
+        msg = `${r.symbol} volume dropped under ${fmtVol(r.threshold)} — now ${fmtVol(m.volume24h)}`;
       } else if (r.direction === "change") {
-        const pct = ((m.price - m.basePrice) / m.basePrice) * 100;
+        const pct = m.change24h;
         if (Math.abs(pct) >= r.threshold) {
           hit = true;
           msg = `${r.symbol} moved ${pct >= 0 ? "+" : ""}${pct.toFixed(2)}% (threshold ±${r.threshold}%)`;
@@ -201,15 +170,16 @@ export default function PriceAlerts() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-mono uppercase tracking-widest mb-3">
               <BellRing className="w-3.5 h-3.5" />
-              Alert Engine · Live
+               Market Alert Engine
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
               Price & Volume Alert Rules
             </h2>
             <p className="text-muted-foreground mt-2 max-w-2xl">
               Set thresholds for price crosses, volume spikes, or percentage moves. Notifications fire
-              instantly the moment a market breaks your rule.
+               when the refreshed market feed crosses your saved rule.
             </p>
+             <div className="mt-3"><MarketDataStatus source={source} updatedAt={updatedAt} isRefreshing={isRefreshing} /></div>
           </div>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-card/60 backdrop-blur">
@@ -236,20 +206,23 @@ export default function PriceAlerts() {
               <h3 className="font-semibold text-foreground">Live Markets</h3>
             </div>
             <div className="space-y-2">
-              {markets.map((m) => {
-                const pct = ((m.price - m.basePrice) / m.basePrice) * 100;
+               {markets.slice(0, 6).map((m) => {
+                 const pct = m.change24h;
                 const up = pct >= 0;
                 return (
                   <div
-                    key={m.symbol}
+                     key={m.id}
                     className="flex items-center justify-between p-2.5 rounded-lg bg-background/40 border border-border/50"
                   >
-                    <div>
-                      <div className="font-mono font-bold text-sm text-foreground">{m.symbol}</div>
-                      <div className="text-[10px] text-muted-foreground">{fmtVol(m.volume)} vol</div>
+                     <div className="flex items-center gap-2">
+                       <CryptoLogo image={m.image} symbol={m.symbol} name={m.name} className="h-7 w-7 text-[8px]" />
+                       <div>
+                         <div className="font-mono font-bold text-sm text-foreground">{m.symbol}</div>
+                         <div className="text-[10px] text-muted-foreground">{formatCompactUsd(m.volume24h)} vol</div>
+                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-mono text-sm text-foreground">${fmt(m.price)}</div>
+                       <div className="font-mono text-sm text-foreground">{formatMarketPrice(m.price)}</div>
                       <div className={`text-[10px] font-mono ${up ? "text-primary" : "text-red-400"}`}>
                         {up ? "+" : ""}{pct.toFixed(2)}%
                       </div>
@@ -273,7 +246,7 @@ export default function PriceAlerts() {
                   onChange={(e) => setForm({ ...form, symbol: e.target.value })}
                   className="col-span-1 px-3 py-2 rounded-lg bg-background border border-border text-sm font-mono text-foreground focus:border-primary outline-none"
                 >
-                  {markets.map((m) => (
+                   {markets.map((m) => (
                     <option key={m.symbol} value={m.symbol}>{m.symbol}</option>
                   ))}
                 </select>
@@ -347,7 +320,7 @@ export default function PriceAlerts() {
                               </div>
                               {m && (
                                 <div className="text-[11px] text-muted-foreground font-mono">
-                                  current: {r.metric === "volume" ? fmtVol(m.volume) : `$${fmt(m.price)}`}
+                                   current: {r.metric === "volume" ? formatCompactUsd(m.volume24h) : formatMarketPrice(m.price)}
                                   {r.lastTriggered && (
                                     <span className="ml-2 text-primary">
                                       · fired {Math.round((Date.now() - r.lastTriggered) / 1000)}s ago
