@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ReactNode } from "react";
 
 interface Props {
@@ -15,17 +15,19 @@ const variants = {
   scale: { hidden: { opacity: 0, scale: 0.85 }, visible: { opacity: 1, scale: 1 } },
 };
 
-const ScrollReveal = ({ children, direction = "up", delay = 0, className }: Props) => (
-  <motion.div
+const ScrollReveal = ({ children, direction = "up", delay = 0, className }: Props) => {
+  const reducedMotion = useReducedMotion();
+
+  return <motion.div
     initial="hidden"
     whileInView="visible"
     viewport={{ once: true, margin: "-80px" }}
-    transition={{ duration: 0.7, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
-    variants={variants[direction]}
+    transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+    variants={reducedMotion ? { hidden: { opacity: 1 }, visible: { opacity: 1 } } : variants[direction]}
     className={className}
   >
     {children}
-  </motion.div>
-);
+  </motion.div>;
+};
 
 export default ScrollReveal;

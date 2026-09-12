@@ -81,7 +81,7 @@ const Index = () => {
         </ScrollReveal>
       </div>
 
-      {/* 3. VALUE PROPOSITION — How & Why */}
+      {/* 3. HOW IT WORKS & CORE VALUE */}
       <section id="about" className="relative z-10">
         <ScrollReveal direction="up">
           <HowItWorks />
@@ -93,26 +93,8 @@ const Index = () => {
         </ScrollReveal>
       </section>
 
-      {/* 4. THE PLATFORM ENGINE — Show the real tools */}
-      <div className="relative z-10 space-y-12 py-10">
-        <ScrollReveal direction="up" delay={0.1}>
-          <DashboardPreview />
-        </ScrollReveal>
-        <ScrollReveal direction="up" delay={0.05}>
-          <EmailFlashingSection />
-        </ScrollReveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto px-4">
-          <ScrollReveal direction="left" delay={0.05}>
-            <DeliverabilityChecker />
-          </ScrollReveal>
-          <ScrollReveal direction="right" delay={0.05}>
-            <SendingCalculator />
-          </ScrollReveal>
-        </div>
-      </div>
-
-      {/* 5. LIVE MARKET CONTEXT */}
-      <div className="relative z-10 space-y-12 py-20 bg-secondary/5">
+      {/* 4. LIVE MARKET INTELLIGENCE */}
+      <div className="relative z-10 space-y-6 border-y border-border/50 bg-secondary/5 py-12 md:py-16">
         <ScrollReveal direction="right" delay={0.1}>
           <CryptoList />
         </ScrollReveal>
@@ -129,8 +111,29 @@ const Index = () => {
         </ScrollReveal>
       </div>
 
-      {/* 6. DEEP TRUST & SECURITY */}
-      <section id="security" className="relative z-10 py-20">
+      {/* 5. PRODUCT TOOLS */}
+      <div className="relative z-10 space-y-6 py-12 md:py-16">
+        <ScrollReveal direction="up" delay={0.1}>
+          <DashboardPreview />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}>
+          <EmailFlashingSection />
+        </ScrollReveal>
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 md:grid-cols-2">
+          <ScrollReveal direction="left" delay={0.05}>
+            <DeliverabilityChecker />
+          </ScrollReveal>
+          <ScrollReveal direction="right" delay={0.05}>
+            <SendingCalculator />
+          </ScrollReveal>
+        </div>
+        <ScrollReveal direction="right" delay={0.1}>
+          <APIPreviewSection />
+        </ScrollReveal>
+      </div>
+
+      {/* 6. SECURITY & TRANSPARENCY */}
+      <section id="security" className="relative z-10 py-12 md:py-16">
         <ScrollReveal direction="up">
           <GlobalStatsBanner />
         </ScrollReveal>
@@ -153,8 +156,8 @@ const Index = () => {
         </ScrollReveal>
       </section>
 
-      {/* 7. DYNAMIC PLATFORM ACTIVITY */}
-      <div className="relative z-10 py-20 border-y border-border/50 bg-secondary/10">
+      {/* 7. EDUCATIONAL ACTIVITY & NEWS */}
+      <div className="relative z-10 border-y border-border/50 bg-secondary/10 py-12 md:py-16">
         <ScrollReveal direction="up">
           <LiveActivity />
         </ScrollReveal>
@@ -164,16 +167,6 @@ const Index = () => {
         <ScrollReveal direction="up" delay={0.05}>
           <PlatformPulseSection />
         </ScrollReveal>
-      </div>
-
-      {/* 8. ECOSYSTEM & ADVANCED */}
-      <div className="relative z-10 space-y-20 py-20">
-        <ScrollReveal direction="right" delay={0.1}>
-          <APIPreviewSection />
-        </ScrollReveal>
-        <ScrollReveal direction="up" delay={0.1}>
-          <MobileAppSection />
-        </ScrollReveal>
         <ScrollReveal direction="up" delay={0.05}>
           <LatestNewsFeed />
         </ScrollReveal>
@@ -182,18 +175,21 @@ const Index = () => {
         </ScrollReveal>
       </div>
 
-      {/* 9. TRANSPARENCY — Team & Roadmap */}
-      <div className="relative z-10 space-y-20 py-20 bg-secondary/5">
+      {/* 8. TEAM, ROADMAP & MOBILE */}
+      <div className="relative z-10 space-y-12 bg-secondary/5 py-12 md:py-16">
         <ScrollReveal direction="up" delay={0.1}>
           <TeamSection />
         </ScrollReveal>
         <ScrollReveal direction="up" delay={0.1}>
           <RoadmapSection />
         </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.1}>
+          <MobileAppSection />
+        </ScrollReveal>
       </div>
 
-      {/* 10. SOCIAL PROOF & CONVERSION */}
-      <div className="relative z-10 space-y-20 py-20">
+      {/* 9. SOCIAL PROOF & CONVERSION */}
+      <div className="relative z-10 space-y-12 py-12 md:py-16">
         <ScrollReveal direction="scale" delay={0.1}>
           <TestimonialsSection />
         </ScrollReveal>
@@ -208,7 +204,7 @@ const Index = () => {
         </ScrollReveal>
       </div>
 
-      {/* 11. FOOTER */}
+      {/* 10. FOOTER */}
       <section id="contact" className="relative z-10">
         <Footer />
       </section>
