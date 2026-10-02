@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -49,6 +49,10 @@ const warningSigns = [
 ];
 
 const ReceiptSafety = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
   const today = new Date().toISOString().slice(0, 10);
   const [invoice, setInvoice] = useState({
     number: `INV-${new Date().getFullYear()}-001`,

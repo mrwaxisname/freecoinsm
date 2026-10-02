@@ -6,6 +6,6 @@
 - [x] Expand the latest news feed with a larger rotating update pool
 - [x] Delay Telegram and website offer popups until 15 seconds after the homepage opens
 - [ ] Optional: link a Twilio connection so orders are auto-pushed into the WhatsApp inbox without the user pressing send
-- [ ] Reorder homepage sections into a clear platform, markets, tools and trust journey
-- [ ] Connect navigation, footer, and route to receipt verification and market sections
-- [ ] Bring price alerts onto the shared market feed and verify the experience
+- [x] Reorder homepage sections into a clear platform, markets, tools and trust journey
+- [x] Connect navigation, footer, and route to receipt verification and market sections
+- [x] Bring price alerts onto the shared market feed and verify the experience

@@ -64,11 +64,9 @@ const Index = () => {
       <Navbar />
 
       {/* Introduction */}
-      <div id="home">
-        <ScrollReveal direction="scale">
-          <HeroSection />
-        </ScrollReveal>
-      </div>
+      <ScrollReveal direction="scale">
+        <HeroSection />
+      </ScrollReveal>
 
       {/* Credibility and orientation */}
       <div className="relative z-10 space-y-0">
@@ -86,7 +84,7 @@ const Index = () => {
           <HowItWorks />
         </ScrollReveal>
       </section>
-      <section id="features" className="relative z-10">
+      <section className="relative z-10">
         <ScrollReveal direction="left" delay={0.1}>
           <FeaturesSection />
         </ScrollReveal>
