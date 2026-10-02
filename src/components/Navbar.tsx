@@ -28,7 +28,7 @@ const Navbar = () => {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${scrolled ? "bg-background/95 backdrop-blur-2xl border-border shadow-lg shadow-primary/5" : "bg-transparent backdrop-blur-none border-transparent"}`}>
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
         <AnimatedLogo size="md" />
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-5">
           {sections.map((item) => (
             <a
               key={item.id}
@@ -48,7 +48,7 @@ const Navbar = () => {
           <Button asChild size="sm"><a href={LOGIN_URL}>Get Started</a></Button>
           <ThemeToggle />
         </div>
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           <ThemeToggle />
           <Button variant="ghost" size="icon" onClick={() => setOpen(!open)} aria-label="Toggle menu">
             {open ? <X /> : <Menu />}
@@ -56,7 +56,7 @@ const Navbar = () => {
         </div>
       </div>
       {open && (
-        <div className="md:hidden bg-background border-t border-border p-4 space-y-3">
+        <div className="lg:hidden bg-background border-t border-border p-4 space-y-3">
           {sections.map((item) => (
             <a
               key={item.id}
