@@ -92,9 +92,7 @@ const ReceiptSafety = () => {
 
       <header className="print:hidden sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" aria-label="FREECOINSMS home">
-            <AnimatedLogo size="md" />
-          </Link>
+          <AnimatedLogo size="md" />
           <Button asChild variant="outline" size="sm">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
