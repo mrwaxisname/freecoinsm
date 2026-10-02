@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bell, BellRing, Plus, Trash2, TrendingUp, BarChart3, Volume2, VolumeX } from "lucide-react";
 import { toast } from "sonner";
+import { useMarketData } from "@/hooks/use-market-data";
+import MarketDataStatus from "@/components/MarketDataStatus";
+import { Button } from "@/components/ui/button";
 
 type Metric = "price" | "volume";
 type Direction = "above" | "below" | "change";
@@ -21,17 +24,8 @@ interface Market {
   name: string;
   price: number;
   volume: number;
-  basePrice: number;
+  change24h: number;
 }
-
-const SEED: Market[] = [
-  { symbol: "BTC", name: "Bitcoin", price: 68420, volume: 28_400_000, basePrice: 68420 },
-  { symbol: "ETH", name: "Ethereum", price: 3540, volume: 14_200_000, basePrice: 3540 },
-  { symbol: "SOL", name: "Solana", price: 172, volume: 4_800_000, basePrice: 172 },
-  { symbol: "BNB", name: "BNB", price: 612, volume: 3_100_000, basePrice: 612 },
-  { symbol: "XRP", name: "XRP", price: 0.58, volume: 1_900_000, basePrice: 0.58 },
-  { symbol: "ADA", name: "Cardano", price: 0.44, volume: 1_200_000, basePrice: 0.44 },
-];
 
 const STORAGE_KEY = "freecoinsms_price_alerts_v1";
 const SOUND_KEY = "freecoinsms_alerts_sound_v1";
@@ -65,17 +59,16 @@ const fmtVol = (n: number) => {
 };
 
 export default function PriceAlerts() {
-  const [markets, setMarkets] = useState<Market[]>(SEED);
+  const { coins, source, updatedAt, isRefreshing } = useMarketData();
+  const markets: Market[] = useMemo(() => coins.slice(0, 20).map((coin) => ({
+    symbol: coin.symbol, name: coin.name, price: coin.price, volume: coin.volume24h, change24h: coin.change24h,
+  })), [coins]);
   const [rules, setRules] = useState<Rule[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) return JSON.parse(raw);
     } catch {}
-    return [
-      { id: "r1", symbol: "BTC", metric: "price", direction: "above", threshold: 70000, enabled: true },
-      { id: "r2", symbol: "ETH", metric: "change", direction: "change", threshold: 2, enabled: true },
-      { id: "r3", symbol: "SOL", metric: "volume", direction: "above", threshold: 5_000_000, enabled: true },
-    ];
+    return [];
   });
   const [sound, setSound] = useState<boolean>(() => localStorage.getItem(SOUND_KEY) !== "0");
   const [form, setForm] = useState<{ symbol: string; metric: Metric; direction: Direction; threshold: string }>({
@@ -85,10 +78,9 @@ export default function PriceAlerts() {
     threshold: "",
   });
   const [triggeredCount, setTriggeredCount] = useState(0);
-  const marketsRef = useRef(markets);
-  marketsRef.current = markets;
   const rulesRef = useRef(rules);
   rulesRef.current = rules;
+  const lastSnapshot = useRef(updatedAt);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(rules));
@@ -98,25 +90,12 @@ export default function PriceAlerts() {
     localStorage.setItem(SOUND_KEY, sound ? "1" : "0");
   }, [sound]);
 
-  // Simulate live market data
+  // Only evaluate against new, verified snapshots; sample prices never fire alerts.
   useEffect(() => {
-    const id = setInterval(() => {
-      setMarkets((prev) =>
-        prev.map((m) => {
-          const drift = (Math.random() - 0.5) * 0.012; // ±1.2%
-          const newPrice = Math.max(0.0001, m.price * (1 + drift));
-          const newVol = Math.max(0, m.volume * (1 + (Math.random() - 0.5) * 0.08));
-          return { ...m, price: newPrice, volume: newVol };
-        })
-      );
-    }, 1500);
-    return () => clearInterval(id);
-  }, []);
-
-  // Evaluate rules on each market update
-  useEffect(() => {
+    if (source !== "live" || !updatedAt || updatedAt === lastSnapshot.current) return;
+    lastSnapshot.current = updatedAt;
     const now = Date.now();
-    const cooldown = 15_000;
+    const cooldown = 60_000;
     const fired: string[] = [];
     const nextRules = rulesRef.current.map((r) => {
       if (!r.enabled) return r;
@@ -139,7 +118,7 @@ export default function PriceAlerts() {
         hit = true;
         msg = `${r.symbol} volume dropped under ${fmtVol(r.threshold)} — now ${fmtVol(m.volume)}`;
       } else if (r.direction === "change") {
-        const pct = ((m.price - m.basePrice) / m.basePrice) * 100;
+        const pct = m.change24h;
         if (Math.abs(pct) >= r.threshold) {
           hit = true;
           msg = `${r.symbol} moved ${pct >= 0 ? "+" : ""}${pct.toFixed(2)}% (threshold ±${r.threshold}%)`;
@@ -163,7 +142,7 @@ export default function PriceAlerts() {
       setRules(nextRules);
       setTriggeredCount((c) => c + fired.length);
     }
-  }, [markets, sound]);
+  }, [markets, source, updatedAt, sound]);
 
   const addRule = () => {
     const t = parseFloat(form.threshold);
@@ -201,14 +180,13 @@ export default function PriceAlerts() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-mono uppercase tracking-widest mb-3">
               <BellRing className="w-3.5 h-3.5" />
-              Alert Engine · Live
+              Market alerts · {source === "live" ? "Live" : "Preview"}
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground">
               Price & Volume Alert Rules
             </h2>
             <p className="text-muted-foreground mt-2 max-w-2xl">
-              Set thresholds for price crosses, volume spikes, or percentage moves. Notifications fire
-              instantly the moment a market breaks your rule.
+               Set price, 24-hour volume or percentage thresholds. Alerts are checked when fresh market data arrives while this page is open.
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -218,13 +196,13 @@ export default function PriceAlerts() {
                 {activeCount} active · {triggeredCount} fired
               </span>
             </div>
-            <button
+            <Button variant="outline" size="icon"
               onClick={() => setSound((s) => !s)}
               className="p-2 rounded-lg border border-border bg-card/60 backdrop-blur hover:border-primary/50 transition"
               aria-label="Toggle sound"
             >
               {sound ? <Volume2 className="w-4 h-4 text-primary" /> : <VolumeX className="w-4 h-4 text-muted-foreground" />}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -233,11 +211,12 @@ export default function PriceAlerts() {
           <div className="lg:col-span-1 rounded-2xl border border-border bg-card/60 backdrop-blur p-5">
             <div className="flex items-center gap-2 mb-4">
               <TrendingUp className="w-4 h-4 text-primary" />
-              <h3 className="font-semibold text-foreground">Live Markets</h3>
+              <h3 className="font-semibold text-foreground">Market snapshot</h3>
             </div>
+            <MarketDataStatus source={source} updatedAt={updatedAt} isRefreshing={isRefreshing} />
             <div className="space-y-2">
-              {markets.map((m) => {
-                const pct = ((m.price - m.basePrice) / m.basePrice) * 100;
+              {markets.slice(0, 6).map((m) => {
+                const pct = m.change24h;
                 const up = pct >= 0;
                 return (
                   <div
@@ -250,7 +229,7 @@ export default function PriceAlerts() {
                     </div>
                     <div className="text-right">
                       <div className="font-mono text-sm text-foreground">${fmt(m.price)}</div>
-                      <div className={`text-[10px] font-mono ${up ? "text-primary" : "text-red-400"}`}>
+                      <div className={`text-[10px] font-mono ${up ? "text-primary" : "text-destructive"}`}>
                         {up ? "+" : ""}{pct.toFixed(2)}%
                       </div>
                     </div>
@@ -307,12 +286,12 @@ export default function PriceAlerts() {
                   onChange={(e) => setForm({ ...form, threshold: e.target.value })}
                   className="col-span-2 sm:col-span-1 px-3 py-2 rounded-lg bg-background border border-border text-sm font-mono text-foreground focus:border-primary outline-none"
                 />
-                <button
+                <Button
                   onClick={addRule}
-                  className="col-span-2 sm:col-span-1 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition flex items-center justify-center gap-1"
+                  className="col-span-2 sm:col-span-1"
                 >
                   <Plus className="w-4 h-4" /> Add
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -358,19 +337,20 @@ export default function PriceAlerts() {
                             </div>
                           </div>
                           <div className="flex items-center gap-2">
-                            <button
+                            <Button variant="outline" size="sm"
                               onClick={() => toggle(r.id)}
-                              className={`text-xs px-2.5 py-1 rounded-md border transition ${armed ? "border-primary/50 text-primary hover:bg-primary/10" : "border-border text-muted-foreground hover:border-primary/40"}`}
+                              className={armed ? "border-primary/50 text-primary" : "text-muted-foreground"}
+                              aria-label={`${armed ? "Disable" : "Enable"} ${r.symbol} alert`}
                             >
                               {armed ? "On" : "Off"}
-                            </button>
-                            <button
+                            </Button>
+                            <Button variant="ghost" size="icon"
                               onClick={() => remove(r.id)}
-                              className="p-1.5 rounded-md text-muted-foreground hover:text-red-400 hover:bg-red-500/10 transition"
-                              aria-label="Delete"
+                              className="text-muted-foreground hover:text-destructive"
+                              aria-label={`Delete ${r.symbol} alert`}
                             >
                               <Trash2 className="w-3.5 h-3.5" />
-                            </button>
+                            </Button>
                           </div>
                         </motion.div>
                       );

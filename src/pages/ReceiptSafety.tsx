@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -49,6 +49,10 @@ const warningSigns = [
 ];
 
 const ReceiptSafety = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
   const today = new Date().toISOString().slice(0, 10);
   const [invoice, setInvoice] = useState({
     number: `INV-${new Date().getFullYear()}-001`,
@@ -92,9 +96,7 @@ const ReceiptSafety = () => {
 
       <header className="print:hidden sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" aria-label="FREECOINSMS home">
-            <AnimatedLogo size="md" />
-          </Link>
+          <AnimatedLogo size="md" />
           <Button asChild variant="outline" size="sm">
             <Link to="/">
               <ArrowLeft className="mr-2 h-4 w-4" />
