@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { X, Send, Gift, Key } from "lucide-react";
+import { useAutoClose } from "@/hooks/use-auto-close";
 
 const TELEGRAM_URL = "https://t.me/freecoinsms";
 const STORAGE_KEY = "telegram_popup_dismissed";
@@ -20,12 +21,14 @@ const TelegramPopup = () => {
     return () => clearTimeout(t);
   }, []);
 
-  const close = () => {
+  const close = useCallback(() => {
     sessionStorage.setItem(STORAGE_KEY, "1");
     sessionStorage.removeItem(ACTIVE_POPUP_KEY);
     setOpen(false);
     window.dispatchEvent(new Event(POPUP_CLOSED_EVENT));
-  };
+  }, []);
+
+  const left = useAutoClose(open, 15, close);
 
   if (!open) return null;
 
@@ -84,7 +87,7 @@ const TelegramPopup = () => {
             onClick={close}
             className="mt-3 text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
-            Maybe later
+            Maybe later · closes in {left}s
           </button>
         </div>
       </div>
