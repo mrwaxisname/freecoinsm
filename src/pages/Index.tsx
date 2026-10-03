@@ -49,6 +49,8 @@ import TrustScoreSection from "@/components/TrustScoreSection";
 import InstallAppPrompt from "@/components/InstallAppPrompt";
 import LatestNewsFeed from "@/components/LatestNewsFeed";
 import EducationalDisclaimer from "@/components/EducationalDisclaimer";
+import PromoBanner from "@/components/PromoBanner";
+import VisitorIP from "@/components/VisitorIP";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -151,6 +153,7 @@ const Index = () => {
           <ScrollReveal direction="left" delay={0.05}><DeliverabilityChecker /></ScrollReveal>
           <ScrollReveal direction="right" delay={0.05}><SendingCalculator /></ScrollReveal>
         </div>
+        <ScrollReveal direction="up" delay={0.05}><PromoBanner /></ScrollReveal>
         <ScrollReveal direction="up" delay={0.05}><CryptoSiteOfferSection /></ScrollReveal>
       </section>
 
@@ -201,6 +204,7 @@ const Index = () => {
       {/* OVERLAYS & WIDGETS */}
       <FakeNotifications />
       <FloatingWidgets />
+      <VisitorIP />
       <LivePriceWidget />
       <JoinedToasts />
       <LiveChatWidget />

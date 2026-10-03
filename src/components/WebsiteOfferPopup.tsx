@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { X, Globe, Phone, Check, Sparkles } from "lucide-react";
+import { useAutoClose } from "@/hooks/use-auto-close";
 
 const PHONE = "+234 816 521 1547";
 const PHONE_HREF = "tel:+2348165211547";
@@ -32,12 +33,14 @@ const WebsiteOfferPopup = () => {
     };
   }, []);
 
-  const close = () => {
+  const close = useCallback(() => {
     sessionStorage.setItem(STORAGE_KEY, "1");
     sessionStorage.removeItem(ACTIVE_POPUP_KEY);
     setOpen(false);
     window.dispatchEvent(new Event(POPUP_CLOSED_EVENT));
-  };
+  }, []);
+
+  const left = useAutoClose(open, 15, close);
 
   if (!open) return null;
 
@@ -99,7 +102,7 @@ const WebsiteOfferPopup = () => {
             onClick={close}
             className="mt-3 text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
-            Maybe later
+            Maybe later · closes in {left}s
           </button>
         </div>
       </div>
