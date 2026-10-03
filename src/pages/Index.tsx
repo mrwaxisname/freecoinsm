@@ -27,7 +27,6 @@ import RoadmapSection from "@/components/RoadmapSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import TeamSection from "@/components/TeamSection";
 import PressMentionsStrip from "@/components/PressMentionsStrip";
-import LiveChatWidget from "@/components/LiveChatWidget";
 import TrustMetricsSection from "@/components/TrustMetricsSection";
 import MobileAppSection from "@/components/MobileAppSection";
 import BlogNewsSection from "@/components/BlogNewsSection";
@@ -207,7 +206,6 @@ const Index = () => {
       <VisitorIP />
       <LivePriceWidget />
       <JoinedToasts />
-      <LiveChatWidget />
       <TelegramPopup />
       <WebsiteOfferPopup />
       <BackgroundSwitcher current={bgMode} onChange={setBgMode} />

@@ -9,3 +9,4 @@
 - [x] Reorder homepage sections into a clear platform, markets, tools and trust journey
 - [x] Connect navigation, footer, and route to receipt verification and market sections
 - [x] Bring price alerts onto the shared market feed and verify the experience
+- [x] Keep the supplied website-design banner on the homepage and replace the two prior chat widgets with Smartsupp
