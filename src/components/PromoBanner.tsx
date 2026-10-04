@@ -10,8 +10,8 @@ const PromoBanner = () => (
         alt="Website design promotion: 30% discount on broker, courier delivery, online banking, and other websites. Fast, reliable, professional."
         className="block w-full h-auto object-contain"
         loading="lazy"
-        width="1044"
-        height="670"
+        width="1043"
+        height="671"
       />
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">Interested in a website? Speak with us about your project.</p>
