@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Activity, TrendingDown, TrendingUp } from "lucide-react";
 import CryptoLogo from "@/components/CryptoLogo";
 import MarketDataStatus from "@/components/MarketDataStatus";
@@ -6,6 +7,16 @@ import { formatMarketPrice, useMarketData } from "@/hooks/use-market-data";
 
 const LivePriceWidget = () => {
   const { coins, source, updatedAt, isRefreshing } = useMarketData();
+  const [nearTop, setNearTop] = useState(true);
+
+  useEffect(() => {
+    const onScroll = () => setNearTop(window.scrollY < 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (!nearTop) return null;
 
   return (
     <motion.aside

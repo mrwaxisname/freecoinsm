@@ -7,6 +7,14 @@ const FloatingWidgets = () => {
   const [networkSpeed, setNetworkSpeed] = useState(142);
   const [tps, setTps] = useState(1283);
   const [showSpeedPulse, setShowSpeedPulse] = useState(false);
+  const [nearTop, setNearTop] = useState(true);
+
+  useEffect(() => {
+    const onScroll = () => setNearTop(window.scrollY < 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -18,6 +26,8 @@ const FloatingWidgets = () => {
     }, 2500);
     return () => clearInterval(interval);
   }, []);
+
+  if (!nearTop) return null;
 
   return (
     <>
@@ -36,7 +46,7 @@ const FloatingWidgets = () => {
         <span className="text-xs font-display font-bold text-foreground">
           {onlineUsers.toLocaleString()}
         </span>
-        <span className="text-[10px] text-muted-foreground">online</span>
+        <span className="text-[10px] text-muted-foreground">demo users</span>
       </motion.div>
 
       {/* Network Speed - bottom left */}
@@ -48,7 +58,7 @@ const FloatingWidgets = () => {
       >
         <div className="flex items-center gap-2">
           <Wifi className={`w-3.5 h-3.5 ${showSpeedPulse ? "text-primary" : "text-muted-foreground"} transition-colors`} />
-          <span className="text-[10px] text-muted-foreground uppercase tracking-wider">Network</span>
+          <span className="text-[10px] text-muted-foreground uppercase tracking-wider">Demo network</span>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1">
