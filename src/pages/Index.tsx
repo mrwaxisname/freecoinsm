@@ -115,13 +115,6 @@ const Index = () => {
         </ScrollReveal>
       </section>
 
-      {/* Educational activity, followed by safety */}
-      <div className="relative z-10 py-20 border-y border-border/50 bg-secondary/10">
-        <ScrollReveal direction="up"><LiveActivity /></ScrollReveal>
-        <ScrollReveal direction="scale" delay={0.05}><WithdrawalsCounter /></ScrollReveal>
-        <ScrollReveal direction="up" delay={0.05}><PlatformPulseSection /></ScrollReveal>
-      </div>
-
       <section id="security" className="relative z-10 py-20">
         <ScrollReveal direction="up">
           <GlobalStatsBanner />
@@ -145,6 +138,13 @@ const Index = () => {
         </ScrollReveal>
       </section>
 
+      {/* Educational examples follow safety guidance, not the real market feed */}
+      <div className="relative z-10 py-12 border-y border-border/50 bg-secondary/10">
+        <ScrollReveal direction="up"><LiveActivity /></ScrollReveal>
+        <ScrollReveal direction="scale" delay={0.05}><WithdrawalsCounter /></ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}><PlatformPulseSection /></ScrollReveal>
+      </div>
+
       {/* Practical tools */}
       <section id="tools" className="relative z-10 space-y-12 py-20 scroll-mt-16">
         <ScrollReveal direction="up" delay={0.05}><EmailFlashingSection /></ScrollReveal>
@@ -152,8 +152,8 @@ const Index = () => {
           <ScrollReveal direction="left" delay={0.05}><DeliverabilityChecker /></ScrollReveal>
           <ScrollReveal direction="right" delay={0.05}><SendingCalculator /></ScrollReveal>
         </div>
-        <ScrollReveal direction="up" delay={0.05}><PromoBanner /></ScrollReveal>
         <ScrollReveal direction="up" delay={0.05}><CryptoSiteOfferSection /></ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}><PromoBanner /></ScrollReveal>
       </section>
 
       {/* Ecosystem and learning */}
