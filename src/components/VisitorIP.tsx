@@ -3,6 +3,14 @@ import { Globe } from "lucide-react";
 
 const VisitorIP = () => {
   const [ip, setIp] = useState<string>("Detecting…");
+  const [nearTop, setNearTop] = useState(true);
+
+  useEffect(() => {
+    const onScroll = () => setNearTop(window.scrollY < 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const ctrl = new AbortController();
@@ -12,6 +20,8 @@ const VisitorIP = () => {
       .catch(() => !ctrl.signal.aborted && setIp("Unavailable"));
     return () => ctrl.abort();
   }, []);
+
+  if (!nearTop) return null;
 
   return (
     <div className="fixed top-32 left-4 z-40 flex items-center gap-2 px-3 py-2 rounded-full bg-card/90 border border-border backdrop-blur-xl shadow-lg">
