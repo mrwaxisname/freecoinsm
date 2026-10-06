@@ -12,3 +12,4 @@
 - [x] Keep the supplied website-design banner on the homepage and replace the two prior chat widgets with Smartsupp
 - [x] Make the website banner responsive and accessible with a visible call button
 - [x] Reorder safety before the educational activity feed and speed the clearly labeled demonstration to twelve entries
+- [x] Replace the demo activity feed with live Bitcoin transactions (mempool.space) plus amount, date range and confirmation filters
