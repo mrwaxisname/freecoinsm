@@ -5,7 +5,6 @@ import HeroSection from "@/components/HeroSection";
 import TrustedPartnersStrip from "@/components/TrustedPartnersStrip";
 import HowItWorks from "@/components/HowItWorks";
 import FeaturesSection from "@/components/FeaturesSection";
-import CryptoList from "@/components/CryptoList";
 import LiveActivity from "@/components/LiveActivity";
 import PlatformPulseSection from "@/components/PlatformPulseSection";
 import SecurityShieldSection from "@/components/SecurityShieldSection";
@@ -99,9 +98,6 @@ const Index = () => {
 
       {/* Market data and alerts */}
       <section id="markets" className="relative z-10 space-y-12 py-20 bg-secondary/5 scroll-mt-16">
-        <ScrollReveal direction="right" delay={0.1}>
-          <CryptoList />
-        </ScrollReveal>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto px-4">
           <ScrollReveal direction="up" delay={0.05}>
             <MarketHeatmap />
