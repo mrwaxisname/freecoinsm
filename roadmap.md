@@ -16,3 +16,5 @@
 - [ ] Reorganize the homepage into a clearer visitor journey and keep all navigation targets synchronized
 - [ ] Add useful, client-side market tools using the shared live market snapshot
 - [ ] Verify the homepage and new tools on desktop and mobile; resolve any preview/build errors
+- [ ] Refresh trusted-platform branding and ensure coin identities are shown consistently across market sections
+- [ ] Fold in the latest request for automatic homepage organization and additional practical features
