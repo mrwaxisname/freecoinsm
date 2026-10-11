@@ -13,3 +13,6 @@
 - [x] Make the website banner responsive and accessible with a visible call button
 - [x] Reorder safety before the educational activity feed and speed the clearly labeled demonstration to twelve entries
 - [x] Replace the demo activity feed with live Bitcoin transactions (mempool.space) plus amount, date range and confirmation filters
+- [ ] Reorganize the homepage into a clearer visitor journey and keep all navigation targets synchronized
+- [ ] Add useful, client-side market tools using the shared live market snapshot
+- [ ] Verify the homepage and new tools on desktop and mobile; resolve any preview/build errors
