@@ -36,6 +36,7 @@ import SystemStatusBar from "@/components/SystemStatusBar";
 import WithdrawalsCounter from "@/components/WithdrawalsCounter";
 import MarketHeatmap from "@/components/MarketHeatmap";
 import LiveVolumeChart from "@/components/LiveVolumeChart";
+import MarketToolsSection from "@/components/MarketToolsSection";
 import PriceAlerts from "@/components/PriceAlerts";
 import EmailFlashingSection from "@/components/EmailFlashingSection";
 import WebsiteOfferPopup from "@/components/WebsiteOfferPopup";
@@ -78,8 +79,8 @@ const Index = () => {
         </ScrollReveal>
       </div>
 
-      {/* Platform overview */}
-      <section id="about" className="relative z-10">
+      {/* Platform orientation */}
+      <section id="about" className="relative z-10 scroll-mt-20">
         <ScrollReveal direction="up">
           <HowItWorks />
         </ScrollReveal>
@@ -90,14 +91,14 @@ const Index = () => {
         </ScrollReveal>
       </section>
 
-      <section id="platform" className="relative z-10 py-16 scroll-mt-16">
+      <section id="platform" className="relative z-10 py-16 scroll-mt-20">
         <ScrollReveal direction="up" delay={0.1}>
           <DashboardPreview />
         </ScrollReveal>
       </section>
 
-      {/* Market data and alerts */}
-      <section id="markets" className="relative z-10 space-y-12 py-20 bg-secondary/5 scroll-mt-16">
+      {/* Live prices, practical tools and alerts */}
+      <section id="markets" className="relative z-10 space-y-10 py-12 bg-secondary/5 scroll-mt-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto px-4">
           <ScrollReveal direction="up" delay={0.05}>
             <MarketHeatmap />
@@ -107,11 +108,19 @@ const Index = () => {
           </ScrollReveal>
         </div>
         <ScrollReveal direction="up" delay={0.05}>
+          <MarketToolsSection />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}>
           <PriceAlerts />
         </ScrollReveal>
       </section>
 
-      <section id="security" className="relative z-10 py-20">
+      {/* Public Bitcoin network activity; not payments to or from this platform */}
+      <div className="relative z-10 border-y border-border/50 bg-secondary/10 py-8 scroll-mt-20">
+        <ScrollReveal direction="up"><LiveActivity /></ScrollReveal>
+      </div>
+
+      <section id="security" className="relative z-10 scroll-mt-20 py-16">
         <ScrollReveal direction="up">
           <GlobalStatsBanner />
         </ScrollReveal>
@@ -134,15 +143,14 @@ const Index = () => {
         </ScrollReveal>
       </section>
 
-      {/* Educational examples follow safety guidance, not the real market feed */}
-      <div className="relative z-10 py-12 border-y border-border/50 bg-secondary/10">
-        <ScrollReveal direction="up"><LiveActivity /></ScrollReveal>
+      {/* Clearly labeled platform demonstrations follow security guidance */}
+      <div className="relative z-10 border-y border-border/50 bg-secondary/10 py-8">
         <ScrollReveal direction="scale" delay={0.05}><WithdrawalsCounter /></ScrollReveal>
         <ScrollReveal direction="up" delay={0.05}><PlatformPulseSection /></ScrollReveal>
       </div>
 
       {/* Practical tools */}
-      <section id="tools" className="relative z-10 space-y-12 py-20 scroll-mt-16">
+      <section id="tools" className="relative z-10 space-y-10 py-16 scroll-mt-20">
         <ScrollReveal direction="up" delay={0.05}><EmailFlashingSection /></ScrollReveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto px-4">
           <ScrollReveal direction="left" delay={0.05}><DeliverabilityChecker /></ScrollReveal>
@@ -153,7 +161,7 @@ const Index = () => {
       </section>
 
       {/* Ecosystem and learning */}
-      <div className="relative z-10 space-y-20 py-20">
+      <div className="relative z-10 space-y-12 py-12">
         <ScrollReveal direction="right" delay={0.1}>
           <APIPreviewSection />
         </ScrollReveal>
@@ -169,7 +177,7 @@ const Index = () => {
       </div>
 
       {/* People and roadmap */}
-      <div className="relative z-10 space-y-20 py-20 bg-secondary/5">
+      <div className="relative z-10 space-y-12 py-12 bg-secondary/5">
         <ScrollReveal direction="up" delay={0.1}>
           <TeamSection />
         </ScrollReveal>
@@ -179,7 +187,7 @@ const Index = () => {
       </div>
 
       {/* Community and questions */}
-      <div className="relative z-10 space-y-20 py-20">
+      <div className="relative z-10 space-y-12 py-12">
         <ScrollReveal direction="scale" delay={0.1}>
           <TestimonialsSection />
         </ScrollReveal>
@@ -192,7 +200,7 @@ const Index = () => {
       </div>
 
       {/* Contact */}
-      <section id="contact" className="relative z-10">
+      <section id="contact" className="relative z-10 scroll-mt-20">
         <Footer />
       </section>
 
