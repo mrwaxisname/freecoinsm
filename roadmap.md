@@ -16,3 +16,8 @@
 - [ ] Reorganize the homepage into a clearer visitor journey and keep all navigation targets synchronized
 - [ ] Add useful, client-side market tools using the shared live market snapshot
 - [ ] Verify the homepage and new tools on desktop and mobile; resolve any preview/build errors
+- [ ] Refresh the trusted-platform strip with accurate, recognizable crypto/platform logos without implying unsupported partnerships
+- [ ] Ensure each cryptocurrency listing consistently displays its matching logo and fallback
+- [ ] Reorganize the full homepage into a concise visitor journey and synchronize navigation destinations
+- [ ] Add useful market tools powered by the existing shared price feed
+- [ ] Verify all updated sections, logo rendering and market tools on desktop and mobile
