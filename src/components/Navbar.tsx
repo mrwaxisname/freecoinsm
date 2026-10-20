@@ -4,15 +4,9 @@ import AnimatedLogo from "@/components/AnimatedLogo";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { HOMEPAGE_SECTIONS } from "@/lib/homepage-sections";
 
 const LOGIN_URL = "https://freecoinsms.name.ng/login";
-const sections = [
-  { label: "Home", id: "home" },
-  { label: "Platform", id: "platform" },
-  { label: "Markets", id: "markets" },
-  { label: "Tools", id: "tools" },
-  { label: "Contact", id: "contact" },
-];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -29,7 +23,7 @@ const Navbar = () => {
       <div className="container mx-auto flex items-center justify-between h-16 px-4">
         <AnimatedLogo size="md" />
         <div className="hidden lg:flex items-center gap-5">
-          {sections.map((item) => (
+          {HOMEPAGE_SECTIONS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
@@ -57,7 +51,7 @@ const Navbar = () => {
       </div>
       {open && (
         <div className="lg:hidden bg-background border-t border-border p-4 space-y-3">
-          {sections.map((item) => (
+          {HOMEPAGE_SECTIONS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
