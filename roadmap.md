@@ -13,8 +13,8 @@
 - [x] Make the website banner responsive and accessible with a visible call button
 - [x] Reorder safety before the educational activity feed and speed the clearly labeled demonstration to twelve entries
 - [x] Replace the demo activity feed with live Bitcoin transactions (mempool.space) plus amount, date range and confirmation filters
-- [ ] Refresh the trusted-platform strip with accurate, recognizable crypto/platform logos without implying unsupported partnerships
-- [ ] Ensure each cryptocurrency listing consistently displays its matching logo and fallback
-- [ ] Reorganize the full homepage into a concise visitor journey and synchronize navigation destinations
-- [ ] Add useful market tools powered by the existing shared price feed
+- [x] Refresh the trusted-platform strip into a crypto asset strip without implying unsupported partnerships
+- [x] Ensure ticker, heatmap, market widget, alerts and new tools show matching crypto logos with fallbacks
+- [x] Reorganize the full homepage into a concise visitor journey and synchronize navigation destinations
+- [x] Add a shared-feed converter and browser-saved watchlist
 - [ ] Verify all updated sections, logo rendering and market tools on desktop and mobile
