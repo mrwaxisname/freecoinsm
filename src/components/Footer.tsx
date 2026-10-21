@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import AnimatedLogo from "@/components/AnimatedLogo";
 import { Globe, Shield, Terminal, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
+import { HOMEPAGE_SECTIONS } from "@/lib/homepage-sections";
 
 const LOGIN_URL = "https://freecoinsms.name.ng/login";
 
