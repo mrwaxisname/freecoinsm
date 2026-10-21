@@ -1,21 +1,14 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ShieldCheck, Star, Activity, Lock, Users } from "lucide-react";
+import CryptoLogo from "@/components/CryptoLogo";
+import { useMarketData } from "@/hooks/use-market-data";
 
 const categories = [
   { label: "Delivery reliability", base: 98.4, icon: Activity },
   { label: "Security posture", base: 96.9, icon: Lock },
   { label: "Community reputation", base: 94.7, icon: Users },
   { label: "Payout consistency", base: 97.6, icon: ShieldCheck },
-];
-
-const partners = [
-  { name: "Binance", score: 99 },
-  { name: "Coinbase", score: 98 },
-  { name: "Trust Wallet", score: 97 },
-  { name: "Bybit", score: 96 },
-  { name: "OKX", score: 95 },
-  { name: "Roqqu", score: 94 },
 ];
 
 const Gauge = ({ value }: { value: number }) => {
@@ -49,6 +42,7 @@ const Gauge = ({ value }: { value: number }) => {
 };
 
 const TrustScoreSection = () => {
+  const { coins } = useMarketData();
   const [scores, setScores] = useState(categories.map((c) => c.base));
 
   useEffect(() => {
@@ -68,8 +62,8 @@ const TrustScoreSection = () => {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
             Platform Trust Scores
           </h2>
-          <p className="text-muted-foreground text-sm max-w-2xl mx-auto">
-            A live composite of delivery reliability, security posture, community reputation and payout consistency.
+            <p className="text-muted-foreground text-sm max-w-2xl mx-auto">
+            Illustrative indicators for this demo page; they are not independent audit results or verified customer ratings.
           </p>
         </div>
 
@@ -80,7 +74,7 @@ const TrustScoreSection = () => {
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="w-4 h-4 text-primary fill-current" />
               ))}
-              <span className="text-muted-foreground text-xs ml-2">4.9 average from 1,284 reviews</span>
+              <span className="text-muted-foreground text-xs ml-2">Illustrative score · not customer reviews</span>
             </div>
           </div>
 
@@ -106,15 +100,15 @@ const TrustScoreSection = () => {
         </div>
 
         <div className="mt-12">
-          <h3 className="text-center text-foreground font-semibold mb-4 text-sm">Integration trust scores</h3>
+          <h3 className="text-center text-foreground font-semibold mb-4 text-sm">Featured crypto assets</h3>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            {partners.map((p) => (
+            {coins.slice(0, 6).map((coin) => (
               <div
-                key={p.name}
+                key={coin.id}
                 className="flex items-center gap-2 px-4 py-2 rounded-lg bg-card border border-border hover:border-primary/40 transition-colors"
               >
-                <span className="text-sm text-muted-foreground">{p.name}</span>
-                <span className="font-display text-sm font-bold text-primary">{p.score}</span>
+                <CryptoLogo image={coin.image} symbol={coin.symbol} name={coin.name} className="h-6 w-6 text-[7px]" />
+                <span className="text-sm text-muted-foreground">{coin.symbol}</span>
               </div>
             ))}
           </div>
