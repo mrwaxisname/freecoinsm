@@ -4,7 +4,7 @@ import { toast } from "@/hooks/use-toast";
 
 const SITE_NAME = "FREECOINSMS";
 const SITE_URL = "https://freecoinsms.name.ng";
-const PHONE = "+234 816 521 1547";
+const PHONE = "+234 905 927 8292";
 const SUPPORT_EMAIL = "admin@freecoinsms.name.ng";
 
 type Template = {
