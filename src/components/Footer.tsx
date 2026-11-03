@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import AnimatedLogo from "@/components/AnimatedLogo";
 import { Globe, Shield, Terminal, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
-import { HOMEPAGE_SECTIONS } from "@/lib/homepage-sections";
 
 const LOGIN_URL = "https://freecoinsms.name.ng/login";
 
@@ -41,7 +40,7 @@ const Footer = () => {
           <div>
             <h4 className="text-foreground font-black uppercase tracking-[0.2em] text-xs mb-6">Navigation</h4>
             <ul className="space-y-4">
-              {HOMEPAGE_SECTIONS.map(({ label, id }) => (
+              {[["Home", "home"], ["Platform", "platform"], ["Markets", "markets"], ["Tools", "tools"], ["Security", "security"], ["Contact", "contact"]].map(([label, id]) => (
                 <li key={id}>
                   <a href={`#${id}`} className="text-muted-foreground text-sm font-medium hover:text-primary transition-all flex items-center gap-2 group">
                     <span className="w-1 h-px bg-primary/0 group-hover:w-3 group-hover:bg-primary transition-all" />

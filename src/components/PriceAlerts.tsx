@@ -4,7 +4,6 @@ import { Bell, BellRing, Plus, Trash2, TrendingUp, BarChart3, Volume2, VolumeX }
 import { toast } from "sonner";
 import { useMarketData } from "@/hooks/use-market-data";
 import MarketDataStatus from "@/components/MarketDataStatus";
-import CryptoLogo from "@/components/CryptoLogo";
 import { Button } from "@/components/ui/button";
 
 type Metric = "price" | "volume";
@@ -21,10 +20,8 @@ interface Rule {
 }
 
 interface Market {
-  id: string;
   symbol: string;
   name: string;
-  image: string;
   price: number;
   volume: number;
   change24h: number;
@@ -64,7 +61,7 @@ const fmtVol = (n: number) => {
 export default function PriceAlerts() {
   const { coins, source, updatedAt, isRefreshing } = useMarketData();
   const markets: Market[] = useMemo(() => coins.slice(0, 20).map((coin) => ({
-    id: coin.id, symbol: coin.symbol, name: coin.name, image: coin.image, price: coin.price, volume: coin.volume24h, change24h: coin.change24h,
+    symbol: coin.symbol, name: coin.name, price: coin.price, volume: coin.volume24h, change24h: coin.change24h,
   })), [coins]);
   const [rules, setRules] = useState<Rule[]>(() => {
     try {
@@ -226,12 +223,9 @@ export default function PriceAlerts() {
                     key={m.symbol}
                     className="flex items-center justify-between p-2.5 rounded-lg bg-background/40 border border-border/50"
                   >
-                    <div className="flex min-w-0 items-center gap-2">
-                      <CryptoLogo image={m.image} symbol={m.symbol} name={m.name} className="h-7 w-7 text-[8px]" />
-                      <div className="min-w-0">
+                    <div>
                       <div className="font-mono font-bold text-sm text-foreground">{m.symbol}</div>
                       <div className="text-[10px] text-muted-foreground">{fmtVol(m.volume)} vol</div>
-                      </div>
                     </div>
                     <div className="text-right">
                       <div className="font-mono text-sm text-foreground">${fmt(m.price)}</div>
