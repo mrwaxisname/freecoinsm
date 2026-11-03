@@ -49,6 +49,8 @@ import LatestNewsFeed from "@/components/LatestNewsFeed";
 import EducationalDisclaimer from "@/components/EducationalDisclaimer";
 import PromoBanner from "@/components/PromoBanner";
 import VisitorIP from "@/components/VisitorIP";
+import MarketTools from "@/components/MarketTools";
+import SectionCryptoBadge from "@/components/SectionCryptoBadge";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -63,12 +65,12 @@ const Index = () => {
       <CryptoTicker />
       <Navbar />
 
-      {/* Introduction */}
+      {/* Introduction — hero carries its own anchor, id="home" */}
       <ScrollReveal direction="scale">
         <HeroSection />
       </ScrollReveal>
 
-      {/* Credibility and orientation */}
+      {/* Credibility: live crypto logos strip and press */}
       <div className="relative z-10 space-y-0">
         <ScrollReveal direction="up" delay={0.05}>
           <TrustedPartnersStrip />
@@ -78,26 +80,33 @@ const Index = () => {
         </ScrollReveal>
       </div>
 
-      {/* Platform overview */}
-      <section id="about" className="relative z-10">
-        <ScrollReveal direction="up">
-          <HowItWorks />
-        </ScrollReveal>
-      </section>
-      <section className="relative z-10">
-        <ScrollReveal direction="left" delay={0.1}>
-          <FeaturesSection />
-        </ScrollReveal>
-      </section>
-
+      {/* Platform overview first: what the product is */}
       <section id="platform" className="relative z-10 py-16 scroll-mt-16">
         <ScrollReveal direction="up" delay={0.1}>
           <DashboardPreview />
         </ScrollReveal>
       </section>
 
-      {/* Market data and alerts */}
+      <section id="about" className="relative z-10 py-16 scroll-mt-16">
+        <ScrollReveal direction="up" delay={0.05}>
+          <SectionCryptoBadge seed={1} label="How it works" className="mb-8" />
+        </ScrollReveal>
+        <ScrollReveal direction="up">
+          <HowItWorks />
+        </ScrollReveal>
+        <ScrollReveal direction="left" delay={0.1}>
+          <FeaturesSection />
+        </ScrollReveal>
+      </section>
+
+      {/* Live market data and tools share one snapshot */}
       <section id="markets" className="relative z-10 space-y-12 py-20 bg-secondary/5 scroll-mt-16">
+        <ScrollReveal direction="up" delay={0.05}>
+          <SectionCryptoBadge seed={2} label="Live markets" />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}>
+          <MarketTools />
+        </ScrollReveal>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto px-4">
           <ScrollReveal direction="up" delay={0.05}>
             <MarketHeatmap />
@@ -111,7 +120,25 @@ const Index = () => {
         </ScrollReveal>
       </section>
 
-      <section id="security" className="relative z-10 py-20">
+      {/* Practical tools */}
+      <section id="tools" className="relative z-10 space-y-12 py-20 scroll-mt-16">
+        <ScrollReveal direction="up" delay={0.05}>
+          <SectionCryptoBadge seed={3} label="Tools & services" />
+        </ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}><EmailFlashingSection /></ScrollReveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto px-4">
+          <ScrollReveal direction="left" delay={0.05}><DeliverabilityChecker /></ScrollReveal>
+          <ScrollReveal direction="right" delay={0.05}><SendingCalculator /></ScrollReveal>
+        </div>
+        <ScrollReveal direction="up" delay={0.05}><CryptoSiteOfferSection /></ScrollReveal>
+        <ScrollReveal direction="up" delay={0.05}><PromoBanner /></ScrollReveal>
+      </section>
+
+      {/* Security and trust */}
+      <section id="security" className="relative z-10 py-20 scroll-mt-16">
+        <ScrollReveal direction="up" delay={0.05}>
+          <SectionCryptoBadge seed={4} label="Security & trust" className="mb-8" />
+        </ScrollReveal>
         <ScrollReveal direction="up">
           <GlobalStatsBanner />
         </ScrollReveal>
@@ -141,19 +168,11 @@ const Index = () => {
         <ScrollReveal direction="up" delay={0.05}><PlatformPulseSection /></ScrollReveal>
       </div>
 
-      {/* Practical tools */}
-      <section id="tools" className="relative z-10 space-y-12 py-20 scroll-mt-16">
-        <ScrollReveal direction="up" delay={0.05}><EmailFlashingSection /></ScrollReveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto px-4">
-          <ScrollReveal direction="left" delay={0.05}><DeliverabilityChecker /></ScrollReveal>
-          <ScrollReveal direction="right" delay={0.05}><SendingCalculator /></ScrollReveal>
-        </div>
-        <ScrollReveal direction="up" delay={0.05}><CryptoSiteOfferSection /></ScrollReveal>
-        <ScrollReveal direction="up" delay={0.05}><PromoBanner /></ScrollReveal>
-      </section>
-
       {/* Ecosystem and learning */}
       <div className="relative z-10 space-y-20 py-20">
+        <ScrollReveal direction="up" delay={0.05}>
+          <SectionCryptoBadge seed={5} label="Ecosystem & learning" />
+        </ScrollReveal>
         <ScrollReveal direction="right" delay={0.1}>
           <APIPreviewSection />
         </ScrollReveal>
@@ -170,6 +189,9 @@ const Index = () => {
 
       {/* People and roadmap */}
       <div className="relative z-10 space-y-20 py-20 bg-secondary/5">
+        <ScrollReveal direction="up" delay={0.05}>
+          <SectionCryptoBadge seed={6} label="People & roadmap" />
+        </ScrollReveal>
         <ScrollReveal direction="up" delay={0.1}>
           <TeamSection />
         </ScrollReveal>
@@ -180,6 +202,9 @@ const Index = () => {
 
       {/* Community and questions */}
       <div className="relative z-10 space-y-20 py-20">
+        <ScrollReveal direction="up" delay={0.05}>
+          <SectionCryptoBadge seed={7} label="Community & answers" />
+        </ScrollReveal>
         <ScrollReveal direction="scale" delay={0.1}>
           <TestimonialsSection />
         </ScrollReveal>
@@ -192,7 +217,7 @@ const Index = () => {
       </div>
 
       {/* Contact */}
-      <section id="contact" className="relative z-10">
+      <section id="contact" className="relative z-10 scroll-mt-16">
         <Footer />
       </section>
 

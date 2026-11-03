@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { X, Globe, Phone, Check, Sparkles } from "lucide-react";
 import { useAutoClose } from "@/hooks/use-auto-close";
 
-const PHONE = "+234 816 521 1547";
-const PHONE_HREF = "tel:+2348165211547";
+const PHONE = "+234 905 927 8292";
+const PHONE_HREF = "tel:+2349059278292";
 const STORAGE_KEY = "website_offer_popup_dismissed";
 const POPUP_DELAY_MS = 15_000;
 const ACTIVE_POPUP_KEY = "freecoinsms_active_promo_popup";

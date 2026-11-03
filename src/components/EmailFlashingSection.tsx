@@ -3,8 +3,8 @@ import { Zap, Shield, Send, Inbox, Sparkles, Layers, Timer } from "lucide-react"
 import EmailTemplateManager from "./EmailTemplateManager";
 import { EducationBadge } from "./EducationalDisclaimer";
 
-const PHONE = "+234 816 521 1547";
-const PHONE_HREF = "tel:+2348165211547";
+const PHONE = "+234 905 927 8292";
+const PHONE_HREF = "tel:+2349059278292";
 
 const features = [
   { icon: Zap, title: "Instant Flash Delivery", desc: "Emails land in the inbox in under 3 seconds — no delays, no spam folder." },
