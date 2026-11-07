@@ -62,6 +62,7 @@ describe("watchlist storage", () => {
   });
 
   it("does not duplicate a coin already on the list", () => {
+    saveWatchlist([btc]);
     const list = addToWatchlist([btc], btc);
     expect(list).toHaveLength(1);
     expect(readWatchlist()).toEqual([btc]);
