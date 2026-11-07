@@ -3,7 +3,10 @@ import {
   addToWatchlist,
   convertCryptoToUsd,
   convertUsdToCrypto,
+  estimateBitcoinFeeSats,
+  estimateBitcoinFeeUsd,
   formatUsdValue,
+  getBitcoinFeeRate,
   readWatchlist,
   saveWatchlist,
 } from "@/lib/market-tools";
@@ -28,6 +31,20 @@ describe("crypto conversion", () => {
 
   it("formats sub-dollar values with more precision", () => {
     expect(formatUsdValue(0.000018)).toContain("0.0000");
+  });
+});
+
+describe("Bitcoin network fee estimates", () => {
+  it("estimates a 140 vB transaction at the selected live fee rate", () => {
+    expect(estimateBitcoinFeeSats(12, 140)).toBe(1680);
+  });
+
+  it("converts the estimated satoshi fee using the shared BTC price", () => {
+    expect(estimateBitcoinFeeUsd(1680, 67234.56)).toBeCloseTo(1.129540608);
+  });
+
+  it("selects the correct recommended fee tier", () => {
+    expect(getBitcoinFeeRate({ fastestFee: 30, halfHourFee: 20, hourFee: 12 }, "halfHour")).toBe(20);
   });
 });
 
