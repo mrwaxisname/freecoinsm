@@ -16,3 +16,4 @@
 - [ ] Reorganize the homepage into a clearer visitor journey and keep all navigation targets synchronized
 - [ ] Add useful, client-side market tools using the shared live market snapshot
 - [ ] Verify the homepage and new tools on desktop and mobile; resolve any preview/build errors
+- [ ] Add a live Bitcoin network-fee estimator with USD equivalents, refresh status, and fee-tier guidance
