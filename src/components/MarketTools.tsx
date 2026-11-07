@@ -21,6 +21,7 @@ import {
   type WatchlistItem,
 } from "@/lib/market-tools";
 import { useMarketData } from "@/hooks/use-market-data";
+import BitcoinFeeEstimator from "@/components/BitcoinFeeEstimator";
 
 const MarketTools = () => {
   const { coins, source, updatedAt, isRefreshing } = useMarketData();
@@ -229,6 +230,9 @@ const MarketTools = () => {
               </ul>
             )}
           </div>
+        </div>
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <BitcoinFeeEstimator />
         </div>
       </div>
     </section>

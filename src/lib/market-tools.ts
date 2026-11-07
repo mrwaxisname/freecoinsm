@@ -5,6 +5,15 @@ export type WatchlistItem = {
   image: string;
 };
 
+export type BitcoinFeeTier = "hour" | "halfHour" | "fastest";
+export type BitcoinFeeRates = {
+  fastestFee: number;
+  halfHourFee: number;
+  hourFee: number;
+  economyFee?: number;
+  minimumFee?: number;
+};
+
 const WATCHLIST_KEY = "freecoinsms_watchlist_v1";
 export const WATCHLIST_LIMIT = 8;
 
@@ -20,6 +29,18 @@ export const formatUsdValue = (value: number): string =>
     minimumFractionDigits: value >= 1 ? 2 : 4,
     maximumFractionDigits: value >= 1 ? 2 : 6,
   }).format(value);
+
+export const estimateBitcoinFeeSats = (satPerVbyte: number, virtualBytes: number): number =>
+  Math.ceil(satPerVbyte * virtualBytes);
+
+export const estimateBitcoinFeeUsd = (feeSats: number, btcUsdPrice: number): number =>
+  (feeSats / 100_000_000) * btcUsdPrice;
+
+export const getBitcoinFeeRate = (rates: BitcoinFeeRates, tier: BitcoinFeeTier): number => {
+  if (tier === "fastest") return rates.fastestFee;
+  if (tier === "halfHour") return rates.halfHourFee;
+  return rates.hourFee;
+};
 
 const isWatchlistItem = (value: unknown): value is WatchlistItem =>
   typeof value === "object" &&

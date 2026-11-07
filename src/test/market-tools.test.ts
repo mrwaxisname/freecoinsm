@@ -3,7 +3,10 @@ import {
   addToWatchlist,
   convertCryptoToUsd,
   convertUsdToCrypto,
+  estimateBitcoinFeeSats,
+  estimateBitcoinFeeUsd,
   formatUsdValue,
+  getBitcoinFeeRate,
   readWatchlist,
   saveWatchlist,
 } from "@/lib/market-tools";
@@ -31,6 +34,20 @@ describe("crypto conversion", () => {
   });
 });
 
+describe("Bitcoin network fee estimates", () => {
+  it("estimates a 140 vB transaction at the selected live fee rate", () => {
+    expect(estimateBitcoinFeeSats(12, 140)).toBe(1680);
+  });
+
+  it("converts the estimated satoshi fee using the shared BTC price", () => {
+    expect(estimateBitcoinFeeUsd(1680, 67234.56)).toBeCloseTo(1.129540608);
+  });
+
+  it("selects the correct recommended fee tier", () => {
+    expect(getBitcoinFeeRate({ fastestFee: 30, halfHourFee: 20, hourFee: 12 }, "halfHour")).toBe(20);
+  });
+});
+
 describe("watchlist storage", () => {
   const btc = { id: "bitcoin", symbol: "BTC", name: "Bitcoin", image: "img" };
   const eth = { id: "ethereum", symbol: "ETH", name: "Ethereum", image: "img2" };
@@ -45,6 +62,7 @@ describe("watchlist storage", () => {
   });
 
   it("does not duplicate a coin already on the list", () => {
+    saveWatchlist([btc]);
     const list = addToWatchlist([btc], btc);
     expect(list).toHaveLength(1);
     expect(readWatchlist()).toEqual([btc]);
