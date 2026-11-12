@@ -1,329 +1,230 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
-import { Calendar, ArrowUpRight, TrendingUp, Megaphone, Shield, Zap, ChevronLeft, ChevronRight } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowUpRight, Bookmark, BookOpen, Calendar, Check, Clock3, Search, ShieldCheck, Share2, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { motion, AnimatePresence } from "framer-motion";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { toast } from "sonner";
+import { NEWS_ARTICLES, formatNewsDate, readSavedArticles, saveArticles, type NewsArticle, type NewsCategory } from "@/lib/news";
 
-type ArticleData = {
-  category: "Market Update" | "Platform News" | "Security" | "Product";
-  iconType: "trending" | "megaphone" | "shield" | "zap";
-  title: string;
-  excerpt: string;
-  daysAgo: number;
-  readTime: string;
-  image: string;
-};
-
-const iconMap = {
-  trending: <TrendingUp className="w-3.5 h-3.5" />,
-  megaphone: <Megaphone className="w-3.5 h-3.5" />,
-  shield: <Shield className="w-3.5 h-3.5" />,
-  zap: <Zap className="w-3.5 h-3.5" />,
-};
-
-const allArticles: ArticleData[] = [
-  {
-    category: "Market Update",
-    iconType: "trending",
-    title: "Bitcoin Surges Past $72K as Institutional Demand Hits Record Highs",
-    excerpt: "Spot ETF inflows topped $1.2B this week, fueling a rally that pushed BTC to new all-time highs. Analysts expect continued momentum heading into the halving cycle.",
-    daysAgo: 0,
-    readTime: "4 min read",
-    image: "https://images.unsplash.com/photo-1639762681057-408e52192e55?w=600&q=80",
-  },
-  {
-    category: "Platform News",
-    iconType: "megaphone",
-    title: "FREECOINSMS V2.1 — Instant Withdrawals & 15 New Tokens",
-    excerpt: "Our latest release enables near-instant withdrawals across all supported networks and adds 15 trending tokens including PEPE, ARB, and OP.",
-    daysAgo: 2,
-    readTime: "3 min read",
-    image: "https://images.unsplash.com/photo-1620321023374-d1a68fbc720d?w=600&q=80",
-  },
-  {
-    category: "Security",
-    iconType: "shield",
-    title: "Q1 2026 Security Audit — Zero Critical Findings",
-    excerpt: "Our quarterly audit by CertiK confirmed zero critical or high-severity vulnerabilities. Full report is available in our transparency center.",
-    daysAgo: 5,
-    readTime: "2 min read",
-    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=80",
-  },
-  {
-    category: "Market Update",
-    iconType: "trending",
-    title: "Ethereum Layer-2 Activity Doubles — What It Means for Gas Fees",
-    excerpt: "Arbitrum and Optimism have seen transaction volumes double in Q1, dramatically reducing mainnet congestion and gas costs for end users.",
-    daysAgo: 8,
-    readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1622630998477-20aa696ecb05?w=600&q=80",
-  },
-  {
-    category: "Product",
-    iconType: "zap",
-    title: "New Feature: AI-Powered Portfolio Insights Now Live",
-    excerpt: "Get personalized portfolio analysis, risk scoring, and rebalancing suggestions powered by our proprietary AI engine — available on all plans.",
-    daysAgo: 12,
-    readTime: "3 min read",
-    image: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80",
-  },
-  {
-    category: "Platform News",
-    iconType: "megaphone",
-    title: "FREECOINSMS Partners with Ledger for Hardware Wallet Integration",
-    excerpt: "Securely connect your Ledger device directly to FREECOINSMS for cold-storage trading — no browser extension required.",
-    daysAgo: 16,
-    readTime: "2 min read",
-    image: "https://images.unsplash.com/photo-1559526324-593bc073d938?w=600&q=80",
-  },
-  {
-    category: "Market Update",
-    iconType: "trending",
-    title: "Solana Hits 100K TPS Milestone in Mainnet Stress Test",
-    excerpt: "The Solana network achieved a new throughput record during a coordinated stress test, reinforcing its position as the fastest L1 blockchain.",
-    daysAgo: 19,
-    readTime: "4 min read",
-    image: "https://images.unsplash.com/photo-1640340434855-6084b1f4901c?w=600&q=80",
-  },
-  {
-    category: "Security",
-    iconType: "shield",
-    title: "Two-Factor Authentication Now Mandatory for Withdrawals",
-    excerpt: "To further protect user funds, all withdrawal requests now require 2FA verification. Users can set up via authenticator app or SMS.",
-    daysAgo: 22,
-    readTime: "2 min read",
-    image: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=600&q=80",
-  },
-  {
-    category: "Product",
-    iconType: "zap",
-    title: "Recurring Buy Feature — Dollar-Cost Average Automatically",
-    excerpt: "Set up automated recurring purchases for any supported token. Choose your frequency, amount, and funding source — we handle the rest.",
-    daysAgo: 25,
-    readTime: "3 min read",
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80",
-  },
-  {
-    category: "Platform News",
-    iconType: "megaphone",
-    title: "FREECOINSMS Expands to 12 New Countries in Latin America",
-    excerpt: "We're now available in Brazil, Mexico, Argentina, and 9 more LATAM markets with local payment methods and native language support.",
-    daysAgo: 28,
-    readTime: "3 min read",
-    image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=600&q=80",
-  },
-  {
-    category: "Market Update",
-    iconType: "trending",
-    title: "DeFi TVL Crosses $200B as Real-World Asset Tokenization Surges",
-    excerpt: "Total value locked in DeFi protocols has reached a new milestone, driven largely by the tokenization of treasuries, real estate, and commodities.",
-    daysAgo: 30,
-    readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600&q=80",
-  },
-  {
-    category: "Product",
-    iconType: "zap",
-    title: "Dark Mode Redesign — Sleeker, Faster, Easier on the Eyes",
-    excerpt: "Our new dark theme features improved contrast ratios, reduced eye strain, and faster rendering. Toggle it from your profile settings.",
-    daysAgo: 33,
-    readTime: "2 min read",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80",
-  },
-];
-
-function formatDate(daysAgo: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() - daysAgo);
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-}
-
-function getRelativeTime(daysAgo: number): string {
-  if (daysAgo === 0) return "Today";
-  if (daysAgo === 1) return "Yesterday";
-  if (daysAgo < 7) return `${daysAgo} days ago`;
-  if (daysAgo < 14) return "1 week ago";
-  return `${Math.floor(daysAgo / 7)} weeks ago`;
-}
-
-const categoryColor: Record<string, string> = {
-  "Market Update": "bg-primary/15 text-primary border-primary/20",
-  "Platform News": "bg-blue-500/15 text-blue-400 border-blue-500/20",
-  Security: "bg-amber-500/15 text-amber-400 border-amber-500/20",
-  Product: "bg-violet-500/15 text-violet-400 border-violet-500/20",
-};
-
-const ARTICLES_PER_PAGE = 6;
-const ROTATE_INTERVAL = 8000;
+const categories: Array<"All" | NewsCategory> = ["All", "Markets", "Security", "Networks", "Guides", "Platform"];
 
 const BlogNewsSection = () => {
-  const [page, setPage] = useState(0);
-  const totalPages = Math.ceil(allArticles.length / ARTICLES_PER_PAGE);
+  const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>("All");
+  const [query, setQuery] = useState("");
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [savedIds, setSavedIds] = useState<string[]>(readSavedArticles);
+  const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
 
-  const nextPage = useCallback(() => {
-    setPage((p) => (p + 1) % totalPages);
-  }, [totalPages]);
+  const filteredArticles = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase();
+    return NEWS_ARTICLES.filter((article) => {
+      const matchesCategory = activeCategory === "All" || article.category === activeCategory;
+      const matchesSaved = !savedOnly || savedIds.includes(article.id);
+      const searchable = `${article.title} ${article.excerpt} ${article.category} ${article.body.join(" ")}`.toLocaleLowerCase();
+      return matchesCategory && matchesSaved && (!normalizedQuery || searchable.includes(normalizedQuery));
+    }).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  }, [activeCategory, query, savedOnly, savedIds]);
 
-  const prevPage = useCallback(() => {
-    setPage((p) => (p - 1 + totalPages) % totalPages);
-  }, [totalPages]);
+  const toggleSaved = (article: NewsArticle) => {
+    const next = savedIds.includes(article.id)
+      ? savedIds.filter((id) => id !== article.id)
+      : [...savedIds, article.id];
+    setSavedIds(next);
+    saveArticles(next);
+    toast.success(next.includes(article.id) ? "Saved to your reading list" : "Removed from your reading list");
+  };
 
-  // Auto-rotate
-  useEffect(() => {
-    const timer = setInterval(nextPage, ROTATE_INTERVAL);
-    return () => clearInterval(timer);
-  }, [nextPage]);
+  const shareArticle = async (article: NewsArticle) => {
+    const shareUrl = new URL(window.location.href);
+    shareUrl.hash = `news-${article.id}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl.toString());
+      toast.success("Article link copied");
+    } catch {
+      toast.error("Could not copy the link on this device");
+    }
+  };
 
-  const visibleArticles = useMemo(() => {
-    const start = page * ARTICLES_PER_PAGE;
-    return allArticles.slice(start, start + ARTICLES_PER_PAGE);
-  }, [page]);
-
-  const featured = visibleArticles[0];
-  const rest = visibleArticles.slice(1);
+  const featured = filteredArticles[0];
+  const remaining = filteredArticles.slice(1);
 
   return (
-    <section className="py-20 px-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-14 space-y-3">
-          <span className="text-xs font-display tracking-[0.3em] uppercase text-primary">
-            Blog & Updates
-          </span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-            Latest <span className="text-primary text-glow">News</span>
-          </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto text-sm">
-            Stay informed with crypto market insights, platform updates, and
-            security bulletins from the FREECOINSMS team.
-          </p>
+    <section id="blog-news" aria-labelledby="news-heading" className="px-4 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 flex flex-col gap-5 border-b border-border pb-7 md:flex-row md:items-end md:justify-between">
+          <div>
+            <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              <BookOpen className="h-4 w-4" /> Learning desk
+            </div>
+            <h2 id="news-heading" className="font-display text-3xl font-bold text-foreground md:text-4xl">News, guides &amp; security notes</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Educational explainers and platform notices, with references to original sources. Not financial advice.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            <ShieldCheck className="h-4 w-4 text-primary" />
+            <span>Sources linked on every article</span>
+          </div>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={page}
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
-            transition={{ duration: 0.4 }}
-          >
-            {/* Featured Article */}
-            {featured && (
-              <a
-                href="#"
-                className="group block mb-10 rounded-2xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors"
+        <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter articles by topic">
+            {categories.map((category) => (
+              <Button
+                key={category}
+                type="button"
+                size="sm"
+                variant={activeCategory === category ? "default" : "outline"}
+                aria-pressed={activeCategory === category}
+                onClick={() => setActiveCategory(category)}
+                className="shrink-0"
               >
-                <div className="grid md:grid-cols-2">
-                  <div className="aspect-video md:aspect-auto overflow-hidden">
-                    <img
-                      src={featured.image}
-                      alt={featured.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-6 md:p-8 flex flex-col justify-center space-y-4">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline" className={`gap-1 text-[10px] ${categoryColor[featured.category]}`}>
-                        {iconMap[featured.iconType]}
-                        {featured.category}
-                      </Badge>
-                      <span className="text-[10px] text-primary/70 font-medium">
-                        {getRelativeTime(featured.daysAgo)}
-                      </span>
-                    </div>
-                    <h3 className="text-xl md:text-2xl font-display font-bold text-foreground group-hover:text-primary transition-colors leading-tight">
-                      {featured.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                      {featured.excerpt}
-                    </p>
-                    <div className="flex items-center gap-3 text-[11px] text-muted-foreground pt-1">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        {formatDate(featured.daysAgo)}
-                      </span>
-                      <span>·</span>
-                      <span>{featured.readTime}</span>
-                    </div>
-                  </div>
-                </div>
-              </a>
-            )}
-
-            {/* Article Grid */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {rest.map((article) => (
-                <a
-                  key={article.title}
-                  href="#"
-                  className="group flex flex-col rounded-xl border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors"
-                >
-                  <div className="aspect-video overflow-hidden">
-                    <img
-                      src={article.image}
-                      alt={article.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-5 flex flex-col flex-1 space-y-3">
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline" className={`gap-1 text-[10px] w-fit ${categoryColor[article.category]}`}>
-                        {iconMap[article.iconType]}
-                        {article.category}
-                      </Badge>
-                      <span className="text-[10px] text-muted-foreground">
-                        {getRelativeTime(article.daysAgo)}
-                      </span>
-                    </div>
-                    <h4 className="text-sm font-display font-semibold text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-2">
-                      {article.title}
-                    </h4>
-                    <p className="text-muted-foreground text-xs leading-relaxed line-clamp-3 flex-1">
-                      {article.excerpt}
-                    </p>
-                    <div className="flex items-center justify-between text-[10px] text-muted-foreground pt-1 border-t border-border/50">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        {formatDate(article.daysAgo)}
-                      </span>
-                      <span className="flex items-center gap-1 group-hover:text-primary transition-colors">
-                        Read more <ArrowUpRight className="w-3 h-3" />
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Pagination Controls */}
-        <div className="flex items-center justify-center gap-4 mt-10">
-          <button
-            onClick={prevPage}
-            className="p-2 rounded-full border border-border hover:border-primary/40 text-muted-foreground hover:text-primary transition-colors"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <div className="flex gap-2">
-            {Array.from({ length: totalPages }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setPage(i)}
-                className={`w-2 h-2 rounded-full transition-all ${
-                  i === page ? "bg-primary w-6" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
-                }`}
-              />
+                {category}
+              </Button>
             ))}
           </div>
-          <button
-            onClick={nextPage}
-            className="p-2 rounded-full border border-border hover:border-primary/40 text-muted-foreground hover:text-primary transition-colors"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
+          <div className="flex w-full gap-2 lg:w-auto">
+            <label className="relative min-w-0 flex-1 lg:w-64">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search news and guides"
+                aria-label="Search news and guides"
+                className="pl-9"
+              />
+            </label>
+            <Button
+              type="button"
+              variant={savedOnly ? "default" : "outline"}
+              aria-pressed={savedOnly}
+              onClick={() => setSavedOnly((current) => !current)}
+              className="shrink-0"
+            >
+              <Bookmark className="h-4 w-4" />
+              Saved <span className="tabular-nums">{savedIds.length}</span>
+            </Button>
+          </div>
         </div>
+
+        {featured ? (
+          <>
+            <article className="mb-6 grid overflow-hidden border border-border bg-card md:grid-cols-[1.1fr_1fr]">
+              <button
+                type="button"
+                onClick={() => setSelectedArticle(featured)}
+                className="group relative aspect-[16/10] overflow-hidden text-left md:aspect-auto md:min-h-72"
+                aria-label={`Read ${featured.title}`}
+              >
+                <img src={featured.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                <span className="absolute left-4 top-4"><Badge variant="secondary">Editor’s pick</Badge></span>
+              </button>
+              <div className="flex flex-col justify-center p-5 md:p-8">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <Badge variant="outline">{featured.category}</Badge>
+                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><Calendar className="h-3.5 w-3.5" />{formatNewsDate(featured.publishedAt)}</span>
+                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><Clock3 className="h-3.5 w-3.5" />{featured.readMinutes} min</span>
+                </div>
+                <button type="button" onClick={() => setSelectedArticle(featured)} className="text-left">
+                  <h3 className="font-display text-xl font-bold leading-tight text-foreground hover:text-primary md:text-2xl">{featured.title}</h3>
+                </button>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{featured.excerpt}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-2">
+                  <Button type="button" onClick={() => setSelectedArticle(featured)}>Read article <ArrowUpRight className="h-4 w-4" /></Button>
+                  <Button type="button" variant="outline" size="icon" onClick={() => toggleSaved(featured)} aria-label={savedIds.includes(featured.id) ? "Remove featured article from saved" : "Save featured article"}>
+                    {savedIds.includes(featured.id) ? <Check className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+                  </Button>
+                </div>
+              </div>
+            </article>
+
+            {remaining.length > 0 ? (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {remaining.map((article) => (
+                  <article key={article.id} className="flex min-w-0 flex-col border border-border bg-card">
+                    <button type="button" onClick={() => setSelectedArticle(article)} className="group relative aspect-[16/9] overflow-hidden text-left" aria-label={`Read ${article.title}`}>
+                      <img src={article.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                    </button>
+                    <div className="flex flex-1 flex-col p-4">
+                      <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                        <Badge variant="outline">{article.category}</Badge>
+                        <span>{formatNewsDate(article.publishedAt)}</span>
+                        <span className="inline-flex items-center gap-1"><Clock3 className="h-3 w-3" />{article.readMinutes} min</span>
+                      </div>
+                      <button type="button" onClick={() => setSelectedArticle(article)} className="text-left">
+                        <h3 className="font-display text-base font-semibold leading-snug text-foreground hover:text-primary">{article.title}</h3>
+                      </button>
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>
+                      <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
+                        <Button type="button" variant="link" className="h-auto px-0" onClick={() => setSelectedArticle(article)}>Read article <ArrowUpRight className="h-4 w-4" /></Button>
+                        <div className="flex gap-1">
+                          <Button type="button" variant="ghost" size="icon" onClick={() => toggleSaved(article)} aria-label={savedIds.includes(article.id) ? `Remove ${article.title} from saved` : `Save ${article.title}`}>
+                            {savedIds.includes(article.id) ? <Check className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+                          </Button>
+                          <Button type="button" variant="ghost" size="icon" onClick={() => void shareArticle(article)} aria-label={`Copy link to ${article.title}`}>
+                            <Share2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="border border-dashed border-border px-5 py-10 text-center text-sm text-muted-foreground">No other articles match these filters.</p>
+            )}
+          </>
+        ) : (
+          <div className="border border-dashed border-border px-5 py-12 text-center">
+            <p className="font-medium text-foreground">No articles found</p>
+            <p className="mt-1 text-sm text-muted-foreground">Try another topic or search phrase.</p>
+            <Button type="button" variant="link" onClick={() => { setQuery(""); setActiveCategory("All"); setSavedOnly(false); }} className="mt-2">Clear filters <X className="h-4 w-4" /></Button>
+          </div>
+        )}
+
+        <Dialog open={selectedArticle !== null} onOpenChange={(open) => { if (!open) setSelectedArticle(null); }}>
+          {selectedArticle && (
+            <DialogContent className="max-h-[88vh] overflow-y-auto sm:max-w-2xl">
+              <DialogHeader className="pr-8 text-left">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="outline">{selectedArticle.category}</Badge>
+                  <span className="text-xs text-muted-foreground">{formatNewsDate(selectedArticle.publishedAt)}</span>
+                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><Clock3 className="h-3 w-3" />{selectedArticle.readMinutes} min read</span>
+                </div>
+                <DialogTitle className="pt-2 font-display text-xl leading-tight sm:text-2xl">{selectedArticle.title}</DialogTitle>
+                <DialogDescription className="text-sm leading-relaxed">{selectedArticle.excerpt}</DialogDescription>
+              </DialogHeader>
+              <div className="space-y-5 text-sm leading-relaxed text-foreground">
+                <img src={selectedArticle.image} alt="" className="max-h-64 w-full object-cover" />
+                {selectedArticle.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                <div className="border-l-2 border-primary pl-4">
+                  <h4 className="mb-2 font-semibold">Key points</h4>
+                  <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+                    {selectedArticle.takeaways.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                </div>
+                <div className="border-t border-border pt-4">
+                  <h4 className="mb-2 font-semibold">References</h4>
+                  <ul className="space-y-2">
+                    {selectedArticle.sources.map((source) => (
+                      <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline">{source.label}<ArrowUpRight className="h-3.5 w-3.5" /></a></li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="text-xs text-muted-foreground">Educational information only; not financial, legal, or investment advice. Verify important details directly with the linked source.</p>
+              </div>
+              <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+                <Button type="button" variant="outline" onClick={() => toggleSaved(selectedArticle)}>
+                  {savedIds.includes(selectedArticle.id) ? <Check className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+                  {savedIds.includes(selectedArticle.id) ? "Saved" : "Save for later"}
+                </Button>
+                <Button type="button" variant="outline" onClick={() => void shareArticle(selectedArticle)}><Share2 className="h-4 w-4" />Copy link</Button>
+              </div>
+            </DialogContent>
+          )}
+        </Dialog>
       </div>
     </section>
   );
