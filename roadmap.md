@@ -14,6 +14,7 @@
 - [x] Reorder safety before the educational activity feed and speed the clearly labeled demonstration to twelve entries
 - [x] Replace the demo activity feed with live Bitcoin transactions (mempool.space) plus amount, date range and confirmation filters
 - [ ] Reorganize the homepage into a clearer visitor journey and keep all navigation targets synchronized
+- [ ] Automatically arrange homepage sections into a clear, consistent visitor flow and verify navigation destinations
 - [ ] Add useful, client-side market tools using the shared live market snapshot
 - [ ] Verify the homepage and new tools on desktop and mobile; resolve any preview/build errors
 - [x] Add a live Bitcoin network-fee estimator with USD equivalents, refresh status, and fee-tier guidance
