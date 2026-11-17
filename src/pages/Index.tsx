@@ -51,6 +51,7 @@ import PromoBanner from "@/components/PromoBanner";
 import VisitorIP from "@/components/VisitorIP";
 import MarketTools from "@/components/MarketTools";
 import SectionCryptoBadge from "@/components/SectionCryptoBadge";
+import ServiceUpdateNotice from "@/components/ServiceUpdateNotice";
 
 const Index = () => {
   const [bgMode, setBgMode] = useState<BgMode>("particles");
@@ -229,6 +230,7 @@ const Index = () => {
       <JoinedToasts />
       <TelegramPopup />
       <WebsiteOfferPopup />
+      <ServiceUpdateNotice />
       <BackgroundSwitcher current={bgMode} onChange={setBgMode} />
       <InstallAppPrompt />
       <EducationalDisclaimer />
