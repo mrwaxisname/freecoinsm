@@ -13,8 +13,8 @@ const NOTICE_DELAY_MS = 2_000;
 const SESSION_KEY = "freecoinsms-service-update-seen";
 const ACTIVE_POPUP_KEY = "freecoinsms_active_promo_popup";
 const POPUP_CLOSED_EVENT = "freecoinsms-promo-popup-closed";
-const PHONE_DISPLAY = "09059278292";
-const PHONE_HREF = "tel:+2349059278292";
+const PHONE_DISPLAY = "08165211547";
+const PHONE_HREF = "tel:08165211547";
 
 const ServiceUpdateNotice = () => {
   const [open, setOpen] = useState(false);

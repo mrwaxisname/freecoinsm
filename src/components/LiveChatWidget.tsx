@@ -4,7 +4,7 @@ import { MessageCircle, X, Send, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-const WA_NUMBER = "2349059278292";
+const WA_NUMBER = "2348165211547";
 
 const autoReplies = [
   "Hi there! 👋 Welcome to FreeCoinSMS. How can I help you today?",

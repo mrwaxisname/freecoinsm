@@ -6,7 +6,7 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const WA_NUMBER = "2349059278292";
+const WA_NUMBER = "2348165211547";
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/twilio";
 
 const clean = (v: unknown, max = 500) =>

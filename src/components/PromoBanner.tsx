@@ -16,7 +16,7 @@ const PromoBanner = () => (
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">Interested in a website? Speak with us about your project.</p>
         <Button asChild className="w-full sm:w-auto shrink-0">
-          <a href="tel:+2349059278292" aria-label="Call +234 905 927 8292 to ask about website design">
+          <a href="tel:08165211547" aria-label="Call 08165211547 to ask about website design">
             <Phone aria-hidden="true" /> Call to discuss your website
           </a>
         </Button>
