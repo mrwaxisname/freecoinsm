@@ -25,6 +25,7 @@ export type Database = {
           status: string
           unsubscribed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           confirmation_token?: string
           confirmed_at?: string | null
@@ -61,6 +62,7 @@ export type Database = {
           status: string
           template: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
