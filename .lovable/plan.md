@@ -1,13 +1,12 @@
-# Homepage refresh and market tools
+# Consent-first OBS promotion and homepage refresh
 
-## Outcome
-Reorder the homepage into a clearer path from orientation to live markets, verifiable public Bitcoin activity, safety and platform tools, then learning and contact. Add practical market tools that use the same shared price snapshot as existing widgets.
-
-## Work
-- Review and update the homepage section order while preserving all existing sections and keeping Home, Platform, Markets, Tools, Security and Contact anchors valid in the header/footer.
-- Add a compact market-tools section with a live-price crypto-to-USD calculator and a visitor-saved watchlist. Keep watchlist data on the visitor's device and label the price feed as live, cached or fallback.
-- Extract and test the amount conversion and watchlist persistence helpers where useful.
-- Record the shared-market-data and local-only storage decisions in AGENTS.md, update roadmap.md, and verify desktop/mobile rendering plus build/tests.
+## What will change
+- Replace the rejected image with an original, responsive OBS Studio promotion focused on transparent virtual-camera setup and informed consent. Do not depict fake calls, impersonation, or a real person's likeness.
+- Place the promotion next to the website and digital-services offer, with descriptive alt text and a clear contact action using the current official number.
+- Add a small interactive OBS setup checklist that helps visitors prepare a disclosed, consent-based camera and audio setup. It will run locally and make no compatibility or service guarantees.
+- Reorder the homepage's existing sections into a clear flow from platform overview, through live market tools and services, to security, learning, and contact. Keep current section IDs and header/footer destinations valid.
+- Verify the banner and key page destinations at mobile and desktop sizes, and run the relevant checks.
 
 ## Technical details
-Use the existing `useMarketData` hook as the only price source. Do not add a backend, exchange execution, or claim that any tool sends transactions. Keep UI colors and controls aligned with existing semantic tokens and UI components. Keep live Bitcoin activity sourced from its existing public explorer feed and preserve its verification links.
+- Generate the new image with the Lovable media CLI and store it using the project asset-pointer workflow.
+- Reuse the existing semantic design tokens and Button components. Avoid changing existing prices, order processing, market data, or unrelated features.
