@@ -17,4 +17,6 @@
 - [ ] Automatically arrange homepage sections into a clear, consistent visitor flow and verify navigation destinations
 - [ ] Add useful, client-side market tools using the shared live market snapshot
 - [ ] Verify the homepage and new tools on desktop and mobile; resolve any preview/build errors
+- [ ] Remove unsupported trust signals and make all displayed activity clearly sourced or labeled
+- [ ] Add a live Bitcoin transaction-ID verifier with direct explorer links
 - [x] Add a live Bitcoin network-fee estimator with USD equivalents, refresh status, and fee-tier guidance
